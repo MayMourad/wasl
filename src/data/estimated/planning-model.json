@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "algorithmVersion": "1.0",
+  "notice": "Scenario estimates and configurable planning policy. Not quotations, not validated standards.",
+  "travelMatrixToCentralMin": {
+    "MZ": 150,
+    "LIW": 200,
+    "GHY": 180,
+    "DHN": 170,
+    "MRF": 110,
+    "SIL": 240,
+    "DLM": 300
+  },
+  "travelProxyNote": "travelToProvisionMin on each request is a modelled proxy: one-way minutes to the nearest documented higher-education campus [S09]. It is not evidence that suitable provision exists there.",
+  "models": {
+    "centralised": {
+      "learnerTravelMin": "matrix",
+      "transportProvided": true,
+      "slots": [
+        "weekend"
+      ],
+      "supervisionAed": 300,
+      "learnerTransportAed": 1500,
+      "expertTravelAed": 0,
+      "facilitySetupAed": 0,
+      "localFacilitatorAed": 0,
+      "digitalSetupAed": 0,
+      "otherAed": 0,
+      "confirmedSponsorshipAed": 0,
+      "rubric": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "rubricNotes": [
+        "Full specialist-led objectives on a purpose-built lab.",
+        "Complete hands-on robotics lab with spare kits.",
+        "Expert plus campus technicians on hand.",
+        "Dedicated lab environment; long travel day noted separately in accessibility."
+      ]
+    },
+    "local": {
+      "learnerTravelMin": 20,
+      "transportProvided": false,
+      "slots": [
+        "weekday-pm"
+      ],
+      "supervisionAed": 300,
+      "learnerTransportAed": 0,
+      "expertTravelAed": 500,
+      "facilitySetupAed": 150,
+      "localFacilitatorAed": 0,
+      "digitalSetupAed": 0,
+      "otherAed": 0,
+      "confirmedSponsorshipAed": 0,
+      "rubric": [
+        5,
+        5,
+        4,
+        4
+      ],
+      "rubricNotes": [
+        "Same objectives delivered in person by the travelling expert.",
+        "Full hands-on format with portable kits.",
+        "Expert present, no lab technician (minor limitation).",
+        "Community hub room adapted for a workshop (adequate, some limitations)."
+      ]
+    },
+    "hybrid": {
+      "learnerTravelMin": 10,
+      "transportProvided": true,
+      "slots": [
+        "school-day"
+      ],
+      "supervisionAed": 300,
+      "learnerTransportAed": 0,
+      "expertTravelAed": 0,
+      "facilitySetupAed": 0,
+      "localFacilitatorAed": 300,
+      "digitalSetupAed": 150,
+      "otherAed": 0,
+      "confirmedSponsorshipAed": 0,
+      "rubric": [
+        5,
+        4,
+        4,
+        4
+      ],
+      "rubricNotes": [
+        "Objectives fully covered via remote expert and local facilitation.",
+        "Hands-on kits locally, but expert demonstration is remote (minor limitation).",
+        "Remote expert plus trained local facilitator.",
+        "School STEM lab with verified connectivity."
+      ]
+    }
+  },
+  "scoring": {
+    "weights": {
+      "accessibility": 0.45,
+      "suitability": 0.3,
+      "cost": 0.25
+    },
+    "costReferenceAed": 65,
+    "costBasis": "gross",
+    "essThreshold": 70
+  },
+  "equity": {
+    "weights": {
+      "volume": 0.45,
+      "gap": 0.35,
+      "travel": 0.2
+    },
+    "volumeSaturation": 30,
+    "travelSaturationMin": 90,
+    "smallSampleThreshold": 5
+  },
+  "provisionProxyMin": {
+    "MZ": 18,
+    "LIW": 60,
+    "GHY": 40,
+    "DHN": 15,
+    "MRF": 55,
+    "SIL": 85,
+    "DLM": 160
+  }
+}

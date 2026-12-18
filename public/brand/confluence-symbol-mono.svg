@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" width="240" height="144" fill="none" stroke-linecap="round" role="img" aria-label="WASL Confluence symbol, monochrome">
+  <title>WASL — The Confluence (monochrome)</title>
+  <g stroke="#392C40" stroke-width="5"><path d="M6 26C32 26 44 30 60 36C76 42 88 46 114 46"/><path d="M6 46C32 46 44 42 60 36C76 30 88 26 114 26"/><path d="M6 10C30 10 42 22 60 36C78 50 90 62 114 62"/><path d="M6 62C30 62 42 50 60 36C78 22 90 10 114 10"/></g>
+  <circle cx="60" cy="36" r="5.75" fill="#FFFFFF"/>
+  <circle cx="60" cy="36" r="3.1" fill="#392C40"/>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "figures": [
+    { "id": "RF-POP", "labelEn": "Al Dhafra population (2024)", "labelAr": "عدد سكان منطقة الظفرة (2024)", "value": 325735, "display": "325,735", "unitEn": "residents", "origin": "verified", "sourceIds": ["S02"], "noteEn": "+6.2% versus revised 2023; about 7.9% of the emirate." },
+    { "id": "RF-SCH", "labelEn": "Reported regional schools (2023–24)", "labelAr": "المدارس في المنطقة (2023–24)", "value": 38, "display": "38", "unitEn": "schools", "origin": "reported", "sourceIds": ["S03"], "noteEn": "Secondary reporting citing SCAD/ADEK. The article contains a nationality subtotal inconsistency; nationality is not used." },
+    { "id": "RF-STU", "labelEn": "Reported regional school students (2023–24)", "labelAr": "طلبة المدارس في المنطقة (2023–24)", "value": 21078, "display": "21,078", "unitEn": "pupils", "origin": "reported", "sourceIds": ["S03"], "noteEn": "Secondary reporting citing SCAD/ADEK; emirate totals independently confirmed [S04]." },
+    { "id": "RF-SEC", "labelEn": "Estimated secondary-stage population", "labelAr": "تقدير طلبة المرحلة الثانوية", "value": 4800, "display": "≈ 4,800", "unitEn": "learners (estimate)", "origin": "estimated", "sourceIds": ["S05", "S03"], "noteEn": "Derived: 22.74% emirate-wide 2022 secondary share applied to 21,078 ≈ 4,792, rounded. Not a measured regional grade count." },
+    { "id": "RF-EC", "labelEn": "Emirati Coder regional target (2018)", "labelAr": "مستهدف برنامج المبرمج الإماراتي (2018)", "value": 500, "display": "≈ 500", "unitEn": "students (target)", "origin": "verified", "sourceIds": ["S06"], "noteEn": "Published programme target, not verified attendance." },
+    { "id": "RF-480", "labelEn": "Modelled medium-term WASL participation scenario", "labelAr": "سيناريو مشاركة افتراضي متوسط المدى", "value": 480, "display": "480", "unitEn": "learners (scenario)", "origin": "estimated", "sourceIds": ["S05"], "noteEn": "10% of the rounded secondary proxy. A hypothetical planning scenario, not an adoption forecast." }
+  ]
+}

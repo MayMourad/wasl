@@ -1,0 +1,971 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "SYN-02",
+  "notice": "Demonstration records only. No real expert, provider, facility availability or partnership is implied. Documented (REF-) facilities show existence only.",
+  "templates": [
+    {
+      "id": "PRG-AIR-001",
+      "titleEn": "Applied AI & Robotics Workshop",
+      "titleAr": "ورشة الذكاء الاصطناعي التطبيقي والروبوتات",
+      "topicId": "TOP-AIR",
+      "minGrade": 9,
+      "maxGrade": 12,
+      "plannedCohort": 30,
+      "minimumCohort": 12,
+      "durationHours": 3,
+      "billableInstructorHours": 4,
+      "learnersPerKit": 3,
+      "computersRequired": true,
+      "accompanyingStaff": 2,
+      "hybridMinMbps": 20,
+      "materialsPerLearnerAed": 20,
+      "essThreshold": 70
+    }
+  ],
+  "organisations": [
+    {
+      "id": "DEMO-ORG-UNI",
+      "nameEn": "Illustrative university outreach unit (demo)",
+      "nameAr": "وحدة تواصل جامعية توضيحية (تجريبية)",
+      "type": "university",
+      "participation": "demonstration-only",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ]
+    },
+    {
+      "id": "DEMO-ORG-PRV",
+      "nameEn": "Illustrative STEM education provider (demo)",
+      "nameAr": "مزوّد تعليمي توضيحي في العلوم (تجريبي)",
+      "type": "provider",
+      "participation": "demonstration-only",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ]
+    },
+    {
+      "id": "DEMO-ORG-SCH",
+      "nameEn": "Illustrative secondary schools (demo)",
+      "nameAr": "مدارس ثانوية توضيحية (تجريبية)",
+      "type": "school",
+      "participation": "demonstration-only",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ]
+    },
+    {
+      "id": "DEMO-ORG-HUB",
+      "nameEn": "Illustrative community hub operator (demo)",
+      "nameAr": "مشغّل مراكز مجتمعية توضيحي (تجريبي)",
+      "type": "community-centre",
+      "participation": "demonstration-only",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ]
+    },
+    {
+      "id": "REF-ORG-HCT",
+      "nameEn": "Higher Colleges of Technology — Al Dhafra campuses (documented)",
+      "nameAr": "كليات التقنية العليا — حرم الظفرة (موثّق)",
+      "type": "university",
+      "participation": "documented-not-confirmed",
+      "origin": "verified",
+      "sourceIds": [
+        "S09"
+      ]
+    }
+  ],
+  "experts": [
+    {
+      "id": "DEMO-E01",
+      "displayName": "Demo Expert A — Robotics engineer",
+      "orgId": "DEMO-ORG-UNI",
+      "expertiseTopicIds": [
+        "TOP-AIR",
+        "TOP-CODE"
+      ],
+      "stages": [
+        9,
+        12
+      ],
+      "formats": [
+        "in-person",
+        "remote",
+        "hybrid"
+      ],
+      "qualification": "simulated-confirmed",
+      "safeguardingCheck": "simulated-confirmed",
+      "availability": "simulated-confirmed",
+      "availableSlots": [
+        "weekend",
+        "weekday-pm",
+        "school-day"
+      ],
+      "hourlyRateAed": 150,
+      "baseCommunityId": null,
+      "participation": "demonstration-only",
+      "origin": "simulated",
+      "bioEn": "Illustrative profile: applied robotics and embedded AI outreach for secondary learners.",
+      "bioAr": "ملف توضيحي: تواصل تعليمي في الروبوتات التطبيقية والذكاء الاصطناعي المدمج لطلبة الثانوية."
+    },
+    {
+      "id": "DEMO-E02",
+      "displayName": "Demo Expert B — Data scientist",
+      "orgId": "DEMO-ORG-PRV",
+      "expertiseTopicIds": [
+        "TOP-CODE"
+      ],
+      "stages": [
+        10,
+        12
+      ],
+      "formats": [
+        "in-person",
+        "remote"
+      ],
+      "qualification": "simulated-confirmed",
+      "safeguardingCheck": "simulated-confirmed",
+      "availability": "simulated-confirmed",
+      "availableSlots": [
+        "weekday-pm",
+        "weekend"
+      ],
+      "hourlyRateAed": 150,
+      "baseCommunityId": null,
+      "participation": "demonstration-only",
+      "origin": "simulated",
+      "bioEn": "Illustrative profile: data literacy and Python for upper-secondary learners. No robotics expertise recorded.",
+      "bioAr": "ملف توضيحي: محو الأمية البيانية وبايثون. لا توجد خبرة مسجلة في الروبوتات."
+    },
+    {
+      "id": "DEMO-E03",
+      "displayName": "Demo Expert C — AI researcher (remote)",
+      "orgId": "DEMO-ORG-UNI",
+      "expertiseTopicIds": [
+        "TOP-AIR"
+      ],
+      "stages": [
+        9,
+        12
+      ],
+      "formats": [
+        "remote",
+        "hybrid"
+      ],
+      "qualification": "simulated-confirmed",
+      "safeguardingCheck": "simulated-confirmed",
+      "availability": "unknown",
+      "availableSlots": [
+        "school-day"
+      ],
+      "hourlyRateAed": 175,
+      "baseCommunityId": null,
+      "participation": "demonstration-only",
+      "origin": "simulated",
+      "bioEn": "Illustrative profile: remote machine-learning sessions. Availability not yet confirmed.",
+      "bioAr": "ملف توضيحي: جلسات تعلم آلي عن بُعد. لم يتم تأكيد التوفر بعد."
+    },
+    {
+      "id": "DEMO-E04",
+      "displayName": "Demo Mentor D — Astronomy educator",
+      "orgId": "DEMO-ORG-PRV",
+      "expertiseTopicIds": [
+        "TOP-ASTRO",
+        "TOP-ENV"
+      ],
+      "stages": [
+        6,
+        12
+      ],
+      "formats": [
+        "in-person"
+      ],
+      "qualification": "unknown",
+      "safeguardingCheck": "unknown",
+      "availability": "unknown",
+      "availableSlots": [
+        "evening",
+        "weekend"
+      ],
+      "hourlyRateAed": 125,
+      "baseCommunityId": "LIW",
+      "participation": "demonstration-only",
+      "origin": "simulated",
+      "bioEn": "Illustrative profile: night-sky observation sessions. Qualification and safeguarding checks pending.",
+      "bioAr": "ملف توضيحي: جلسات رصد السماء ليلاً. التحقق من المؤهلات والحماية قيد الانتظار."
+    },
+    {
+      "id": "DEMO-E05",
+      "displayName": "Demo Facilitator E — STEM teacher-facilitator",
+      "orgId": "DEMO-ORG-SCH",
+      "expertiseTopicIds": [
+        "TOP-STEM",
+        "TOP-ENV"
+      ],
+      "stages": [
+        6,
+        12
+      ],
+      "formats": [
+        "in-person"
+      ],
+      "qualification": "simulated-confirmed",
+      "safeguardingCheck": "simulated-confirmed",
+      "availability": "simulated-confirmed",
+      "availableSlots": [
+        "school-day",
+        "weekday-pm"
+      ],
+      "hourlyRateAed": 75,
+      "baseCommunityId": "MZ",
+      "participation": "demonstration-only",
+      "origin": "simulated",
+      "bioEn": "Illustrative profile: school-based facilitator able to host hybrid sessions on site.",
+      "bioAr": "ملف توضيحي: ميسّر مدرسي يمكنه استضافة الجلسات الهجينة داخل المدرسة."
+    }
+  ],
+  "facilities": [
+    {
+      "id": "DEMO-F01",
+      "orgId": "DEMO-ORG-UNI",
+      "nameEn": "Illustrative central campus robotics lab (demo)",
+      "nameAr": "مختبر روبوتات توضيحي في حرم مركزي (تجريبي)",
+      "communityId": null,
+      "lat": null,
+      "lon": null,
+      "locationPrecision": "outside-region-modelled",
+      "kind": "central-campus",
+      "learnerCapacity": 40,
+      "totalOccupancy": 50,
+      "computers": 40,
+      "stepFreeAccess": true,
+      "connectivityMbps": 200,
+      "permission": "simulated-confirmed",
+      "availability": "simulated-confirmed",
+      "existence": "simulated",
+      "supportsModels": [
+        "centralised"
+      ],
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "notesEn": "Modelled central venue outside Al Dhafra; travel from the modelled matrix."
+    },
+    {
+      "id": "DEMO-F02",
+      "orgId": "DEMO-ORG-HUB",
+      "nameEn": "Madinat Zayed community learning hub (demo)",
+      "nameAr": "مركز تعلم مجتمعي في مدينة زايد (تجريبي)",
+      "communityId": "MZ",
+      "lat": 23.684,
+      "lon": 53.705,
+      "locationPrecision": "community-centroid",
+      "kind": "community-hub",
+      "learnerCapacity": 32,
+      "totalOccupancy": 40,
+      "computers": 32,
+      "stepFreeAccess": true,
+      "connectivityMbps": 50,
+      "permission": "simulated-confirmed",
+      "availability": "simulated-confirmed",
+      "existence": "simulated",
+      "supportsModels": [
+        "local"
+      ],
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "notesEn": "Illustrative local venue; plotted at the community centroid, not a real address."
+    },
+    {
+      "id": "DEMO-F03",
+      "orgId": "DEMO-ORG-SCH",
+      "nameEn": "Madinat Zayed secondary STEM lab (demo)",
+      "nameAr": "مختبر العلوم في مدرسة ثانوية بمدينة زايد (تجريبي)",
+      "communityId": "MZ",
+      "lat": 23.684,
+      "lon": 53.705,
+      "locationPrecision": "community-centroid",
+      "kind": "school-lab",
+      "learnerCapacity": 30,
+      "totalOccupancy": 36,
+      "computers": 30,
+      "stepFreeAccess": true,
+      "connectivityMbps": 100,
+      "permission": "simulated-confirmed",
+      "availability": "simulated-confirmed",
+      "existence": "simulated",
+      "supportsModels": [
+        "hybrid"
+      ],
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "notesEn": "Illustrative school host for hybrid delivery with a local facilitator."
+    },
+    {
+      "id": "DEMO-F04",
+      "orgId": "DEMO-ORG-HUB",
+      "nameEn": "Liwa community learning hub (demo)",
+      "nameAr": "مركز تعلم مجتمعي في ليوا (تجريبي)",
+      "communityId": "LIW",
+      "lat": 23.124,
+      "lon": 53.774,
+      "locationPrecision": "community-centroid",
+      "kind": "community-hub",
+      "learnerCapacity": 24,
+      "totalOccupancy": 30,
+      "computers": 20,
+      "stepFreeAccess": true,
+      "connectivityMbps": 40,
+      "permission": "simulated-confirmed",
+      "availability": "unknown",
+      "existence": "simulated",
+      "supportsModels": [
+        "local",
+        "hybrid"
+      ],
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "notesEn": "Availability not yet confirmed."
+    },
+    {
+      "id": "DEMO-F05",
+      "orgId": "DEMO-ORG-SCH",
+      "nameEn": "Al Mirfa school science room (demo)",
+      "nameAr": "غرفة العلوم في مدرسة المرفأ (تجريبية)",
+      "communityId": "MRF",
+      "lat": 24.096,
+      "lon": 53.443,
+      "locationPrecision": "community-centroid",
+      "kind": "school-lab",
+      "learnerCapacity": 20,
+      "totalOccupancy": 25,
+      "computers": 20,
+      "stepFreeAccess": null,
+      "connectivityMbps": null,
+      "permission": "unknown",
+      "availability": "unknown",
+      "existence": "simulated",
+      "supportsModels": [
+        "hybrid"
+      ],
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "notesEn": "Connectivity and step-free access not documented."
+    },
+    {
+      "id": "DEMO-F06",
+      "orgId": "DEMO-ORG-SCH",
+      "nameEn": "Dalma school lab (demo)",
+      "nameAr": "مختبر مدرسي في دلما (تجريبي)",
+      "communityId": "DLM",
+      "lat": 24.505,
+      "lon": 52.306,
+      "locationPrecision": "community-centroid",
+      "kind": "school-lab",
+      "learnerCapacity": 12,
+      "totalOccupancy": 16,
+      "computers": 12,
+      "stepFreeAccess": true,
+      "connectivityMbps": 20,
+      "permission": "simulated-confirmed",
+      "availability": "simulated-confirmed",
+      "existence": "simulated",
+      "supportsModels": [
+        "hybrid"
+      ],
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "notesEn": "Island community; hybrid delivery avoids ferry travel."
+    },
+    {
+      "id": "DEMO-F07",
+      "orgId": "DEMO-ORG-HUB",
+      "nameEn": "Al Sila community centre room (demo)",
+      "nameAr": "قاعة في مركز السلع المجتمعي (تجريبية)",
+      "communityId": "SIL",
+      "lat": 24.035,
+      "lon": 51.756,
+      "locationPrecision": "community-centroid",
+      "kind": "community-hub",
+      "learnerCapacity": 15,
+      "totalOccupancy": 20,
+      "computers": 10,
+      "stepFreeAccess": true,
+      "connectivityMbps": 30,
+      "permission": "unknown",
+      "availability": "unknown",
+      "existence": "simulated",
+      "supportsModels": [
+        "local",
+        "hybrid"
+      ],
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "notesEn": "Permission and availability pending."
+    },
+    {
+      "id": "REF-F-HCT-MZ",
+      "orgId": "REF-ORG-HCT",
+      "nameEn": "HCT Al Dhafra — Madinat Zayed campus (documented)",
+      "nameAr": "كليات التقنية العليا — حرم مدينة زايد (موثّق)",
+      "communityId": "MZ",
+      "lat": 23.684,
+      "lon": 53.705,
+      "locationPrecision": "community-centroid",
+      "kind": "documented-campus",
+      "learnerCapacity": null,
+      "totalOccupancy": null,
+      "computers": null,
+      "stepFreeAccess": null,
+      "connectivityMbps": null,
+      "permission": "unknown",
+      "availability": "unknown",
+      "existence": "verified",
+      "supportsModels": [
+        "local"
+      ],
+      "origin": "verified",
+      "sourceIds": [
+        "S09"
+      ],
+      "notesEn": "Existence documented [S09]. Capacity, equipment, availability, permission and participation unknown — not a partner."
+    },
+    {
+      "id": "REF-F-HCT-DHN",
+      "orgId": "REF-ORG-HCT",
+      "nameEn": "HCT Al Dhafra — Al Dhannah campus (documented)",
+      "nameAr": "كليات التقنية العليا — حرم الظنة (موثّق)",
+      "communityId": "DHN",
+      "lat": 24.093,
+      "lon": 52.705,
+      "locationPrecision": "community-centroid",
+      "kind": "documented-campus",
+      "learnerCapacity": null,
+      "totalOccupancy": null,
+      "computers": null,
+      "stepFreeAccess": null,
+      "connectivityMbps": null,
+      "permission": "unknown",
+      "availability": "unknown",
+      "existence": "verified",
+      "supportsModels": [
+        "local"
+      ],
+      "origin": "verified",
+      "sourceIds": [
+        "S09"
+      ],
+      "notesEn": "Existence documented [S09]. No availability or participation inferred."
+    }
+  ],
+  "labResources": [
+    {
+      "id": "DEMO-LAB-001",
+      "nameEn": "Robotics kit set (central campus)",
+      "nameAr": "مجموعة روبوتات (الحرم المركزي)",
+      "category": "physical",
+      "equipmentType": "robotics-kit",
+      "quantity": 12,
+      "facilityId": "DEMO-F01",
+      "topicIds": [
+        "TOP-AIR"
+      ],
+      "minGrade": 9,
+      "safetyNotesEn": "Low-voltage kits; adult supervision; battery handling procedure.",
+      "operational": "demonstration-record",
+      "availability": "simulated-confirmed",
+      "origin": "simulated"
+    },
+    {
+      "id": "DEMO-LAB-002",
+      "nameEn": "Portable robotics kit set (stationed at MZ hub)",
+      "nameAr": "مجموعة روبوتات متنقلة (في مركز مدينة زايد)",
+      "category": "portable",
+      "equipmentType": "robotics-kit",
+      "quantity": 10,
+      "facilityId": "DEMO-F02",
+      "topicIds": [
+        "TOP-AIR"
+      ],
+      "minGrade": 9,
+      "safetyNotesEn": "Transport in padded cases; inventory check before and after session.",
+      "operational": "demonstration-record",
+      "availability": "simulated-confirmed",
+      "origin": "simulated"
+    },
+    {
+      "id": "DEMO-LAB-003",
+      "nameEn": "Robotics kit set (MZ school STEM lab)",
+      "nameAr": "مجموعة روبوتات (مختبر مدرسة مدينة زايد)",
+      "category": "physical",
+      "equipmentType": "robotics-kit",
+      "quantity": 10,
+      "facilityId": "DEMO-F03",
+      "topicIds": [
+        "TOP-AIR"
+      ],
+      "minGrade": 9,
+      "safetyNotesEn": "School lab safety rules apply; facilitator present.",
+      "operational": "demonstration-record",
+      "availability": "simulated-confirmed",
+      "origin": "simulated"
+    },
+    {
+      "id": "DEMO-LAB-004",
+      "nameEn": "Robotics kit set (Liwa hub)",
+      "nameAr": "مجموعة روبوتات (مركز ليوا)",
+      "category": "physical",
+      "equipmentType": "robotics-kit",
+      "quantity": 6,
+      "facilityId": "DEMO-F04",
+      "topicIds": [
+        "TOP-AIR"
+      ],
+      "minGrade": 9,
+      "safetyNotesEn": "Adult supervision required.",
+      "operational": "demonstration-record",
+      "availability": "simulated-confirmed",
+      "origin": "simulated"
+    },
+    {
+      "id": "DEMO-LAB-005",
+      "nameEn": "Robotics kit set (Dalma school lab)",
+      "nameAr": "مجموعة روبوتات (مختبر مدرسة دلما)",
+      "category": "physical",
+      "equipmentType": "robotics-kit",
+      "quantity": 4,
+      "facilityId": "DEMO-F06",
+      "topicIds": [
+        "TOP-AIR"
+      ],
+      "minGrade": 9,
+      "safetyNotesEn": "Adult supervision required.",
+      "operational": "demonstration-record",
+      "availability": "simulated-confirmed",
+      "origin": "simulated"
+    },
+    {
+      "id": "DEMO-LAB-006",
+      "nameEn": "Mobile sensor & electronics kit pool",
+      "nameAr": "مخزون متنقل لأدوات الحساسات والإلكترونيات",
+      "category": "portable",
+      "equipmentType": "sensor-kit",
+      "quantity": 12,
+      "facilityId": null,
+      "topicIds": [
+        "TOP-AIR",
+        "TOP-ENV"
+      ],
+      "minGrade": 7,
+      "safetyNotesEn": "Soldering excluded for under-16s; eye protection for wiring tasks.",
+      "operational": "demonstration-record",
+      "availability": "unknown",
+      "origin": "simulated"
+    },
+    {
+      "id": "REM-LAB-001",
+      "nameEn": "Remote real-hardware laboratory (category)",
+      "nameAr": "مختبر عن بُعد بأجهزة حقيقية (فئة)",
+      "category": "remote",
+      "equipmentType": "remote-lab",
+      "quantity": null,
+      "facilityId": null,
+      "topicIds": [
+        "TOP-AIR",
+        "TOP-STEM"
+      ],
+      "minGrade": 9,
+      "safetyNotesEn": "Requires licensed provider and safeguarding review.",
+      "operational": "not-integrated",
+      "availability": "unknown",
+      "origin": "unverified"
+    },
+    {
+      "id": "SIM-LAB-001",
+      "nameEn": "Two-joint robot arm simulator",
+      "nameAr": "محاكي ذراع روبوتية بمفصلين",
+      "category": "simulation",
+      "equipmentType": "simulation",
+      "quantity": null,
+      "facilityId": null,
+      "topicIds": [
+        "TOP-AIR"
+      ],
+      "minGrade": 9,
+      "safetyNotesEn": "Simulation only — controls no hardware.",
+      "operational": "in-browser-simulation",
+      "availability": "simulated-confirmed",
+      "origin": "simulated"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "DEMO-OPP-001",
+      "titleEn": "After-school robotics club — Liwa (demo)",
+      "titleAr": "نادي الروبوتات بعد المدرسة — ليوا (تجريبي)",
+      "topicId": "TOP-AIR",
+      "providerId": "DEMO-ORG-HUB",
+      "communityId": "LIW",
+      "venueLabel": "Liwa community learning hub (demo)",
+      "minGrade": 9,
+      "maxGrade": 12,
+      "formats": [
+        "in-person"
+      ],
+      "slots": [
+        "weekday-pm"
+      ],
+      "seats": 8,
+      "feeAed": 0,
+      "travelMinFrom": {
+        "LIW": 10
+      },
+      "stepFreeAccess": true,
+      "dates": "Weekly, Term 2 (illustrative)",
+      "includedInMatching": true,
+      "status": "demo",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "summaryEn": "Eight free seats for Grades 9–12, weekday afternoons.",
+      "summaryAr": "ثمانية مقاعد مجانية للصفوف 9–12 بعد الظهر في أيام الأسبوع.",
+      "eligibleCommunities": [
+        "LIW"
+      ]
+    },
+    {
+      "id": "DEMO-OPP-002",
+      "titleEn": "Junior coding & robots club — Madinat Zayed (demo)",
+      "titleAr": "نادي البرمجة والروبوتات للناشئة — مدينة زايد (تجريبي)",
+      "topicId": "TOP-AIR",
+      "providerId": "DEMO-ORG-SCH",
+      "communityId": "MZ",
+      "venueLabel": "Madinat Zayed school (demo)",
+      "minGrade": 6,
+      "maxGrade": 8,
+      "formats": [
+        "in-person"
+      ],
+      "slots": [
+        "weekday-pm"
+      ],
+      "seats": 15,
+      "feeAed": 0,
+      "travelMinFrom": {
+        "MZ": 15
+      },
+      "stepFreeAccess": true,
+      "dates": "Weekly (illustrative)",
+      "includedInMatching": true,
+      "status": "demo",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "summaryEn": "For Grades 6–8 only — outside the Grades 9–12 template.",
+      "summaryAr": "للصفوف 6–8 فقط.",
+      "eligibleCommunities": [
+        "MZ"
+      ]
+    },
+    {
+      "id": "DEMO-OPP-003",
+      "titleEn": "Weekend AI programme — central campus (demo)",
+      "titleAr": "برنامج الذكاء الاصطناعي في عطلة نهاية الأسبوع — حرم مركزي (تجريبي)",
+      "topicId": "TOP-AIR",
+      "providerId": "DEMO-ORG-UNI",
+      "communityId": null,
+      "venueLabel": "Illustrative central campus (outside Al Dhafra)",
+      "minGrade": 9,
+      "maxGrade": 12,
+      "formats": [
+        "in-person"
+      ],
+      "slots": [
+        "weekend"
+      ],
+      "seats": 0,
+      "feeAed": 0,
+      "travelMinFrom": {
+        "MZ": 150,
+        "LIW": 200,
+        "GHY": 180,
+        "DHN": 170,
+        "MRF": 110,
+        "SIL": 240,
+        "DLM": 300
+      },
+      "stepFreeAccess": true,
+      "dates": "Current cohort full (illustrative)",
+      "includedInMatching": true,
+      "status": "demo",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "summaryEn": "No seats remaining in the current cohort.",
+      "summaryAr": "لا توجد مقاعد متبقية في الدفعة الحالية.",
+      "eligibleCommunities": null
+    },
+    {
+      "id": "DEMO-OPP-004",
+      "titleEn": "STEM & robotics club — Al Dhannah (demo)",
+      "titleAr": "نادي العلوم والروبوتات — الظنة (تجريبي)",
+      "topicId": "TOP-AIR",
+      "providerId": "DEMO-ORG-PRV",
+      "communityId": "DHN",
+      "venueLabel": "Al Dhannah school (demo)",
+      "minGrade": 9,
+      "maxGrade": 12,
+      "formats": [
+        "in-person",
+        "hybrid"
+      ],
+      "slots": [
+        "weekday-pm",
+        "school-day"
+      ],
+      "seats": 20,
+      "feeAed": 0,
+      "travelMinFrom": {
+        "DHN": 10
+      },
+      "stepFreeAccess": true,
+      "dates": "Twice weekly (illustrative)",
+      "includedInMatching": true,
+      "status": "demo",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "summaryEn": "Twenty free seats for Grades 9–12.",
+      "summaryAr": "عشرون مقعداً مجانياً للصفوف 9–12.",
+      "eligibleCommunities": [
+        "DHN"
+      ]
+    },
+    {
+      "id": "DEMO-OPP-005",
+      "titleEn": "Remote AI evenings (demo)",
+      "titleAr": "أمسيات الذكاء الاصطناعي عن بُعد (تجريبي)",
+      "topicId": "TOP-AIR",
+      "providerId": "DEMO-ORG-UNI",
+      "communityId": null,
+      "venueLabel": "Online (supervised, school-mediated)",
+      "minGrade": 9,
+      "maxGrade": 12,
+      "formats": [
+        "remote"
+      ],
+      "slots": [
+        "evening"
+      ],
+      "seats": 10,
+      "feeAed": 0,
+      "travelMinFrom": {},
+      "stepFreeAccess": true,
+      "dates": "Monthly (illustrative)",
+      "includedInMatching": true,
+      "status": "demo",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "summaryEn": "Remote evening sessions for learners who prefer remote formats.",
+      "summaryAr": "جلسات مسائية عن بُعد للطلبة الذين يفضلون التعلم عن بُعد.",
+      "eligibleCommunities": null
+    },
+    {
+      "id": "DEMO-OPP-006",
+      "titleEn": "Night-sky observation session — Liwa (demo)",
+      "titleAr": "جلسة رصد السماء ليلاً — ليوا (تجريبية)",
+      "topicId": "TOP-ASTRO",
+      "providerId": "DEMO-ORG-PRV",
+      "communityId": "LIW",
+      "venueLabel": "Liwa desert site (demo)",
+      "minGrade": 6,
+      "maxGrade": 12,
+      "formats": [
+        "in-person"
+      ],
+      "slots": [
+        "evening"
+      ],
+      "seats": 25,
+      "feeAed": 50,
+      "travelMinFrom": {
+        "LIW": 20,
+        "MZ": 60
+      },
+      "stepFreeAccess": false,
+      "dates": "Seasonal (illustrative)",
+      "includedInMatching": true,
+      "status": "demo",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "summaryEn": "Guided observation evening; illustrative fee.",
+      "summaryAr": "أمسية رصد بإرشاد؛ رسوم توضيحية.",
+      "eligibleCommunities": [
+        "LIW",
+        "MZ"
+      ]
+    },
+    {
+      "id": "DEMO-OPP-007",
+      "titleEn": "Coastal environment field day — Al Mirfa (demo)",
+      "titleAr": "يوم ميداني للبيئة الساحلية — المرفأ (تجريبي)",
+      "topicId": "TOP-ENV",
+      "providerId": "DEMO-ORG-PRV",
+      "communityId": "MRF",
+      "venueLabel": "Al Mirfa coast (demo)",
+      "minGrade": 7,
+      "maxGrade": 12,
+      "formats": [
+        "in-person"
+      ],
+      "slots": [
+        "weekend"
+      ],
+      "seats": null,
+      "feeAed": 0,
+      "travelMinFrom": {
+        "MRF": 10
+      },
+      "stepFreeAccess": null,
+      "dates": null,
+      "includedInMatching": true,
+      "status": "demo",
+      "origin": "simulated",
+      "sourceIds": [
+        "SYN-02"
+      ],
+      "summaryEn": "Seat availability not yet known.",
+      "summaryAr": "توفر المقاعد غير معروف بعد.",
+      "eligibleCommunities": [
+        "MRF"
+      ]
+    },
+    {
+      "id": "REF-OPP-KU",
+      "titleEn": "Khalifa University AI Winter Camp 2026",
+      "titleAr": "مخيم جامعة خليفة الشتوي للذكاء الاصطناعي 2026",
+      "topicId": "TOP-AIR",
+      "providerId": null,
+      "communityId": null,
+      "venueLabel": "Khalifa University (Abu Dhabi)",
+      "minGrade": 9,
+      "maxGrade": 12,
+      "formats": [
+        "in-person"
+      ],
+      "slots": null,
+      "seats": null,
+      "feeAed": 0,
+      "travelMinFrom": {},
+      "stepFreeAccess": null,
+      "dates": null,
+      "includedInMatching": false,
+      "status": "reference-information",
+      "origin": "verified",
+      "sourceIds": [
+        "S08"
+      ],
+      "summaryEn": "Published programme: free for selected participants. Eligibility, dates and seats must be checked at the source. Not a WASL partner.",
+      "summaryAr": "برنامج منشور: مجاني للمشاركين المختارين. يجب التحقق من الأهلية والمواعيد والمقاعد من المصدر. ليس شريكاً لوصل.",
+      "eligibleCommunities": null
+    },
+    {
+      "id": "HIST-OPP-EC",
+      "titleEn": "Emirati Coder (2018 regional programme)",
+      "titleAr": "المبرمج الإماراتي (برنامج إقليمي 2018)",
+      "topicId": "TOP-CODE",
+      "providerId": null,
+      "communityId": null,
+      "venueLabel": "Al Dhafra (historical)",
+      "minGrade": 9,
+      "maxGrade": 12,
+      "formats": [
+        "in-person"
+      ],
+      "slots": null,
+      "seats": null,
+      "feeAed": null,
+      "travelMinFrom": {},
+      "stepFreeAccess": null,
+      "dates": "2018",
+      "includedInMatching": false,
+      "status": "historical",
+      "origin": "verified",
+      "sourceIds": [
+        "S06"
+      ],
+      "summaryEn": "Historical precedent: targeted about 500 Al Dhafra students. Target, not verified attendance.",
+      "summaryAr": "سابقة تاريخية: استهدف نحو 500 طالب في الظفرة. مستهدف وليس حضوراً موثقاً.",
+      "eligibleCommunities": null
+    }
+  ],
+  "coverage": [
+    {
+      "communityId": "MZ",
+      "topicId": "TOP-AIR",
+      "complete": true,
+      "note": "Synthetic fixture: catalogue declared complete."
+    },
+    {
+      "communityId": "LIW",
+      "topicId": "TOP-AIR",
+      "complete": true,
+      "note": "Synthetic fixture: catalogue declared complete."
+    },
+    {
+      "communityId": "GHY",
+      "topicId": "TOP-AIR",
+      "complete": false,
+      "note": "Catalogue coverage not established — requests remain unknown, not unmet."
+    },
+    {
+      "communityId": "DHN",
+      "topicId": "TOP-AIR",
+      "complete": true,
+      "note": "Synthetic fixture: catalogue declared complete."
+    },
+    {
+      "communityId": "MRF",
+      "topicId": "TOP-AIR",
+      "complete": true,
+      "note": "Synthetic fixture: catalogue declared complete."
+    },
+    {
+      "communityId": "SIL",
+      "topicId": "TOP-AIR",
+      "complete": true,
+      "note": "Synthetic fixture: catalogue declared complete."
+    },
+    {
+      "communityId": "DLM",
+      "topicId": "TOP-AIR",
+      "complete": true,
+      "note": "Synthetic fixture: catalogue declared complete."
+    }
+  ]
+}

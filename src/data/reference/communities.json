@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "notice": "Coordinates are approximate town-centre positions (estimated, roughly ±5 km) for orientation only. Verify against an official gazetteer before operational use.",
+  "communities": [
+    { "id": "MZ", "nameEn": "Madinat Zayed", "nameAr": "مدينة زايد", "lat": 23.684, "lon": 53.705, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
+    { "id": "LIW", "nameEn": "Liwa", "nameAr": "ليوا", "lat": 23.124, "lon": 53.774, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
+    { "id": "GHY", "nameEn": "Ghayathi", "nameAr": "غياثي", "lat": 23.837, "lon": 52.807, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
+    { "id": "DHN", "nameEn": "Al Dhannah", "nameAr": "الظنة", "lat": 24.093, "lon": 52.705, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
+    { "id": "MRF", "nameEn": "Al Mirfa", "nameAr": "المرفأ", "lat": 24.096, "lon": 53.443, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
+    { "id": "SIL", "nameEn": "Al Sila", "nameAr": "السلع", "lat": 24.035, "lon": 51.756, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
+    { "id": "DLM", "nameEn": "Dalma", "nameAr": "دلما", "lat": 24.505, "lon": 52.306, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] }
+  ],
+  "topics": [
+    { "id": "TOP-STEM", "nameEn": "STEM", "nameAr": "العلوم والتكنولوجيا", "parentId": null, "aliases": ["science", "technology"] },
+    { "id": "TOP-AIR", "nameEn": "Applied AI & Robotics", "nameAr": "الذكاء الاصطناعي التطبيقي والروبوتات", "parentId": "TOP-STEM", "aliases": ["ai", "robotics", "artificial intelligence", "روبوت"] },
+    { "id": "TOP-CODE", "nameEn": "Coding & Computing", "nameAr": "البرمجة والحوسبة", "parentId": "TOP-STEM", "aliases": ["programming", "coding", "computer science"] },
+    { "id": "TOP-ASTRO", "nameEn": "Astronomy & Space", "nameAr": "الفلك والفضاء", "parentId": "TOP-STEM", "aliases": ["space", "astronomy"] },
+    { "id": "TOP-ENV", "nameEn": "Environmental Science", "nameAr": "علوم البيئة", "parentId": "TOP-STEM", "aliases": ["sustainability", "environment"] }
+  ]
+}

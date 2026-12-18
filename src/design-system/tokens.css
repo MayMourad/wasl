@@ -1,0 +1,77 @@
+/* WASL — Contemporary Heritage design tokens (report p.7) */
+:root {
+  /* Palette */
+  --c-parchment: #faf5ec;
+  --c-porcelain: #ffffff;
+  --c-aubergine: #392c40;
+  --c-terracotta: #965341;
+  --c-olive: #626b46;
+  --c-sandstone: #c9a778;
+  --c-slate: #6c656b;
+  --c-olive-mist: #e5e8db;
+  --c-clay-wash: #efdfd6;
+  --c-soft-sand: #eee5d6;
+  --c-warm-border: #e3dcd3;
+
+  /* Derived (contrast-checked against parchment / porcelain) */
+  --c-terracotta-deep: #7d4434; /* hover / pressed */
+  --c-border-strong: #a99f95; /* control outlines ≥ 3:1 on parchment */
+  --c-aubergine-08: rgba(57, 44, 64, 0.08);
+  --c-focus: #965341;
+  --c-danger: #8f2f2a;
+
+  /* Semantic */
+  --bg: var(--c-parchment);
+  --surface: var(--c-porcelain);
+  --surface-2: var(--c-soft-sand);
+  --text: var(--c-aubergine);
+  --text-2: var(--c-slate);
+  --accent: var(--c-terracotta);
+  --equity: var(--c-olive);
+  --border: var(--c-warm-border);
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --fs-display: clamp(2.4rem, 1.4rem + 4.2vw, 4.6rem);
+
+  /* Spacing scale 4/8/12/16/24/32/48/64 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-lg: 12px;
+
+  --shadow-1: 0 1px 2px rgba(57, 44, 64, 0.06);
+
+  --t-fast: 140ms;
+  --t-base: 200ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --container: 1240px;
+  --container-narrow: 760px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-base: 0ms;
+  }
+}

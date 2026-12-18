@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "notice": "Field-level provenance for values used in calculations. Entity-level origin applies where a field is not listed.",
+  "fields": [
+    { "entityType": "researchFigure", "entityId": "RF-POP", "fieldPath": "value", "sourceId": "S02", "origin": "verified", "asOf": "2024", "assumptions": "Published census figure." },
+    { "entityType": "researchFigure", "entityId": "RF-STU", "fieldPath": "value", "sourceId": "S03", "origin": "reported", "asOf": "2023-24", "assumptions": "Secondary reporting citing SCAD/ADEK." },
+    { "entityType": "researchFigure", "entityId": "RF-SEC", "fieldPath": "value", "sourceId": "S05", "origin": "estimated", "asOf": "2022", "assumptions": "22.74% emirate-wide secondary share applied to the regional total." },
+    { "entityType": "researchFigure", "entityId": "RF-480", "fieldPath": "value", "sourceId": "S05", "origin": "estimated", "asOf": "2026-12-18", "assumptions": "10% of rounded proxy; hypothetical." },
+    { "entityType": "model", "entityId": "*", "fieldPath": "instructor", "sourceId": "S16", "origin": "estimated", "asOf": "2026-12", "assumptions": "4 billable hours × AED 150; tutoring average used only as a labour proxy." },
+    { "entityType": "model", "entityId": "*", "fieldPath": "materials", "sourceId": "EST-01", "origin": "estimated", "asOf": "2026-12-18", "assumptions": "AED 20 per planned learner." },
+    { "entityType": "model", "entityId": "*", "fieldPath": "supervision", "sourceId": "EST-01", "origin": "estimated", "asOf": "2026-12-18", "assumptions": "Two accompanying staff; AED 300 total." },
+    { "entityType": "model", "entityId": "centralised", "fieldPath": "learnerTransport", "sourceId": "S15", "origin": "estimated", "asOf": "2026-12", "assumptions": "AED 1,500 route assumption; S15 advertises from AED 1,150/day within Abu Dhabi. Not a quote." },
+    { "entityType": "model", "entityId": "local", "fieldPath": "expertTravel", "sourceId": "EST-01", "origin": "estimated", "asOf": "2026-12-18", "assumptions": "Expert return travel and time, AED 500." },
+    { "entityType": "model", "entityId": "local", "fieldPath": "facilitySetup", "sourceId": "EST-01", "origin": "estimated", "asOf": "2026-12-18", "assumptions": "AED 150 room setup." },
+    { "entityType": "model", "entityId": "hybrid", "fieldPath": "localFacilitator", "sourceId": "EST-01", "origin": "estimated", "asOf": "2026-12-18", "assumptions": "AED 300 local facilitator." },
+    { "entityType": "model", "entityId": "hybrid", "fieldPath": "digitalSetup", "sourceId": "EST-01", "origin": "estimated", "asOf": "2026-12-18", "assumptions": "AED 150 streaming and connectivity setup." },
+    { "entityType": "model", "entityId": "*", "fieldPath": "rubric", "sourceId": "POL-01", "origin": "unverified", "asOf": "2026-12-18", "assumptions": "Synthetic quality ratings: centralised 20/20, local 18/20, hybrid 17/20." },
+    { "entityType": "model", "entityId": "*", "fieldPath": "learnerTravelMin", "sourceId": "EST-02", "origin": "estimated", "asOf": "2026-12-18", "assumptions": "Modelled travel minutes, not routed." },
+    { "entityType": "policy", "entityId": "scoring", "fieldPath": "weights", "sourceId": "POL-01", "origin": "unverified", "asOf": "2026-12-18", "assumptions": "45/30/25 configurable planning weights." },
+    { "entityType": "policy", "entityId": "scoring", "fieldPath": "costReferenceAed", "sourceId": "POL-01", "origin": "unverified", "asOf": "2026-12-18", "assumptions": "AED 65 provisional internal reference." },
+    { "entityType": "policy", "entityId": "equity", "fieldPath": "weights", "sourceId": "POL-02", "origin": "unverified", "asOf": "2026-12-18", "assumptions": "45/35/20; saturation 30 learners and 90 minutes." },
+    { "entityType": "request", "entityId": "*", "fieldPath": "*", "sourceId": "SYN-01", "origin": "simulated", "asOf": "2026-12-18", "assumptions": "Synthetic learners and accessibility flags." },
+    { "entityType": "request", "entityId": "*", "fieldPath": "travelToProvisionMin", "sourceId": "EST-02", "origin": "estimated", "asOf": "2026-12-18", "assumptions": "Modelled proxy: travel to the nearest documented campus [S09]." },
+    { "entityType": "community", "entityId": "*", "fieldPath": "lat,lon", "sourceId": "EST-03", "origin": "estimated", "asOf": "2026-12-18", "assumptions": "Approximate town centres." },
+    { "entityType": "facility", "entityId": "REF-F-HCT-MZ", "fieldPath": "existence", "sourceId": "S09", "origin": "verified", "asOf": "2026", "assumptions": "Existence only." },
+    { "entityType": "facility", "entityId": "REF-F-HCT-MZ", "fieldPath": "learnerCapacity", "sourceId": null, "origin": "unverified", "asOf": null, "assumptions": "Unknown — not assumed." },
+    { "entityType": "facility", "entityId": "DEMO-*", "fieldPath": "*", "sourceId": "SYN-02", "origin": "simulated", "asOf": "2026-12-18", "assumptions": "Illustrative demonstration records." }
+  ]
+}
