@@ -15,7 +15,7 @@ export default function AccessibilityPage() {
 
   return (
     <>
-      <PageHeader eyebrow="WASL Insights" title={t('access.title')} lede={t('access.lede')}>
+      <PageHeader index="05" eyebrow="WASL Insights" title={t('access.title')} lede={t('access.lede')}>
         <GroupSelect id="acc-group" label={t('access.group')} />
       </PageHeader>
       {!planner || learners.length === 0 ? (
@@ -49,7 +49,7 @@ export default function AccessibilityPage() {
             </div>
           </Section>
           <Section title={t('access.factorTitle')}>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="table">
                 <thead>
                   <tr>
@@ -81,7 +81,7 @@ export default function AccessibilityPage() {
           </Section>
           <Section title={t('access.matrixTitle')}>
             <p className="small muted">{t('access.matrixNote')}</p>
-            <div className="table-wrap" style={{ maxHeight: 460, overflowY: 'auto' }}>
+            <div className="table-wrap" tabIndex={0} style={{ maxHeight: 460, overflowY: 'auto' }}>
               <table className="table reach-grid">
                 <thead>
                   <tr>

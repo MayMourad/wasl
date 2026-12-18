@@ -1,30 +1,33 @@
-import { RoleNotice } from '../components/ui';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Languages, Menu, ShieldAlert, X } from 'lucide-react';
-import { Lockup } from '../components/Logo';
+import { RoleNotice } from '../components/ui';
+import { ConfluenceSymbol, Lockup } from '../components/Logo';
 import { useAppState } from '../services/AppState';
 import { useT, type TKey } from '../localisation/i18n';
+import { useRevealObserver } from '../motion/Reveal';
 import type { Role } from '../types';
 
 const ROLES: Role[] = ['student', 'coordinator', 'provider', 'expert', 'decision-maker', 'admin'];
 
-const NAV: { to: string; key: TKey }[] = [
-  { to: '/discover', key: 'nav.discover' },
-  { to: '/connect', key: 'nav.connect' },
-  { to: '/labs', key: 'nav.labs' },
-  { to: '/hubs', key: 'nav.hubs' },
-  { to: '/insights', key: 'nav.insights' },
-  { to: '/about', key: 'nav.about' },
+const NAV: { to: string; key: TKey; desc: TKey }[] = [
+  { to: '/discover', key: 'nav.discover', desc: 'nav.desc.discover' },
+  { to: '/connect', key: 'nav.connect', desc: 'nav.desc.connect' },
+  { to: '/labs', key: 'nav.labs', desc: 'nav.desc.labs' },
+  { to: '/hubs', key: 'nav.hubs', desc: 'nav.desc.hubs' },
+  { to: '/insights', key: 'nav.insights', desc: 'nav.desc.insights' },
 ];
+
+const pad = (n: number) => String(n).padStart(2, '0');
 
 function RoleSelect({ id }: { id: string }) {
   const { state, dispatch } = useAppState();
   const { t } = useT();
   return (
-    <label className="role-select-wrap row" style={{ gap: 6 }} htmlFor={id} title={t('role.hint')}>
-      <span className="label-text xs muted">{t('role.label')}</span>
-      <select id={id} className="input input-sm" style={{ width: 'auto', minWidth: 150 }} value={state.role} onChange={(e) => dispatch({ type: 'role', role: e.target.value as Role })} aria-describedby={`${id}-hint`}>
+    <label className="role-pill icon-btn" htmlFor={id} title={t('role.hint')}>
+      <span className="label" aria-hidden="true">
+        {t('role.label')}
+      </span>
+      <select id={id} value={state.role} onChange={(e) => dispatch({ type: 'role', role: e.target.value as Role })} aria-label={t('role.label')} aria-describedby={`${id}-hint`}>
         {ROLES.map((r) => (
           <option key={r} value={r}>
             {t(`role.${r}` as TKey)}
@@ -38,19 +41,145 @@ function RoleSelect({ id }: { id: string }) {
   );
 }
 
-export function SiteLayout() {
-  const { state, dispatch, recovered } = useAppState();
+function LangButton() {
+  const { dispatch } = useAppState();
   const { t, lang } = useT();
+  return (
+    <button
+      type="button"
+      className="icon-btn"
+      onClick={() => dispatch({ type: 'lang', lang: lang === 'en' ? 'ar' : 'en' })}
+      lang={lang === 'en' ? 'ar' : 'en'}
+      aria-label={`${t('lang.label')}: ${t('lang.switch')}`}
+    >
+      <span className="roll" aria-hidden="true">
+        <span>{t('lang.switch')}</span>
+        <span>{t('lang.switch')}</span>
+      </span>
+    </button>
+  );
+}
+
+/** Full-screen editorial index: the menu on small screens and a site map on large ones. */
+function IndexOverlay({ onClose }: { onClose: () => void }) {
+  const { state } = useAppState();
+  const { t } = useT();
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null;
+    ref.current?.querySelector<HTMLElement>('button')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'Tab' && ref.current) {
+        const items = [...ref.current.querySelectorAll<HTMLElement>('a, button, select')];
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+      prev?.focus?.();
+    };
+  }, [onClose]);
+
+  const extra: { to: string; key: TKey; desc: TKey }[] = [{ to: '/about', key: 'nav.about', desc: 'nav.desc.about' }];
+  if (state.role === 'student') extra.push({ to: '/profile', key: 'nav.profile', desc: 'nav.desc.profile' });
+  if (state.role === 'admin') extra.push({ to: '/admin', key: 'nav.admin', desc: 'nav.desc.admin' });
+  const all = [{ to: '/', key: 'nav.home' as TKey, desc: 'nav.desc.home' as TKey }, ...NAV, ...extra];
+
+  return (
+    <div className="index-overlay" role="dialog" aria-modal="true" aria-label={t('nav.index')} id="site-index" ref={ref}>
+      <div className="container">
+        <div className="top">
+          <Lockup size="sm" />
+          <button type="button" className="icon-btn menu-btn" aria-expanded="true" aria-controls="site-index" onClick={onClose}>
+            <span className="bars" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+            <span>{t('nav.close')}</span>
+          </button>
+        </div>
+        <div className="grid">
+          <nav aria-label={t('nav.index')}>
+            <ul className="index-list">
+              {all.map((n, i) => (
+                <li key={n.to} style={{ ['--i' as string]: i }}>
+                  <NavLink to={n.to} end={n.to === '/'} onClick={onClose}>
+                    <span className="idx" aria-hidden="true">
+                      {pad(i)}
+                    </span>
+                    <span className="big">{t(n.key)}</span>
+                    <span className="desc">{t(n.desc)}</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <aside className="index-side">
+            <p className="label" style={{ margin: 0 }}>
+              {t('role.label')}
+            </p>
+            <div>
+              <RoleSelect id="role-select-mobile" />
+            </div>
+            <p className="small muted" style={{ margin: 0 }}>
+              {t('role.hint')}
+            </p>
+            <div>
+              <LangButton />
+            </div>
+            <p className="serif" style={{ fontSize: 'var(--fs-2xl)', margin: 0, lineHeight: 1.1 }} lang="en" dir="ltr">
+              Knowledge beyond distance.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function SiteLayout() {
+  const { state, recovered } = useAppState();
+  const { t } = useT();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const location = useLocation();
+  useRevealObserver(location.pathname);
 
   useEffect(() => {
     setOpen(false);
-    window.scrollTo({ top: 0 });
-  }, [location.pathname]);
+    if (!location.hash) window.scrollTo({ top: 0 });
+  }, [location.pathname, location.hash]);
 
-  const showProfile = state.role === 'student';
-  const showAdmin = state.role === 'admin';
+  // Header: hairline once scrolled; tucks away while reading down, returns on any upward scroll.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (y > 520 && y > last + 4) setTucked(true);
+      else if (y < last - 4 || y <= 520) setTucked(false);
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const extraNav: { to: string; key: TKey }[] = [{ to: '/about', key: 'nav.about' }];
+  if (state.role === 'student') extraNav.push({ to: '/profile', key: 'nav.profile' });
+  if (state.role === 'admin') extraNav.push({ to: '/admin', key: 'nav.admin' });
 
   return (
     <>
@@ -59,56 +188,59 @@ export function SiteLayout() {
       </a>
       <div className="demo-strip" role="note">
         <div className="container">
-          <ShieldAlert size={14} aria-hidden="true" />
+          <span className="pulse" aria-hidden="true" />
           <span>{t('notice.demo')}</span>
+          <span className="meta-r" aria-hidden="true">
+            Al Dhafra · Abu Dhabi · UAE
+          </span>
         </div>
       </div>
-      <header className="site-header">
+      <header className={`site-header ${scrolled ? 'scrolled' : ''} ${tucked && !open ? 'tucked' : ''}`} onFocusCapture={() => setTucked(false)}>
         <div className="container bar">
           <Link to="/" className="brand-link" aria-label="WASL | وصل — home">
             <Lockup size="sm" />
           </Link>
-          <nav className={`primary-nav ${open ? 'open' : ''}`} aria-label={t('nav.primary')} id="primary-nav">
+          <nav className="primary-nav" aria-label={t('nav.primary')}>
             <ul>
-              {NAV.map((n) => (
+              {NAV.map((n, i) => (
                 <li key={n.to}>
-                  <NavLink to={n.to}>{t(n.key)}</NavLink>
+                  <NavLink to={n.to}>
+                    <span className="idx" aria-hidden="true">
+                      {pad(i + 1)}
+                    </span>
+                    <span className="roll">
+                      <span>{t(n.key)}</span>
+                      <span aria-hidden="true">{t(n.key)}</span>
+                    </span>
+                  </NavLink>
                 </li>
               ))}
-              {showProfile && (
-                <li>
-                  <NavLink to="/profile">{t('nav.profile')}</NavLink>
+              {extraNav.map((n) => (
+                <li key={n.to}>
+                  <NavLink to={n.to}>
+                    <span className="roll">
+                      <span>{t(n.key)}</span>
+                      <span aria-hidden="true">{t(n.key)}</span>
+                    </span>
+                  </NavLink>
                 </li>
-              )}
-              {showAdmin && (
-                <li>
-                  <NavLink to="/admin">{t('nav.admin')}</NavLink>
-                </li>
-              )}
+              ))}
             </ul>
-            <div className="role-select-mobile">
-              <RoleSelect id="role-select-mobile" />
-            </div>
           </nav>
           <div className="header-tools">
             <RoleSelect id="role-select" />
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => dispatch({ type: 'lang', lang: lang === 'en' ? 'ar' : 'en' })}
-              lang={lang === 'en' ? 'ar' : 'en'}
-              aria-label={`${t('lang.label')}: ${t('lang.switch')}`}
-            >
-              <Languages size={16} aria-hidden="true" />
-              {t('lang.switch')}
-            </button>
-            <button type="button" className="btn btn-ghost btn-sm menu-toggle" aria-expanded={open} aria-controls="primary-nav" onClick={() => setOpen((o) => !o)}>
-              {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-              <span className="visually-hidden">{open ? t('nav.close') : t('nav.menu')}</span>
+            <LangButton />
+            <button type="button" className="icon-btn menu-btn" aria-expanded={open} aria-controls="site-index" onClick={() => setOpen(true)}>
+              <span className="bars" aria-hidden="true">
+                <i />
+                <i />
+              </span>
+              <span className="menu-word">{t('nav.index')}</span>
             </button>
           </div>
         </div>
       </header>
+      {open && <IndexOverlay onClose={() => setOpen(false)} />}
       {recovered && (
         <div className="container" role="status" style={{ marginBlockStart: 'var(--s-3)' }}>
           <div className="callout accent small">{t('notice.recovered')}</div>
@@ -117,46 +249,70 @@ export function SiteLayout() {
       <main id="main" tabIndex={-1} key={location.pathname.split('/')[1]} className="page-enter">
         <Outlet />
       </main>
-      <footer className="site-footer">
-        <div className="container cols">
-          <div className="stack">
-            <Lockup size="sm" />
-            <p className="serif" style={{ fontSize: '1.35rem', margin: 0 }} lang="en">
-              Knowledge beyond distance.
+      <SiteFooter />
+    </>
+  );
+}
+
+function SiteFooter() {
+  const { t } = useT();
+  return (
+    <footer className="site-footer">
+      <ConfluenceSymbol className="footer-mark" mono size={720} strokeWidth={4} />
+      <div className="container">
+        <p className="tag-line" lang="en" dir="ltr">
+          Knowledge beyond distance.
+          <span className="ar" lang="ar" dir="rtl">
+            المعرفة تتجاوز المسافات
+          </span>
+        </p>
+        <div className="colophon">
+          <div>
+            <p className="label">{t('footer.colophon')}</p>
+            <p>
+              <strong lang="en">WASL | وصل</strong> — {t('brand.designation')}
             </p>
-            <p lang="ar" dir="rtl" style={{ margin: 0, fontFamily: 'var(--font-arabic)' }}>
-              المعرفة تتجاوز المسافات
-            </p>
+            <p className="small">{t('footer.data')}</p>
           </div>
           <div>
-            <p className="muted xs" style={{ marginBlockEnd: 6 }}>
-              {t('footer.team')}
-            </p>
+            <p className="label">{t('footer.developed')}</p>
             <ul lang="en">
               <li>May Ahmed Mourad</li>
               <li>Shamsa Faris Al Mazrouei</li>
               <li>Fatima Mohamed Al Mazrouei</li>
             </ul>
-            <p style={{ marginBlockStart: 'var(--s-3)' }}>
+          </div>
+          <div>
+            <p className="label">{t('footer.schoolLabel')}</p>
+            <p>
               <strong>{t('footer.school')}</strong>
               <br />
-              <span className="muted">{t('footer.event')}</span>
+              {t('footer.event')}
             </p>
           </div>
-          <div className="stack">
-            <p className="muted xs" style={{ margin: 0 }}>
-              {t('footer.data')}
-            </p>
-            <p style={{ margin: 0 }}>
-              <Link to="/insights/evidence">{t('footer.methodology')}</Link> · <Link to="/about">{t('nav.about')}</Link>
-            </p>
-            <p className="xs muted mono" style={{ margin: 0 }}>
-              {t('footer.version')}
-            </p>
+          <div>
+            <p className="label">{t('footer.navigate')}</p>
+            <ul>
+              {NAV.map((n) => (
+                <li key={n.to}>
+                  <Link to={n.to}>{t(n.key)}</Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/insights/evidence">{t('footer.methodology')}</Link>
+              </li>
+              <li>
+                <Link to="/about">{t('nav.about')}</Link>
+              </li>
+            </ul>
           </div>
         </div>
-      </footer>
-    </>
+        <div className="fine">
+          <p className="mono">{t('footer.version')}</p>
+          <p>{t('footer.imagery')}</p>
+        </div>
+      </div>
+    </footer>
   );
 }
 
@@ -172,24 +328,35 @@ const INSIGHTS_NAV: { to: string; key: TKey; end?: boolean }[] = [
 export function InsightsLayout() {
   const { t } = useT();
   return (
-    <>
-      <nav className="subnav" aria-label={t('nav.insightsSub')}>
-        <div className="container">
+    <div className="workspace">
+      <nav className="rail" aria-label={t('nav.insightsSub')}>
+        <div className="rail-inner">
+          <div className="rail-meta">
+            <span className="label">{t('nav.insights')}</span>
+          </div>
           <ul>
-            {INSIGHTS_NAV.map((n) => (
+            {INSIGHTS_NAV.map((n, i) => (
               <li key={n.to}>
                 <NavLink to={n.to} end={n.end}>
+                  <span className="idx" aria-hidden="true">
+                    {pad(i + 1)}
+                  </span>
                   {t(n.key)}
                 </NavLink>
               </li>
             ))}
           </ul>
+          <div className="rail-meta">
+            <span className="label">{t('rail.engineLabel')}</span>
+            <span>{t('rail.engine')}</span>
+            <span>{t('rail.data')}</span>
+          </div>
         </div>
       </nav>
-      <div className="container" style={{ paddingBlockStart: 'var(--s-4)' }}>
+      <div className="workspace-main">
         <RoleNotice />
+        <Outlet />
       </div>
-      <Outlet />
-    </>
+    </div>
   );
 }

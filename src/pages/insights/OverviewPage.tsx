@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { EmptyState, Kpi, OriginBadge, PageHeader, StatusBadge } from '../../components/ui';
+import { EmptyState, Kpi, Meter, OriginBadge, PageHeader, StatusBadge } from '../../components/ui';
 import { communityName } from '../../data';
 import { discloseCount } from '../../intelligence';
 import { fmt, useT, type TKey } from '../../localisation/i18n';
@@ -22,7 +22,7 @@ export default function OverviewPage() {
 
   return (
     <>
-      <PageHeader eyebrow="WASL Insights" title={t('insights.title')} lede={t('insights.lede')}>
+      <PageHeader index="05" eyebrow="WASL Insights" title={t('insights.title')} lede={t('insights.lede')}>
         <ModeSwitch />
       </PageHeader>
       {demand.rawCount === 0 ? (
@@ -44,6 +44,20 @@ export default function OverviewPage() {
               <Kpi value={known > 0 ? `${fmt((100 * U) / known, 1)}` : '—'} label={t('insights.kpiUdi')} sub="100 × U / (D − X)" />
               <Kpi value={D > 0 ? `${fmt((100 * known) / D, 1)}%` : '—'} label={t('insights.kpiKnown')} />
             </div>
+            {D > 0 && (
+              <figure className="composition" aria-label={`${t('insights.kpiM')} ${M}, ${t('insights.kpiU')} ${U}, ${t('insights.kpiX')} ${X}`}>
+                <div className="comp-bar">
+                  <span className="c-M" style={{ flexGrow: M }} />
+                  <span className="c-U" style={{ flexGrow: U }} />
+                  <span className="c-X" style={{ flexGrow: X }} />
+                </div>
+                <figcaption className="row xs">
+                  <span className="lgd c-M">{t('insights.kpiM')}</span>
+                  <span className="lgd c-U">{t('insights.kpiU')}</span>
+                  <span className="lgd c-X">{t('insights.kpiX')}</span>
+                </figcaption>
+              </figure>
+            )}
             <p className="small muted">
               {t('insights.dedupe', { raw: demand.rawCount, unique: demand.uniqueCount, sup: demand.supersededCount, inv: demand.invalidCount })}
             </p>
@@ -52,14 +66,18 @@ export default function OverviewPage() {
             <p className="small muted">{t('insights.priorityNote')}</p>
             <ol className="list-plain">
               {top.map((p) => (
-                <li key={p.group.key} className="entry spread">
-                  <span>
-                    <span className="mono">#{p.rank}</span> <strong>{communityName(p.group.communityId, lang)}</strong>{' '}
-                    <span className="small muted">
+                <li key={p.group.key} className="prio">
+                  <span className="prio-rank num">{String(p.rank).padStart(2, '0')}</span>
+                  <span className="prio-name">
+                    <strong>{communityName(p.group.communityId, lang)}</strong>
+                    <span className="xs muted mono">
                       U {p.group.U} · D {p.group.D}
                     </span>
                   </span>
-                  <span className="mono">RPI {fmt(p.rpi.value, 2)}</span>
+                  <span className="prio-bar">
+                    <Meter value={p.rpi.value} tone="terra" label={`RPI ${fmt(p.rpi.value, 2)}`} />
+                  </span>
+                  <span className="num prio-v">{fmt(p.rpi.value, 2)}</span>
                 </li>
               ))}
             </ol>
@@ -71,7 +89,7 @@ export default function OverviewPage() {
             {planner && chosen ? (
               <div className={`outcome ${planner.ranking.outcome === 'provisional-only' ? 'provisional' : ''}`}>
                 <p className="eyebrow">{communityName(state.selectedCommunity, lang)}</p>
-                <p style={{ fontSize: 'var(--fs-lg)' }}>{reasonText(planner.explanation.reasons[0]!)}</p>
+                <p className="outcome-statement">{reasonText(planner.explanation.reasons[0]!)}</p>
                 <div className="row">
                   <StatusBadge status={chosen.scenario.modelStatus} />
                   <span className="mono small">DSS {fmt(chosen.scenario.dss, 2)}</span>

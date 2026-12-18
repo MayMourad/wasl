@@ -45,14 +45,49 @@ export function SourceRefs({ ids }: { ids: string[] }) {
   );
 }
 
-export function PageHeader({ eyebrow, title, lede, children }: { eyebrow?: string; title: string; lede?: string; children?: ReactNode }) {
+export function PageHeader({
+  eyebrow,
+  title,
+  lede,
+  children,
+  index,
+  accent,
+}: {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  children?: ReactNode;
+  /** Module index shown as a mono numeral (e.g. "01"). */
+  index?: string;
+  /** Optional trailing phrase rendered in the editorial serif. */
+  accent?: string;
+}) {
   return (
     <header className="page-head">
-      <div className="container">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
-        {lede && <p className="lede">{lede}</p>}
-        {children}
+      <div className="container head-grid">
+        <div>
+          {eyebrow && (
+            <p className="eyebrow">
+              {index ? `${index} — ` : ''}
+              {eyebrow}
+            </p>
+          )}
+          <h1>
+            {title}
+            {accent ? (
+              <>
+                {' '}
+                <span className="serif">{accent}</span>
+              </>
+            ) : null}
+          </h1>
+        </div>
+        {(lede || children) && (
+          <div className="aside">
+            {lede && <p className="lede">{lede}</p>}
+            {children}
+          </div>
+        )}
       </div>
     </header>
   );

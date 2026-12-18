@@ -44,7 +44,7 @@ export default function EvidencePage() {
 
   return (
     <>
-      <PageHeader eyebrow="WASL Insights" title={t('evidence.title')} lede={t('evidence.lede')} />
+      <PageHeader index="05" eyebrow="WASL Insights" title={t('evidence.title')} lede={t('evidence.lede')} />
       <Section>
         <div className="assume-grid">
           <div className="field">
@@ -110,7 +110,7 @@ export default function EvidencePage() {
         </ul>
       </Section>
       <Section title={t('evidence.figuresTitle')}>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="table">
             <thead>
               <tr>
@@ -145,7 +145,7 @@ export default function EvidencePage() {
         </div>
       </Section>
       <Section title={t('evidence.fieldsTitle')}>
-        <div className="table-wrap" style={{ maxHeight: 480, overflowY: 'auto' }}>
+        <div className="table-wrap" tabIndex={0} style={{ maxHeight: 480, overflowY: 'auto' }}>
           <table className="table">
             <thead>
               <tr>

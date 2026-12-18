@@ -57,7 +57,7 @@ export default function ImpactPage() {
 
   return (
     <>
-      <PageHeader eyebrow="WASL Insights" title={t('impact.title')} lede={t('impact.lede')}>
+      <PageHeader index="05" eyebrow="WASL Insights" title={t('impact.title')} lede={t('impact.lede')}>
         <span className="badge b-estimated">{t('impact.badge')}</span>
       </PageHeader>
       {!chosen ? (
@@ -80,7 +80,7 @@ export default function ImpactPage() {
             <p className="small muted">
               {t('impact.scaleNote', { w: workshops, c: tpl.plannedCohort })} <SourceRefs ids={['S12', 'EST-01']} />
             </p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="table">
                 <thead>
                   <tr>

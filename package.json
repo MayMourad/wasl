@@ -1,7 +1,7 @@
 {
   "name": "wasl",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "WASL | وصل — Regional Education Intelligence & Access Network (Tatweer Hackathon 2026 P0 prototype)",
   "type": "module",
   "engines": {
@@ -29,6 +29,7 @@
     "recharts": "^3.11.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

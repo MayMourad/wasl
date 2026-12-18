@@ -37,7 +37,7 @@ export function ModeSwitch() {
       </legend>
       <div className="tabs" role="radiogroup" aria-label={t('insights.modeLabel')}>
         {modes.map((m) => (
-          <button key={m} type="button" role="radio" aria-checked={state.datasetMode === m} aria-selected={state.datasetMode === m} onClick={() => dispatch({ type: 'mode', mode: m })}>
+          <button key={m} type="button" role="radio" aria-checked={state.datasetMode === m} onClick={() => dispatch({ type: 'mode', mode: m })}>
             {t(`insights.mode.${m}` as TKey)}
           </button>
         ))}
@@ -75,7 +75,7 @@ export function Section({ title, children, id }: { title?: string; children: Rea
   return (
     <section className="block" id={id}>
       <div className="container stack">
-        {title && <h2 style={{ fontSize: 'var(--fs-xl)' }}>{title}</h2>}
+        {title && <h2 className="section-title">{title}</h2>}
         {children}
       </div>
     </section>

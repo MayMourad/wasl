@@ -24,14 +24,37 @@ export default function ConnectPage() {
 
   return (
     <>
-      <PageHeader eyebrow="WASL Connect" title={t('connect.title')} lede={t('connect.lede')} />
+      <PageHeader index="02" eyebrow="WASL Connect" title={t('connect.title')} lede={t('connect.lede')} />
+      <section className="mediation" aria-labelledby="med-h">
+        <div className="container mediation-grid">
+          <div>
+            <h2 id="med-h" className="label">
+              {t('connect.howTitle')}
+            </h2>
+            <p className="row small" style={{ margin: 0 }}>
+              <ShieldCheck size={16} aria-hidden="true" />
+              {t('connect.safeguarding')}
+            </p>
+          </div>
+          <ol className="med-chain list-plain">
+            <li>
+              <span className="n">A</span>
+              {t('connect.how1')}
+            </li>
+            <li className="hub">
+              <span className="n">B</span>
+              {t('connect.how2')}
+            </li>
+            <li>
+              <span className="n">C</span>
+              {t('connect.how3')}
+            </li>
+          </ol>
+        </div>
+      </section>
       <section className="block">
         <div className="container stack">
-          <p className="callout equity row small">
-            <ShieldCheck size={16} aria-hidden="true" />
-            {t('connect.safeguarding')}
-          </p>
-          <div className="assume-grid">
+          <div className="assume-grid connect-filters">
             <div className="field">
               <label htmlFor="c-q">{t('common.search')}</label>
               <div style={{ position: 'relative' }}>
@@ -51,7 +74,7 @@ export default function ConnectPage() {
               </select>
             </div>
           </div>
-          <h2 style={{ fontSize: 'var(--fs-lg)' }}>{t('connect.compatTitle', { template: lang === 'ar' ? template.titleAr : template.titleEn })}</h2>
+          <h2 className="section-title">{t('connect.compatTitle', { template: lang === 'ar' ? template.titleAr : template.titleEn })}</h2>
           <ul className="list-plain">
             {experts.map((e) => {
               const perModel = DELIVERY_MODELS.map((m) => {
@@ -62,82 +85,95 @@ export default function ConnectPage() {
               });
               const org = dataset.organisations.find((o) => o.id === e.orgId);
               return (
-                <li key={e.id} className="entry">
-                  <div className="spread">
-                    <h3 style={{ fontSize: 'var(--fs-lg)' }}>{e.displayName}</h3>
+                <li key={e.id} className="dossier" data-reveal="">
+                  <div className="dossier-id">
+                    <div className="monogram" aria-hidden="true">
+                      {(/Expert\s+([A-Z])\b/.exec(e.displayName)?.[1] ?? e.displayName.replace(/^DEMO\s*/i, '').charAt(0)).toUpperCase()}
+                    </div>
+                    <h3>{e.displayName}</h3>
                     <div className="row" style={{ gap: 6 }}>
                       <span className="tag">{e.id}</span>
                       <OriginBadge origin={e.origin} />
                     </div>
-                  </div>
-                  <p className="small">{lang === 'ar' ? e.bioAr : e.bioEn}</p>
-                  <div className="grid-2" style={{ gap: 'var(--s-4)' }}>
-                    <dl className="dl-grid">
-                      <dt>{t('connect.expertise')}</dt>
-                      <dd>{e.expertiseTopicIds.map((x) => topicName(x, lang)).join(' · ')}</dd>
-                      <dt>{t('connect.stages')}</dt>
-                      <dd>{t('common.grades', { from: e.stages[0], to: e.stages[1] })}</dd>
-                      <dt>{t('common.formats')}</dt>
-                      <dd>{e.formats.map((f) => t(`common.format.${f}` as TKey)).join(' · ')}</dd>
-                      <dt>{t('connect.rate')}</dt>
-                      <dd className="mono">{e.hourlyRateAed === null ? t('common.unknown') : `${t('common.aed')} ${fmt(e.hourlyRateAed)}${t('connect.perHour')}`}</dd>
-                      <dt>{t('common.community')}</dt>
-                      <dd>{e.baseCommunityId ? communityName(e.baseCommunityId, lang) : t('common.outsideRegion')}</dd>
-                      <dt>{t('connect.orgs')}</dt>
-                      <dd>
-                        {org ? (lang === 'ar' ? org.nameAr : org.nameEn) : e.orgId} <span className="xs muted">({t(`connect.participation.${e.participation}` as TKey)})</span>
-                      </dd>
-                    </dl>
-                    <div className="stack" style={{ gap: 6 }}>
-                      <div className="row" style={{ gap: 6 }}>
-                        <span className="small">{t('connect.qualification')}</span> <CheckBadge state={e.qualification} />
-                      </div>
-                      <div className="row" style={{ gap: 6 }}>
-                        <span className="small">{t('connect.safeguardingCheck')}</span> <CheckBadge state={e.safeguardingCheck} />
-                      </div>
-                      <div className="row" style={{ gap: 6 }}>
-                        <span className="small">{t('connect.availability')}</span> <CheckBadge state={e.availability} />
-                      </div>
-                      <table className="table" style={{ marginBlockStart: 6 }}>
-                        <tbody>
-                          {perModel.map((p) => (
-                            <tr key={p.m}>
-                              <th scope="row" className="small">
-                                {t(`common.model.${p.m}` as TKey)}
-                              </th>
-                              <td>
-                                <span className={`badge ${p.status === 'compatible' ? 's-feasible' : p.status === 'conditional' ? 's-conditional' : 's-infeasible'}`}>
-                                  {t(p.status === 'compatible' ? 'connect.compatible' : p.status === 'conditional' ? 'connect.conditional' : 'connect.incompatible')}
-                                </span>
-                                {p.fail.length > 0 && (
-                                  <span className="xs muted" style={{ display: 'block' }}>
-                                    {p.fail.map((c) => t(`check.${c.id}` as TKey, { format: t(`common.format.${String(c.params.format ?? 'in-person')}` as TKey) })).join('; ')}
-                                  </span>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                  <div className="row" style={{ marginBlockStart: 'var(--s-3)' }}>
-                    <button type="button" className="btn btn-secondary btn-sm" onClick={() => setNote(e.id)} aria-describedby={note === e.id ? `note-${e.id}` : undefined}>
-                      {t('connect.mediate')}
-                    </button>
-                    <span className="badge b-unverified">{t('status.planned')} · P1</span>
-                  </div>
-                  {note === e.id && (
-                    <p id={`note-${e.id}`} className="callout small" role="status" style={{ marginBlockStart: 'var(--s-3)' }}>
-                      {t('connect.mediateNote')}
+                    <p className="xs muted" style={{ margin: 0 }}>
+                      {org ? (lang === 'ar' ? org.nameAr : org.nameEn) : e.orgId} · {t(`connect.participation.${e.participation}` as TKey)}
                     </p>
-                  )}
+                  </div>
+                  <div className="dossier-body">
+                    <p className="bio">{lang === 'ar' ? e.bioAr : e.bioEn}</p>
+                    <dl className="opp-meta">
+                      <div>
+                        <dt>{t('connect.expertise')}</dt>
+                        <dd>{e.expertiseTopicIds.map((x) => topicName(x, lang)).join(' · ')}</dd>
+                      </div>
+                      <div>
+                        <dt>{t('connect.stages')}</dt>
+                        <dd>{t('common.grades', { from: e.stages[0], to: e.stages[1] })}</dd>
+                      </div>
+                      <div>
+                        <dt>{t('common.formats')}</dt>
+                        <dd>{e.formats.map((f) => t(`common.format.${f}` as TKey)).join(' · ')}</dd>
+                      </div>
+                      <div>
+                        <dt>{t('connect.rate')}</dt>
+                        <dd className="mono">{e.hourlyRateAed === null ? t('common.unknown') : `${t('common.aed')} ${fmt(e.hourlyRateAed)}${t('connect.perHour')}`}</dd>
+                      </div>
+                      <div>
+                        <dt>{t('common.community')}</dt>
+                        <dd>{e.baseCommunityId ? communityName(e.baseCommunityId, lang) : t('common.outsideRegion')}</dd>
+                      </div>
+                    </dl>
+                    <div className="row" style={{ marginBlockStart: 'var(--s-4)' }}>
+                      <button type="button" className="btn btn-sm" onClick={() => setNote(e.id)} aria-describedby={note === e.id ? `note-${e.id}` : undefined}>
+                        {t('connect.mediate')}
+                      </button>
+                      <span className="badge b-unverified">{t('status.planned')} · P1</span>
+                    </div>
+                    {note === e.id && (
+                      <p id={`note-${e.id}`} className="callout small" role="status" style={{ marginBlockStart: 'var(--s-3)' }}>
+                        {t('connect.mediateNote')}
+                      </p>
+                    )}
+                  </div>
+                  <div className="dossier-trust">
+                    <p className="label">{t('connect.trustTitle')}</p>
+                    <ul className="list-plain trust-list">
+                      <li>
+                        <span>{t('connect.qualification')}</span> <CheckBadge state={e.qualification} />
+                      </li>
+                      <li>
+                        <span>{t('connect.safeguardingCheck')}</span> <CheckBadge state={e.safeguardingCheck} />
+                      </li>
+                      <li>
+                        <span>{t('connect.availability')}</span> <CheckBadge state={e.availability} />
+                      </li>
+                    </ul>
+                    <p className="label" style={{ marginBlockStart: 'var(--s-4)' }}>
+                      {t('connect.fitTitle')}
+                    </p>
+                    <ul className="list-plain fit-list">
+                      {perModel.map((p) => (
+                        <li key={p.m} className={`fit-${p.status}`}>
+                          <span className="fit-bar" aria-hidden="true" />
+                          <span className="small">{t(`common.model.${p.m}` as TKey)}</span>
+                          <span className={`badge ${p.status === 'compatible' ? 's-feasible' : p.status === 'conditional' ? 's-conditional' : 's-infeasible'}`}>
+                            {t(p.status === 'compatible' ? 'connect.compatible' : p.status === 'conditional' ? 'connect.conditional' : 'connect.incompatible')}
+                          </span>
+                          {p.fail.length > 0 && (
+                            <span className="xs muted fit-why">
+                              {p.fail.map((c) => t(`check.${c.id}` as TKey, { format: t(`common.format.${String(c.params.format ?? 'in-person')}` as TKey) })).join('; ')}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </li>
               );
             })}
           </ul>
-          <h2 style={{ fontSize: 'var(--fs-lg)' }}>{t('connect.orgs')}</h2>
-          <div className="table-wrap">
+          <h2 className="section-title">{t('connect.orgs')}</h2>
+          <div className="table-wrap" tabIndex={0}>
             <table className="table">
               <thead>
                 <tr>

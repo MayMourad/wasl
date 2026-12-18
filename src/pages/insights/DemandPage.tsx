@@ -27,7 +27,7 @@ export default function DemandPage() {
 
   return (
     <>
-      <PageHeader eyebrow="WASL Insights" title={t('demand.title')} lede={t('demand.lede')}>
+      <PageHeader index="05" eyebrow="WASL Insights" title={t('demand.title')} lede={t('demand.lede')}>
         <ModeSwitch />
       </PageHeader>
       {demand.rawCount === 0 ? (
@@ -85,7 +85,7 @@ export default function DemandPage() {
           </Section>
           <Section title={t('insights.priorityTitle')}>
             <p className="small muted">{t('insights.priorityNote')}</p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="table">
                 <caption className="visually-hidden">{t('insights.priorityTitle')}</caption>
                 <thead>

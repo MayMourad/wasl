@@ -151,7 +151,7 @@ export default function PlannerPage() {
   }, [planner]);
 
   const header = (
-    <PageHeader eyebrow="WASL Insights" title={t('planner.title')} lede={t('planner.lede')}>
+    <PageHeader index="05" eyebrow="WASL Insights" title={t('planner.title')} lede={t('planner.lede')}>
       <nav className="steps-nav row small" aria-label={t('planner.title')}>
         {(['group', 'compare', 'assumptions', 'explanation', 'sensitivity'] as const).map((s, i) => (
           <a key={s} href={`#step-${s}`}>
@@ -258,7 +258,54 @@ export default function PlannerPage() {
               <p className="small muted">{t('planner.notApproved')}</p>
             </div>
 
-            <h2 style={{ fontSize: 'var(--fs-xl)' }}>{t('planner.compareTitle')}</h2>
+            <h2 className="section-title">{t('planner.compareTitle')}</h2>
+            <figure className="decision-strip" aria-labelledby="ds-cap">
+              <figcaption id="ds-cap" className="spread">
+                <span className="label">{t('planner.stripTitle')}</span>
+                <span className="xs muted mono" dir="ltr">
+                  DSS = {fmt(w.accessibility / wSum, 2)}·ACI + {fmt(w.suitability / wSum, 2)}·ESS + {fmt(w.cost / wSum, 2)}·CES
+                </span>
+              </figcaption>
+              <div className="ds-axis" aria-hidden="true">
+                {[0, 25, 50, 75, 100].map((v) => (
+                  <span key={v} style={{ insetInlineStart: `${v}%` }}>
+                    {v}
+                  </span>
+                ))}
+              </div>
+              <ul className="list-plain ds-rows">
+                {DELIVERY_MODELS.map((m) => {
+                  const sc = best?.[m]?.scenario;
+                  const parts =
+                    sc && sc.access?.aci != null && sc.ess.value != null && sc.ces.value != null
+                      ? [
+                          { k: 'ACI', v: ((w.accessibility / wSum) * sc.access.aci) },
+                          { k: 'ESS', v: ((w.suitability / wSum) * sc.ess.value) },
+                          { k: 'CES', v: ((w.cost / wSum) * sc.ces.value) },
+                        ]
+                      : null;
+                  const isTop = !!sc && sc.id === chosen?.scenario.id;
+                  return (
+                    <li key={m} className={`ds-row m-${m} ${isTop ? 'top' : ''}`}>
+                      <span className="ds-name">{t(`common.model.${m}` as TKey)}</span>
+                      <span className="ds-track">
+                        {parts
+                          ? parts.map((p) => (
+                              <span key={p.k} className={`seg seg-${p.k}`} style={{ inlineSize: `${p.v}%` }} title={`${p.k} ${fmt(p.v, 2)}`}>
+                                <span className="seg-l">{p.k}</span>
+                              </span>
+                            ))
+                          : null}
+                      </span>
+                      <span className="ds-val num">{sc ? fmt(sc.dss, 2) : '—'}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="xs muted" style={{ margin: 0 }}>
+                {t('planner.stripNote')}
+              </p>
+            </figure>
             <div className="compare">
               {DELIVERY_MODELS.map((m) => {
                 const r = best?.[m] ?? null;
@@ -289,6 +336,18 @@ export default function PlannerPage() {
                       </span>
                       <span className="xs muted"> {t('planner.dss')}</span>
                     </div>
+                    {s.access && (
+                      <div className="reach-dots" aria-hidden="true">
+                        {Array.from({ length: Math.min(s.access.target, 60) }).map((_, k) => (
+                          <i key={k} className={k < s.access!.reachable ? 'r' : k < s.access!.reachable + s.access!.unknown ? 'u' : ''} />
+                        ))}
+                      </div>
+                    )}
+                    {s.costs?.gross != null && (
+                      <div className="cost-bar" aria-hidden="true">
+                        <span style={{ inlineSize: `${Math.min(100, (100 * s.costs.gross) / Math.max(1, ...DELIVERY_MODELS.map((mm) => best?.[mm]?.scenario.costs?.gross ?? 0)))}%` }} />
+                      </div>
+                    )}
                     <div className="metric-row">
                       <span>{t('planner.reach')}</span>
                       <span className="v">{s.access ? t('planner.reach.of', { r: s.access.reachable, t: s.access.target }) : '—'}</span>
@@ -429,7 +488,7 @@ export default function PlannerPage() {
             <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} className="panel">
               {tab === 'costs' && (
                 <div className="stack">
-                  <div className="table-wrap">
+                  <div className="table-wrap" tabIndex={0}>
                     <table className="table">
                       <thead>
                         <tr>
@@ -537,7 +596,7 @@ export default function PlannerPage() {
               {tab === 'quality' && (
                 <div className="stack">
                   <p className="xs muted">{t('planner.rubric.scale')}</p>
-                  <div className="table-wrap">
+                  <div className="table-wrap" tabIndex={0}>
                     <table className="table">
                       <thead>
                         <tr>
@@ -778,7 +837,7 @@ export default function PlannerPage() {
 
           <Section title={t('planner.allCandidates', { n: totalCandidates })}>
             <p className="small muted">{t('planner.candidatesNote')}</p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="table" data-testid="candidates">
                 <thead>
                   <tr>
@@ -842,7 +901,7 @@ export default function PlannerPage() {
             {sens ? (
               <>
                 <h3 style={{ fontSize: 'var(--fs-lg)' }}>{t('planner.sensWeights')}</h3>
-                <div className="table-wrap">
+                <div className="table-wrap" tabIndex={0}>
                   <table className="table">
                     <thead>
                       <tr>

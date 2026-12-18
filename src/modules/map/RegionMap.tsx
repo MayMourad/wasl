@@ -29,15 +29,16 @@ interface Props {
   selected: string | null;
   onSelect: (id: string) => void;
   railCommunities: CommunityId[];
+  layers?: { demand: boolean; facilities: boolean; rail: boolean };
 }
 
-export function RegionMap({ communities, facilities, demandBy, selected, onSelect, railCommunities }: Props) {
+export function RegionMap({ communities, facilities, demandBy, selected, onSelect, railCommunities, layers = { demand: true, facilities: true, rail: true } }: Props) {
   const { t, lang } = useT();
   const grat: ReactElement[] = [];
   for (let lon = 51.5; lon <= 54.25; lon += 0.5) {
     const a = project(BOUNDS.maxLat, lon);
     const b = project(BOUNDS.minLat, lon);
-    grat.push(<line key={`lon${lon}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--border)" strokeWidth="0.6" />);
+    grat.push(<line key={`lon${lon}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--border)" strokeWidth="0.5" strokeDasharray="1 3" />);
     grat.push(
       <text key={`lont${lon}`} x={b.x} y={H - 8} fontSize="9" textAnchor="middle" fill="var(--text-2)" fontFamily="var(--font-mono)">
         {lon.toFixed(1)}°E
@@ -47,7 +48,7 @@ export function RegionMap({ communities, facilities, demandBy, selected, onSelec
   for (let lat = 23; lat <= 24.75; lat += 0.5) {
     const a = project(lat, BOUNDS.minLon);
     const b = project(lat, BOUNDS.maxLon);
-    grat.push(<line key={`lat${lat}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--border)" strokeWidth="0.6" />);
+    grat.push(<line key={`lat${lat}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--border)" strokeWidth="0.5" strokeDasharray="1 3" />);
     grat.push(
       <text key={`latt${lat}`} x={6} y={a.y - 3} fontSize="9" fill="var(--text-2)" fontFamily="var(--font-mono)">
         {lat.toFixed(1)}°N
@@ -59,6 +60,12 @@ export function RegionMap({ communities, facilities, demandBy, selected, onSelec
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t('hubs.mapTitle')} style={{ direction: 'ltr' }}>
+      <defs>
+        <pattern id="terrain" width="9" height="9" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.8" fill="var(--c-sandstone)" opacity="0.55" />
+        </pattern>
+      </defs>
+      <rect width={W} height={H} fill="url(#terrain)" />
       {grat}
       {/* direction to modelled central campus */}
       <g aria-hidden="true">
@@ -87,7 +94,8 @@ export function RegionMap({ communities, facilities, demandBy, selected, onSelec
             tabIndex={0}
             role="button"
             aria-pressed={isSel}
-            aria-label={`${name}: ${n} ${t('hubs.demand')}, ${facs.length} ${t('hubs.list')}`}
+            aria-label={layers.demand ? `${name} ${n}` : name}
+            aria-description={`${n} ${t('hubs.demand')}; ${facs.length} ${t('hubs.list')}`}
             onClick={() => onSelect(c.id)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
@@ -96,32 +104,66 @@ export function RegionMap({ communities, facilities, demandBy, selected, onSelec
               }
             }}
           >
-            <circle className="ring" cx={p.x} cy={p.y} r={r + 3} fill="none" stroke={isSel ? 'var(--accent)' : 'transparent'} strokeWidth="2" />
-            <circle cx={p.x} cy={p.y} r={r} fill="var(--c-clay-wash)" stroke="var(--c-terracotta)" strokeWidth="1.2" />
-            <circle cx={p.x} cy={p.y} r="2" fill="var(--c-aubergine)" />
-            {facs.length > 0 && (
-              <g>
-                <rect x={p.x + r - 2} y={p.y - r - 10} width="16" height="13" rx="3" fill="var(--c-olive)" />
-                <text x={p.x + r + 6} y={p.y - r - 0.5} fontSize="9" fill="#fff" textAnchor="middle" fontFamily="var(--font-mono)">
-                  {facs.length}
-                </text>
-              </g>
-            )}
-            {railCommunities.includes(c.id) && (
+            <circle className="ring" cx={p.x} cy={p.y} r={r + 4} fill="none" stroke={isSel ? 'var(--accent)' : 'transparent'} strokeWidth="2" />
+            {/* Dashed halo = approximate position (estimated centre, not a verified location) */}
+            <circle cx={p.x} cy={p.y} r={r + 9} fill="none" stroke="var(--c-aubergine)" strokeOpacity=".35" strokeDasharray="2 3" strokeWidth=".8" />
+            {layers.demand && <circle className="demand-disc" cx={p.x} cy={p.y} r={r} fill="var(--c-terracotta)" fillOpacity=".16" stroke="var(--c-terracotta)" strokeWidth="1.2" />}
+            <circle cx={p.x} cy={p.y} r="3" fill="var(--c-aubergine)" />
+            {layers.rail && railCommunities.includes(c.id) && (
               <g aria-hidden="true">
                 <rect x={p.x - r - 16} y={p.y - 6} width="12" height="12" rx="2" fill="none" stroke="var(--c-aubergine)" strokeWidth="1" />
                 <line x1={p.x - r - 14} y1={p.y + 2} x2={p.x - r - 6} y2={p.y + 2} stroke="var(--c-aubergine)" strokeWidth="1" />
               </g>
             )}
-            <text x={p.x} y={p.y + r + 13} fontSize="11" textAnchor="middle" fill="var(--text)" fontWeight="600" fontFamily={lang === 'ar' ? 'var(--font-arabic)' : 'var(--font-sans)'}>
+            <text id={`mp-${c.id}`} x={p.x} y={p.y + r + 13} fontSize="11" textAnchor="middle" fill="var(--text)" fontWeight="600" fontFamily={lang === 'ar' ? 'var(--font-arabic)' : 'var(--font-sans)'}>
               {name}
+              {layers.demand ? ' ' : ''}
             </text>
-            <text x={p.x} y={p.y + r + 24} fontSize="9" textAnchor="middle" fill="var(--text-2)" fontFamily="var(--font-mono)">
-              {n}
-            </text>
+            {layers.demand && (
+              <text id={`mpn-${c.id}`} x={p.x} y={p.y + r + 24} fontSize="9" textAnchor="middle" fill="var(--text-2)" fontFamily="var(--font-mono)">
+                {n}
+              </text>
+            )}
           </g>
         );
       })}
+      {/* Facility markers: squares fanned around their community; each is selectable. */}
+      {layers.facilities &&
+        communities.map((c) => {
+          if (c.lat === null || c.lon === null) return null;
+          const p = project(c.lat, c.lon);
+          const r = 5 + Math.sqrt(demandBy[c.id] ?? 0) * 2.2;
+          return facilities
+            .filter((f) => f.communityId === c.id)
+            .map((f, i) => {
+              const ang = (-60 + i * 34) * (Math.PI / 180);
+              const fx = p.x + Math.cos(ang) * (r + 22);
+              const fy = p.y + Math.sin(ang) * (r + 22);
+              const sel = selected === f.id;
+              const name = lang === 'ar' ? f.nameAr : f.nameEn;
+              return (
+                <g
+                  key={f.id}
+                  className="fac-point"
+                  tabIndex={0}
+                  role="button"
+                  aria-pressed={sel}
+                  aria-label={name}
+                  onClick={() => onSelect(f.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelect(f.id);
+                    }
+                  }}
+                >
+                  <line x1={p.x} y1={p.y} x2={fx} y2={fy} stroke="var(--c-olive)" strokeWidth=".8" />
+                  <rect x={fx - 6} y={fy - 6} width="12" height="12" fill={sel ? 'var(--c-olive)' : 'var(--c-parchment)'} stroke="var(--c-olive)" strokeWidth="1.6" />
+                  {sel && <rect x={fx - 10} y={fy - 10} width="20" height="20" fill="none" stroke="var(--accent)" strokeWidth="1.5" />}
+                </g>
+              );
+            });
+        })}
       <g transform={`translate(${PAD} ${H - 34})`}>
         <line x1="0" y1="0" x2={scalePx} y2="0" stroke="var(--text)" strokeWidth="1.5" />
         <line x1="0" y1="-4" x2="0" y2="4" stroke="var(--text)" />

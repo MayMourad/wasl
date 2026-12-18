@@ -1,3 +1,4 @@
+import { PHOTOS } from '../data/imagery';
 import { Link } from 'react-router-dom';
 import { Lockup } from '../components/Logo';
 import { PageHeader } from '../components/ui';
@@ -28,7 +29,7 @@ const STATUS: { level: 'p0' | 'p1' | 'p2'; itemsEn: string[] }[] = [
 ];
 
 export function AboutPage() {
-  const { t } = useT();
+  const { t, lang } = useT();
   return (
     <>
       <PageHeader eyebrow="WASL | وصل" title={t('about.title')} lede={t('about.lede')} />
@@ -108,6 +109,30 @@ export function AboutPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="block" id="image-credits">
+        <div className="container stack">
+          <h2 className="section-title">{t('about.imageCredits')}</h2>
+          <ul className="list-plain credit-list">
+            {Object.values(PHOTOS).map((ph) => (
+              <li key={ph.id} className="entry">
+                <strong>{lang === 'ar' ? ph.titleAr : ph.titleEn}</strong>
+                <span className="small">
+                  {ph.author} ·{' '}
+                  <a href={ph.licenceUrl} target="_blank" rel="noreferrer">
+                    {ph.licence}
+                  </a>{' '}
+                  ·{' '}
+                  <a href={ph.sourceUrl} target="_blank" rel="noreferrer">
+                    Wikimedia Commons
+                  </a>
+                </span>
+                <span className="xs muted">{ph.modified}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="xs muted">{t('about.imageCreditsNote')}</p>
         </div>
       </section>
     </>

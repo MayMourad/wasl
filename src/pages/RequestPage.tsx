@@ -82,7 +82,12 @@ export function RequestPage() {
       <>
         <PageHeader eyebrow="WASL Discover" title={t('request.successTitle')} />
         <section className="block">
-          <div className="container narrow stack" role="status" aria-live="polite">
+          <div className="container narrow stack req-success" role="status" aria-live="polite">
+            <svg className="req-path" viewBox="0 0 600 80" aria-hidden="true">
+              <path d="M10 60 C160 60 200 20 300 20 S460 60 590 40" fill="none" stroke="var(--c-terracotta)" strokeWidth="2" />
+              <circle cx="10" cy="60" r="6" fill="var(--c-aubergine)" />
+              <circle cx="590" cy="40" r="7" fill="none" stroke="var(--c-terracotta)" strokeWidth="2" />
+            </svg>
             <p className="row" style={{ fontSize: 'var(--fs-lg)' }}>
               <CircleCheck size={22} color="var(--c-olive)" aria-hidden="true" />
               {t('request.successBody', { community: communityName(communityId || null, lang) })}
@@ -109,9 +114,22 @@ export function RequestPage() {
 
   return (
     <>
-      <PageHeader eyebrow="WASL Discover" title={t('request.title')} lede={t('request.lede')} />
+      <PageHeader index="01" eyebrow="WASL Discover" title={t('request.title')} lede={t('request.lede')} />
       <section className="block">
-        <form className="container narrow stack" onSubmit={submit} noValidate>
+        <div className="container req-grid">
+          <aside className="req-aside" aria-hidden="true">
+            <p className="label">{t('discover.journeyTitle')}</p>
+            <ol className="list-plain">
+              {(['discover.j1', 'discover.j2', 'discover.j3'] as TKey[]).map((k, i) => (
+                <li key={k}>
+                  <span className="n">{String(i + 1).padStart(2, '0')}</span>
+                  {t(k)}
+                </li>
+              ))}
+            </ol>
+            <p className="serif req-quote">{t('home.modQuote.discover')}</p>
+          </aside>
+        <form className="req-form stack" onSubmit={submit} noValidate>
           <p className="callout accent row small">
             <ShieldAlert size={16} aria-hidden="true" />
             {t('request.privacy')}
@@ -246,6 +264,7 @@ export function RequestPage() {
             <span className="xs muted mono">{state.learnerId}</span>
           </div>
         </form>
+        </div>
       </section>
     </>
   );

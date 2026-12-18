@@ -43,14 +43,14 @@ export default function AdminPage() {
 
   return (
     <>
-      <PageHeader eyebrow="WASL" title={t('admin.title')} lede={t('admin.lede')} />
+      <PageHeader index="06" eyebrow="WASL Admin" title={t('admin.title')} lede={t('admin.lede')} />
       <section className="block">
         <div className="container stack">
           <RoleNotice allowed={['admin']} />
           <p className="callout small">{t('admin.authNote')}</p>
           <div className="grid-2">
-            <div className="panel stack">
-              <h2 style={{ fontSize: 'var(--fs-lg)' }}>{t('admin.reset')}</h2>
+            <div className="admin-card stack">
+              <h2 className="admin-h">{t('admin.reset')}</h2>
               <p className="small">{t('admin.resetBody')}</p>
               {!confirming ? (
                 <div>
@@ -87,13 +87,13 @@ export default function AdminPage() {
                 </p>
               )}
             </div>
-            <div className="panel stack">
-              <h2 style={{ fontSize: 'var(--fs-lg)' }}>{t('admin.storage')}</h2>
+            <div className="admin-card stack">
+              <h2 className="admin-h">{t('admin.storage')}</h2>
               <p className="small">{t('admin.storageBody', { key: STORAGE_KEY })}</p>
             </div>
           </div>
-          <h2 style={{ fontSize: 'var(--fs-xl)' }}>{t('admin.quality')}</h2>
-          <div className="table-wrap">
+          <h2 className="section-title">{t('admin.quality')}</h2>
+          <div className="table-wrap" tabIndex={0}>
             <table className="table">
               <tbody>
                 {rows.map((r) => (
@@ -111,14 +111,17 @@ export default function AdminPage() {
               </tbody>
             </table>
           </div>
-          <h2 style={{ fontSize: 'var(--fs-xl)' }}>{t('admin.provenance')}</h2>
-          <div className="row">
-            {provenance.map(({ o, n }) => (
-              <span key={o} className="row" style={{ gap: 6 }}>
-                <OriginBadge origin={o} /> <span className="mono">{n}</span>
-              </span>
-            ))}
+          <h2 className="section-title">{t('admin.provenance')}</h2>
+          <div className="prov-bar" aria-hidden="true">
+            {provenance.map(({ o, n }) => (n > 0 ? <span key={o} className={`pv-${o}`} style={{ flexGrow: n }} /> : null))}
           </div>
+          <ul className="list-plain prov-list">
+            {provenance.map(({ o, n }) => (
+              <li key={o}>
+                <OriginBadge origin={o} /> <span className="num">{n}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

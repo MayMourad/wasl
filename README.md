@@ -9,6 +9,10 @@ May Ahmed Mourad · Shamsa Faris Al Mazrouei · Fatima Mohamed Al Mazrouei.
 
 > **Prototype status.** WASL runs on synthetic demonstration data. It is not production software, has no real authentication, holds no real student data, and is not adopted or endorsed by any institution. Recommendations are "feasible within the model", never approved programmes.
 
+## v0.2 — visual and UX transformation
+
+This version redesigns the whole interface: an editorial Emirati identity, an interactive Region Confluence on the landing page, a distinct layout for each module, a decision-support strip in the Delivery Planner, licensed Al Dhafra photography and reduced-motion-safe motion. The engine and data are unchanged. Run `npm run test:e2e` for the functional and axe-core accessibility suites (39 tests). Screenshots are in `docs/screenshots/` (regenerate with `node scripts/screenshots.mjs` against `npm run preview -- --port 4173`). Details are in [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md).
+
 ## Quick start
 
 Requires Node.js ≥ 22.12 (see `.nvmrc`).
