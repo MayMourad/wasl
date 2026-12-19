@@ -226,6 +226,8 @@ test('E2E-16 360 / 768 / 1440 px layouts have no horizontal overflow (QA-11)', a
 });
 
 test('E2E-17 core workflow works with all external network blocked and reduced motion (QA-15, QA-24)', async ({ page }) => {
+  // Offline check applies to a locally served build: against a remote deployment, the app host itself is "external".
+  test.skip(!!process.env.WASL_BASE_URL, 'offline test runs against the local build only');
   const external: string[] = [];
   await page.route('**/*', (route) => {
     const u = new URL(route.request().url());
