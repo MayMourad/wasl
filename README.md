@@ -6,7 +6,7 @@
 <p align="center"><em>Knowledge beyond distance.</em> · المعرفة تتجاوز المسافات</p>
 
 <p align="center">
-  <strong>Live prototype:</strong> <a href="LIVE_URL">LIVE_URL_TEXT</a> · <strong>Guided demo:</strong> <a href="LIVE_URL/demo">LIVE_URL_TEXT/demo</a><br/>
+  <strong>Live prototype:</strong> <a href="https://wasl-dhafra.vercel.app/">wasl-dhafra.vercel.app</a> · <strong>Guided demo:</strong> <a href="https://wasl-dhafra.vercel.app/demo">wasl-dhafra.vercel.app/demo</a><br/>
   Tatweer Hackathon 2026 — Education Track · ADNOC Schools Madinat Zayed · Al Dhafra, Abu Dhabi, UAE
 </p>
 
@@ -91,7 +91,9 @@ The engine is template-driven. A second programme template (Coding & Data, which
 
 ## Live demo
 
-Open **`/demo`** for an eight-step guided walkthrough on the real engine:
+<img src="docs/qr/wasl-qr.svg" alt="QR code for https://wasl-dhafra.vercel.app/" width="140" align="right" />
+
+Open **[wasl-dhafra.vercel.app/demo](https://wasl-dhafra.vercel.app/demo)** for an eight-step guided walkthrough on the real engine:
 
 1. Submit a sample request.
 2. Watch demand update.

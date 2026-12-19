@@ -1,5 +1,37 @@
 # Acceptance test report
 
+## v0.3.0 — Tatweer Submission Edition (run 19 December 2026)
+
+**Environment.**
+- **Machine:** Windows 11, Node 24.17, Playwright 1.66.
+- **Browsers:** Chromium, Firefox and WebKit.
+- **Local target:** the production build served by `vite preview`.
+- **Deployed target:** https://wasl-dhafra.vercel.app/ (Vercel production, Node 24.x).
+
+| Suite | Command | Result |
+| --- | --- | --- |
+| Typecheck | `npm run typecheck` | ✅ 0 errors (strict) |
+| Engine unit tests | `npm test` | ✅ **78 / 78**. This is the original 68, plus 6 demo fixtures (DEMO-01…06) and 4 generality tests (GEN-01…04). |
+| Production build | `npm run build` | ✅ |
+| Browser, Chromium, local | `npm run test:e2e` | ✅ **44 / 44**. This is the original 39, plus 4 demo tests and `/demo` added to the axe scan. |
+| Browser, Firefox + WebKit, local | `npm run test:e2e:cross` | ✅ **44 / 44**: 22 per browser, covering the functional and demo suites |
+| Browser, all 3 browsers, **deployed site** | `WASL_BASE_URL=https://wasl-dhafra.vercel.app npx playwright test --retries=1` | ✅ **85 passed, 3 skipped**. The skipped test is E2E-17, which blocks all non-localhost traffic, so it applies only to a local build. |
+| Accessibility (automated) | axe-core 4.14, tags WCAG 2.0/2.1/2.2 A+AA | ✅ 0 serious or critical violations on 16 routes (EN) and on the landing page and planner (AR) |
+| Keyboard, reduced motion, overflow | A11Y-03…07 | ✅ |
+| Public access | `curl` with no cookies | ✅ HTTP 200 on `/`, `/demo`, `/insights/planner`, `/hubs` and an unknown path (SPA fallback). Assets are served with HTTPS and HSTS, and no login is required. |
+| QR code | OpenCV `QRCodeDetector` | ✅ decodes to `https://wasl-dhafra.vercel.app/` at 2035, 300 and 150 px |
+
+**Observations from the deployed runs.**
+- **First Chromium run:** one test hit a network-level `net::ERR_FAILED` loading `/hubs`. The retry passed.
+- **First Firefox and WebKit runs:** E2E-01 recorded aborted web-font downloads (`NS_BINDING_ABORTED`) because it navigates through every route quickly. The fonts are served correctly (HTTP 200). After long-lived caching was added for `/assets/*`, the full run passed.
+
+**Not tested:**
+- screen readers (NVDA, VoiceOver);
+- physical iOS or Android devices (only emulated viewports were used);
+- Safari itself (WebKit via Playwright stands in for it).
+
+## v0.1.0 report (retained)
+
 **Date of run:** 18 December 2026 · **Environment:** Windows 11, Node 24.17, Chromium headless shell (Playwright 1.66), production build served by `vite preview`.
 
 | Suite | Command | Result |

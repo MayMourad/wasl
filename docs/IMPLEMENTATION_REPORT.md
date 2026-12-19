@@ -1,3 +1,83 @@
+# Implementation report — WASL | وصل v0.3.0 (Tatweer Submission Edition)
+
+Prepared 19 December 2026. Team: May Ahmed Mourad, Shamsa Faris Al Mazrouei, Fatima Mohamed Al Mazrouei. ADNOC Schools Madinat Zayed.
+
+- **Repository:** https://github.com/MayMourad/wasl (public, no licence granted).
+- **Live site:** https://wasl-dhafra.vercel.app/
+- **Guided demo:** https://wasl-dhafra.vercel.app/demo
+
+## What changed in v0.3
+
+1. **Guided demo (`/demo`).** A judge can follow the whole demand-to-delivery mechanism in a few minutes without an account.
+   - **Real engine.** Each step reads the live engine and app state. The sample request is validated and dispatched like a form submission.
+   - **Constraint changes.** Each constraint button writes ordinary planner assumptions, so the Delivery Planner shows the same state.
+   - **Reference values.** The 30-learner reference values are recalculated by the engine, never typed in.
+   - **Tests.** Expected outcomes are pinned by DEMO-01…06 and the demo E2E tests:
+
+| Demo action | Engine result |
+| --- | --- |
+| Reference | Hybrid recommended, DSS 90.83 |
+| Sample request (Madinat Zayed, Grade 10, no transport) | D 120 → 121, U 75 → 76. Planner now has 31 learners. Hybrid 89.48 (28/31), local 84.39, centralised 65.88. The new learner is counted but not reachable without transport, which makes an equity point visible. |
+| No robotics kits at the hybrid venue | Hybrid infeasible; local recommended (85.65) |
+| Hybrid venue 60 minutes away | Hybrid drops to 67.50; local recommended |
+| Lead expert unavailable | Only a conditional (provisional) hybrid plan with another expert, DSS 89.70 |
+| Campus transport sponsored (AED 0) | Centralised gross AED 1,500, DSS 76.50; still third |
+
+2. **Generality.**
+   - **Equipment requirement.** The kit requirement is now a property of the programme template (`learnersPerKit`, `equipmentType`). Templates without shared kits skip the kit check and the kit limit on cohort size.
+   - **Second template.** `PRG-CODE-001` (Coding & Data, Grades 10–12, computers required, no kits) is a generality fixture. GEN-01…04 show that the engine plans it end to end, and that the reference fixture is unchanged.
+   - **Seed data.** No seed demand was added for it, because that would change the verified D = 120 fixture.
+
+3. **Evidence and geography audit (19 Dec 2026).** All 14 public source URLs were fetched.
+
+| Source | Finding | Action |
+| --- | --- | --- |
+| S01–S07, S09, S10, S12–S15, S18 | Reachable; supports the stated use | None (S10 wording refined) |
+| S03 Al Khaleej | Confirms 21,078 students and 38 schools in Al Dhafra (2023–24), published 29 Dec 2025 | None |
+| S06 Sandooq Al Watan | Confirms "approximately 500 students in the Al Dhafra region", 20 Nov 2018: a target | None (already labelled a target) |
+| S08 Khalifa University AI Winter Camp | Page calls itself a departmental proposal; dates 14–18 Dec 2026 have passed | Downgraded to *reported*; cited only as an outreach example |
+| S10 Etihad Rail | Stations inaugurated 26 Nov 2026; passenger service *announced* from 30 Nov 2026 | Map legend reworded |
+| S15 bus hire | Shows "from AED 1,150 per day" | Consistent with the AED 1,500 route assumption |
+| S16 Superprof | HTTP 403 on re-check | Marked *unverified*; limitation L15 added |
+| Coordinates | Wikipedia infobox coordinates found for Madinat Zayed, Liwa Oasis (Mezairaa), Ghayathi, Al Dhannah and Dalma Island; no article found for Al Mirfa or Al Sila | Five positions updated and labelled *reported* (REF-GEO); two remain *estimated* (EST-03). All are still drawn as approximate. |
+
+4. **Landing and navigation.**
+   - **Landing page:** an "Explore the live demo" primary button, and a hero re-composed so the call to action is above the fold at 1440×900.
+   - **Navigation:** a terracotta "Live demo" link in the header (with a pulse that respects reduced motion) and an entry in the Index overlay.
+
+5. **Quality.**
+   - **Accessibility:** the axe scan now includes WCAG 2.2 AA rules.
+   - **Cross-browser:** Firefox and WebKit projects.
+   - **Remote testing:** the suites can run against any deployed URL (`WASL_BASE_URL`).
+   - **Caching:** immutable caching for hashed assets.
+   - **Runtime:** Node 24.x pinned for Vercel.
+
+## Release history
+
+| Tag | Commit summary |
+| --- | --- |
+| `v0.1.0` | Functional prototype |
+| `v0.2.0` | Visual and UX transformation |
+| `v0.3.0` | Tatweer Submission Edition (this release) |
+
+Commits are authored with the account's GitHub no-reply address and carry a `Co-Authored-By: Claude` trailer.
+
+## AI-assisted development
+
+- **Team decisions.** The team's specification (the *WASL Master Product, Research & Technical Development Report v1.0*) and its development briefs fixed:
+  - the problem, research figures and beneficiaries;
+  - the product concept, formulas and reference values;
+  - the palette and typography.
+- **Claude's work.** Claude (Anthropic) wrote the code, tests and documentation. It also made the implementation and visual-design decisions recorded in these reports.
+- **Decisions the team made during development:**
+  - approving the three Wikimedia images;
+  - public repository visibility;
+  - granting no open-source licence.
+
+---
+
+# v0.2 report (retained)
+
 # Implementation report — WASL | وصل v0.2 (visual & UX transformation)
 
 Prepared 18 December 2026. Team: May Ahmed Mourad, Shamsa Faris Al Mazrouei, Fatima Mohamed Al Mazrouei. ADNOC Schools Madinat Zayed, Tatweer Hackathon 2026, Al Dhafra, UAE.

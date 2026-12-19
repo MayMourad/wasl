@@ -1,5 +1,23 @@
 # Deployment (Vercel)
 
+## Current production deployment
+
+| | |
+| --- | --- |
+| Public URL | https://wasl-dhafra.vercel.app/ (also `wasl-iota-tawny.vercel.app`) |
+| Vercel project | `wasl`, connected to GitHub `MayMourad/wasl`, production branch `main` |
+| Settings | Framework Vite · build `npm run build` · output `dist` · Node 24.x (from `package.json` engines) |
+| Behaviour | Every push to `main` redeploys production; other branches get preview URLs |
+| SPA routing | `vercel.json` rewrites unknown paths to `/index.html` (deep links and refresh work) |
+| Caching | `/assets/*` immutable for 1 year (hashed filenames); images 7 days |
+
+To verify a deployment from the command line:
+
+```powershell
+$env:WASL_BASE_URL="https://wasl-dhafra.vercel.app"; npx playwright test --retries=1
+```
+
+
 WASL is a static single-page app. No environment variables, secrets or server functions are needed.
 
 ## Option A — Vercel dashboard
