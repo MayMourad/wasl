@@ -10,3 +10,6 @@ playwright-report
 *.zip
 coverage
 blob-report
+
+.vercel
+.env*
