@@ -25,6 +25,19 @@
 - **First Chromium run:** one test hit a network-level `net::ERR_FAILED` loading `/hubs`. The retry passed.
 - **First Firefox and WebKit runs:** E2E-01 recorded aborted web-font downloads (`NS_BINDING_ABORTED`) because it navigates through every route quickly. The fonts are served correctly (HTTP 200). After long-lived caching was added for `/assets/*`, the full run passed.
 
+**Final local regression (19 Dec 2026, after all v0.3 changes):**
+- strict typecheck clean;
+- 78 / 78 unit tests;
+- build OK;
+- Chromium 44 / 44;
+- Firefox + WebKit 44 / 44 (`--workers=2`).
+
+Running all three browser projects at once at default parallelism against a single local preview server produced 7 timeouts. All of those tests passed when rerun per project. The npm scripts already run the projects separately.
+
+The deployed site's QR code also decodes correctly from the rendered presentation slide 10.
+
+**Recording:** `WASL_Demo_Recording.mp4` (1:50) was captured from the deployed site. The values in its captions (121 learners, 89.48 / 84.39 / 65.88, a local recommendation when kits are removed, 90.83 after reset) match the screen.
+
 **Not tested:**
 - screen readers (NVDA, VoiceOver);
 - physical iOS or Android devices (only emulated viewports were used);

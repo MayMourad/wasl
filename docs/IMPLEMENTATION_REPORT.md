@@ -20,7 +20,7 @@ Prepared 19 December 2026. Team: May Ahmed Mourad, Shamsa Faris Al Mazrouei, Fat
 | Sample request (Madinat Zayed, Grade 10, no transport) | D 120 → 121, U 75 → 76. Planner now has 31 learners. Hybrid 89.48 (28/31), local 84.39, centralised 65.88. The new learner is counted but not reachable without transport, which makes an equity point visible. |
 | No robotics kits at the hybrid venue | Hybrid infeasible; local recommended (85.65) |
 | Hybrid venue 60 minutes away | Hybrid drops to 67.50; local recommended |
-| Lead expert unavailable | Only a conditional (provisional) hybrid plan with another expert, DSS 89.70 |
+| Lead expert unavailable | Only a conditional (provisional) plan remains, DSS 89.70 |
 | Campus transport sponsored (AED 0) | Centralised gross AED 1,500, DSS 76.50; still third |
 
 2. **Generality.**
