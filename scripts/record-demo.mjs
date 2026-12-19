@@ -1,4 +1,5 @@
-// Records a ~100 s walkthrough of the DEPLOYED prototype with caption overlays (no audio).
+// Records a ~110 s caption-overlaid walkthrough of the DEPLOYED prototype (no audio).
+// Usage: node scripts/record-demo.mjs <outDir>   → writes a .webm; convert to MP4 with ffmpeg (libx264).
 import { chromium } from '@playwright/test';
 const BASE = 'https://wasl-dhafra.vercel.app';
 const OUT = process.argv[2];
