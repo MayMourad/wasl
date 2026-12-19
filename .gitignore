@@ -4,3 +4,9 @@ test-results
 playwright-report
 *.log
 .DS_Store
+.vercel
+.env
+.env.*
+*.zip
+coverage
+blob-report

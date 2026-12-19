@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "notice": "Coordinates are approximate town-centre positions (estimated, roughly ±5 km) for orientation only. Verify against an official gazetteer before operational use.",
+  "notice": "Five communities use English Wikipedia infobox coordinates (reported, REF-GEO); Al Mirfa and Al Sila are team estimates (EST-03, roughly ±5 km). All are town-centre points for orientation only. Verify against an official gazetteer before operational use.",
   "communities": [
-    { "id": "MZ", "nameEn": "Madinat Zayed", "nameAr": "مدينة زايد", "lat": 23.684, "lon": 53.705, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
-    { "id": "LIW", "nameEn": "Liwa", "nameAr": "ليوا", "lat": 23.124, "lon": 53.774, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
-    { "id": "GHY", "nameEn": "Ghayathi", "nameAr": "غياثي", "lat": 23.837, "lon": 52.807, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
-    { "id": "DHN", "nameEn": "Al Dhannah", "nameAr": "الظنة", "lat": 24.093, "lon": 52.705, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
+    { "id": "MZ", "nameEn": "Madinat Zayed", "nameAr": "مدينة زايد", "lat": 23.652, "lon": 53.654, "coordinateOrigin": "reported", "sourceIds": ["REF-GEO"] },
+    { "id": "LIW", "nameEn": "Liwa", "nameAr": "ليوا", "lat": 23.132, "lon": 53.797, "coordinateOrigin": "reported", "sourceIds": ["REF-GEO"] },
+    { "id": "GHY", "nameEn": "Ghayathi", "nameAr": "غياثي", "lat": 23.843, "lon": 52.81, "coordinateOrigin": "reported", "sourceIds": ["REF-GEO"] },
+    { "id": "DHN", "nameEn": "Al Dhannah", "nameAr": "الظنة", "lat": 24.103, "lon": 52.584, "coordinateOrigin": "reported", "sourceIds": ["REF-GEO"] },
     { "id": "MRF", "nameEn": "Al Mirfa", "nameAr": "المرفأ", "lat": 24.096, "lon": 53.443, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
     { "id": "SIL", "nameEn": "Al Sila", "nameAr": "السلع", "lat": 24.035, "lon": 51.756, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] },
-    { "id": "DLM", "nameEn": "Dalma", "nameAr": "دلما", "lat": 24.505, "lon": 52.306, "coordinateOrigin": "estimated", "sourceIds": ["EST-03"] }
+    { "id": "DLM", "nameEn": "Dalma", "nameAr": "دلما", "lat": 24.517, "lon": 52.317, "coordinateOrigin": "reported", "sourceIds": ["REF-GEO"] }
   ],
   "topics": [
     { "id": "TOP-STEM", "nameEn": "STEM", "nameAr": "العلوم والتكنولوجيا", "parentId": null, "aliases": ["science", "technology"] },

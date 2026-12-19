@@ -13,6 +13,7 @@ import {
   expertChecks,
   facilityChecks,
   kitsAtFacility,
+  templateEquipment,
   maxFeasibleCohort,
   type ConstraintCheck,
 } from './compatibility';
@@ -77,12 +78,15 @@ export function resolveExpert(e: Expert, a: PlannerAssumptions): Expert {
   return o ? { ...e, ...o } : e;
 }
 
-export function resolveKits(facility: Pick<Facility, 'id' | 'kind'>, ctx: Pick<PlannerContext, 'labResources' | 'assumptions'>): { count: number | null; unknownAvailability: boolean } {
+export function resolveKits(
+  facility: Pick<Facility, 'id' | 'kind'>,
+  ctx: Pick<PlannerContext, 'labResources' | 'assumptions'> & { template?: ProgrammeTemplate },
+): { count: number | null; unknownAvailability: boolean } {
   const facilityId = facility.id;
   // Documented (non-demo) facilities have no recorded inventory: equipment is unknown, never assumed to be zero.
   const base = facility.kind === 'documented-campus' && !ctx.labResources.some((r) => r.facilityId === facilityId)
     ? { count: null, unknownAvailability: true }
-    : kitsAtFacility(facilityId, ctx.labResources);
+    : kitsAtFacility(facilityId, ctx.labResources, (ctx.template && templateEquipment(ctx.template)) || 'robotics-kit');
   if (facilityId in ctx.assumptions.overrides.kits) {
     return { count: ctx.assumptions.overrides.kits[facilityId] ?? null, unknownAvailability: base.unknownAvailability };
   }
@@ -103,8 +107,9 @@ export function candidateVenues(model: DeliveryModel, ctx: PlannerContext): Faci
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 
-function minEquipmentGrade(facilityId: string, resources: readonly LabResource[]): number | null {
-  const kits = resources.filter((r) => r.facilityId === facilityId && r.equipmentType === 'robotics-kit');
+function minEquipmentGrade(facilityId: string, resources: readonly LabResource[], equipmentType: LabResource['equipmentType'] | null): number | null {
+  if (equipmentType === null) return null;
+  const kits = resources.filter((r) => r.facilityId === facilityId && r.equipmentType === equipmentType);
   if (!kits.length) return null;
   return Math.max(...kits.map((k) => k.minGrade));
 }
@@ -136,7 +141,7 @@ function buildScenario(ctx: PlannerContext, b: BuildArgs): Scenario {
       learners: b.planned,
       kits: kits.count,
       kitsAvailabilityUnknown: kits.unknownAvailability,
-      minEquipmentGrade: minEquipmentGrade(b.facility.id, ctx.labResources),
+      minEquipmentGrade: minEquipmentGrade(b.facility.id, ctx.labResources, templateEquipment(template)),
     }),
   ];
 

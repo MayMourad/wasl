@@ -6,5 +6,10 @@ export default defineConfig({
   reporter: [['list']],
   use: { baseURL: 'http://localhost:4173', trace: 'off' },
   webServer: { command: 'npm run preview -- --port 4173 --strictPort', port: 4173, reuseExistingServer: true, timeout: 60_000 },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    // Cross-browser functional checks (v0.3): run with `npm run test:e2e:cross`.
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: /(app|demo)\.spec\.ts/ },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: /(app|demo)\.spec\.ts/ },
+  ],
 });

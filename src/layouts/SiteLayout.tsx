@@ -95,7 +95,7 @@ function IndexOverlay({ onClose }: { onClose: () => void }) {
   const extra: { to: string; key: TKey; desc: TKey }[] = [{ to: '/about', key: 'nav.about', desc: 'nav.desc.about' }];
   if (state.role === 'student') extra.push({ to: '/profile', key: 'nav.profile', desc: 'nav.desc.profile' });
   if (state.role === 'admin') extra.push({ to: '/admin', key: 'nav.admin', desc: 'nav.desc.admin' });
-  const all = [{ to: '/', key: 'nav.home' as TKey, desc: 'nav.desc.home' as TKey }, ...NAV, ...extra];
+  const all = [{ to: '/', key: 'nav.home' as TKey, desc: 'nav.desc.home' as TKey }, { to: '/demo', key: 'nav.demo' as TKey, desc: 'nav.desc.demo' as TKey }, ...NAV, ...extra];
 
   return (
     <div className="index-overlay" role="dialog" aria-modal="true" aria-label={t('nav.index')} id="site-index" ref={ref}>
@@ -228,6 +228,10 @@ export function SiteLayout() {
             </ul>
           </nav>
           <div className="header-tools">
+            <Link to="/demo" className="demo-pill">
+              <span className="pulse" aria-hidden="true" />
+              {t('nav.demo')}
+            </Link>
             <RoleSelect id="role-select" />
             <LangButton />
             <button type="button" className="icon-btn menu-btn" aria-expanded={open} aria-controls="site-index" onClick={() => setOpen(true)}>

@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 // v0.2 regression: automated accessibility (axe-core, WCAG 2.1 A/AA rules), keyboard,
 // reduced motion, Arabic RTL layout and horizontal overflow.
 
-const ROUTES = ['/', '/discover', '/discover/request', '/connect', '/labs', '/hubs', '/insights', '/insights/demand', '/insights/accessibility', '/insights/planner', '/insights/evidence', '/insights/impact', '/about', '/profile', '/admin'];
+const ROUTES = ['/', '/demo', '/discover', '/discover/request', '/connect', '/labs', '/hubs', '/insights', '/insights/demand', '/insights/accessibility', '/insights/planner', '/insights/evidence', '/insights/impact', '/about', '/profile', '/admin'];
 
 async function fresh(page: Page, path = '/') {
   await page.goto('/');
@@ -12,13 +12,13 @@ async function fresh(page: Page, path = '/') {
   await page.goto(path);
 }
 
-test.describe('A11Y-01 axe-core WCAG 2.1 AA scan', () => {
+test.describe('A11Y-01 axe-core WCAG 2.2 AA scan', () => {
   for (const r of ROUTES) {
     test(`no serious or critical violations on ${r}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await fresh(page, r);
       await expect(page.locator('main h1').first()).toBeVisible();
-      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       const bad = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
       expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
     });
@@ -92,7 +92,7 @@ test('A11Y-07 no horizontal overflow at 360px in English and Arabic', async ({ p
   await fresh(page, '/');
   for (const lang of ['en', 'ar']) {
     if (lang === 'ar') await page.getByRole('button', { name: /Language/ }).click();
-    for (const r of ['/', '/discover', '/connect', '/labs', '/hubs', '/insights', '/insights/planner', '/admin']) {
+    for (const r of ['/', '/demo', '/discover', '/connect', '/labs', '/hubs', '/insights', '/insights/planner', '/admin']) {
       await page.goto(r);
       await page.waitForTimeout(150);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

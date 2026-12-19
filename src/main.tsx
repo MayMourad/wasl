@@ -36,6 +36,7 @@ const PlannerPage = lazy(() => import('./pages/insights/PlannerPage'));
 const EvidencePage = lazy(() => import('./pages/insights/EvidencePage'));
 const ImpactPage = lazy(() => import('./pages/insights/ImpactPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const DemoPage = lazy(() => import('./pages/DemoPage'));
 
 function Loading() {
   return (
@@ -54,6 +55,7 @@ createRoot(document.getElementById('root')!).render(
             <Route element={<SiteLayout />}>
               <Route index element={<HomePage />} />
               <Route path="about" element={<AboutPage />} />
+              <Route path="demo" element={<DemoPage />} />
               <Route path="discover" element={<DiscoverPage />} />
               <Route path="discover/request" element={<RequestPage />} />
               <Route path="connect" element={<ConnectPage />} />

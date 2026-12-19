@@ -78,15 +78,10 @@ html[dir='rtl'] .hero-title {
   gap: var(--s-5);
   margin-block-start: clamp(28px, 4vw, 56px);
 }
-@media (min-width: 760px) {
-  .hero-foot {
-    grid-template-columns: minmax(0, 1.25fr) auto;
-    align-items: end;
-  }
-}
 .hero-foot .lede {
   margin: 0;
   font-size: var(--fs-lg);
+  max-inline-size: 52ch;
 }
 .hero-ctas {
   justify-content: flex-start;

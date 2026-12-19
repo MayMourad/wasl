@@ -1,7 +1,7 @@
 {
   "name": "wasl",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "WASL | وصل — Regional Education Intelligence & Access Network (Tatweer Hackathon 2026 P0 prototype)",
   "type": "module",
   "engines": {
@@ -14,8 +14,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
-    "generate:data": "node scripts/generate-synthetic.mjs"
+    "test:e2e": "playwright test --project=chromium",
+    "generate:data": "node scripts/generate-synthetic.mjs",
+    "test:e2e:cross": "playwright test --project=firefox --project=webkit"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",

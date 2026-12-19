@@ -187,11 +187,14 @@ export function HomePage() {
                 {t('home.lede')}
               </Reveal>
               <Reveal i={7} className="row hero-ctas">
-                <Link to="/discover/request" className="btn btn-primary" onClick={() => dispatch({ type: 'role', role: 'student' })}>
-                  {t('home.ctaStudent')}
-                  <ArrowRight size={16} className="arrow" aria-hidden="true" />
+                <Link to="/demo" className="btn btn-primary">
+                  {t('home.ctaDemo')}
+                  <ArrowRight size={16} className="arrow flip-rtl" aria-hidden="true" />
                 </Link>
-                <Link to="/insights/planner" className="btn" onClick={() => dispatch({ type: 'role', role: 'decision-maker' })}>
+                <Link to="/discover/request" className="btn" onClick={() => dispatch({ type: 'role', role: 'student' })}>
+                  {t('home.ctaStudent')}
+                </Link>
+                <Link to="/insights/planner" className="link-arrow hero-inst" onClick={() => dispatch({ type: 'role', role: 'decision-maker' })}>
                   {t('home.ctaInstitution')}
                 </Link>
               </Reveal>

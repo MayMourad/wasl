@@ -58,7 +58,14 @@ export function staffOnSite(template: ProgrammeTemplate): number {
   return template.accompanyingStaff + 1;
 }
 
+/** Equipment type a template's kit requirement refers to, or null when it needs no shared kits. */
+export function templateEquipment(template: ProgrammeTemplate): 'robotics-kit' | 'sensor-kit' | null {
+  if (template.learnersPerKit === null || template.equipmentType === null) return null;
+  return template.equipmentType ?? 'robotics-kit';
+}
+
 export function kitsRequired(template: ProgrammeTemplate, learners: number): number {
+  if (templateEquipment(template) === null || template.learnersPerKit === null) return 0;
   return Math.ceil(learners / template.learnersPerKit);
 }
 
@@ -79,8 +86,12 @@ export function expertChecks(expert: Expert, template: ProgrammeTemplate, model:
   return checks;
 }
 
-export function kitsAtFacility(facilityId: string, resources: readonly LabResource[]): { count: number | null; unknownAvailability: boolean } {
-  const kits = resources.filter((r) => r.facilityId === facilityId && r.equipmentType === 'robotics-kit' && r.availability !== 'failed');
+export function kitsAtFacility(
+  facilityId: string,
+  resources: readonly LabResource[],
+  equipmentType: LabResource['equipmentType'] = 'robotics-kit',
+): { count: number | null; unknownAvailability: boolean } {
+  const kits = resources.filter((r) => r.facilityId === facilityId && r.equipmentType === equipmentType && r.availability !== 'failed');
   if (kits.length === 0) return { count: 0, unknownAvailability: false };
   if (kits.some((k) => k.quantity === null)) return { count: null, unknownAvailability: true };
   return { count: kits.reduce((s, k) => s + (k.quantity as number), 0), unknownAvailability: kits.some((k) => k.availability === 'unknown') };
@@ -107,10 +118,12 @@ export function facilityChecks(i: FacilityCheckInput): ConstraintCheck[] {
   checks.push(qty('venue-capacity', f.learnerCapacity, learners));
   checks.push(qty('venue-occupancy', f.totalOccupancy, learners + staffOnSite(t)));
   if (t.computersRequired) checks.push(qty('venue-computers', f.computers, learners));
-  const kitCheck = qty('equipment-kits', i.kits, kitsRequired(t, learners));
-  if (kitCheck.state === 'pass' && i.kitsAvailabilityUnknown) {
-    checks.push({ ...kitCheck, kind: 'operational', state: 'unknown' });
-  } else checks.push(kitCheck);
+  if (templateEquipment(t) !== null) {
+    const kitCheck = qty('equipment-kits', i.kits, kitsRequired(t, learners));
+    if (kitCheck.state === 'pass' && i.kitsAvailabilityUnknown) {
+      checks.push({ ...kitCheck, kind: 'operational', state: 'unknown' });
+    } else checks.push(kitCheck);
+  }
   if (i.minEquipmentGrade !== null) {
     checks.push({ id: 'equipment-age', kind: 'hard', state: i.minEquipmentGrade <= t.minGrade ? 'pass' : 'fail', params: { minGrade: i.minEquipmentGrade } });
   }
@@ -129,8 +142,10 @@ export function facilityChecks(i: FacilityCheckInput): ConstraintCheck[] {
 /** Largest cohort that satisfies all known quantity constraints at a facility. */
 export function maxFeasibleCohort(f: Facility, t: ProgrammeTemplate, kits: number | null): number | null {
   const limits: number[] = [t.plannedCohort];
-  if (f.learnerCapacity === null || f.totalOccupancy === null || kits === null) return null;
-  limits.push(f.learnerCapacity, f.totalOccupancy - staffOnSite(t), kits * t.learnersPerKit);
+  const needsKits = templateEquipment(t) !== null && t.learnersPerKit !== null;
+  if (f.learnerCapacity === null || f.totalOccupancy === null || (needsKits && kits === null)) return null;
+  limits.push(f.learnerCapacity, f.totalOccupancy - staffOnSite(t));
+  if (needsKits) limits.push((kits as number) * (t.learnersPerKit as number));
   if (t.computersRequired) {
     if (f.computers === null) return null;
     limits.push(f.computers);

@@ -1,21 +1,115 @@
-# WASL | وصل — Regional Education Intelligence & Access Network
+<p align="center">
+  <img src="public/brand/lockup-horizontal.svg" alt="WASL | وصل" width="360" />
+</p>
 
-**Knowledge beyond distance. · المعرفة تتجاوز المسافات**
+<h3 align="center">Regional Education Intelligence &amp; Access Network</h3>
+<p align="center"><em>Knowledge beyond distance.</em> · المعرفة تتجاوز المسافات</p>
 
-WASL is a working prototype of a regional education intelligence engine for Al Dhafra (UAE). It records anonymous learning requests, classifies demand as matched, unmet or unknown, ranks where intervention is most justified (equity-aware), and compares centralised, local and hybrid delivery of a workshop on accessibility, educational suitability and cost — with every figure explained and traced to its evidence.
+<p align="center">
+  <strong>Live prototype:</strong> <a href="LIVE_URL">LIVE_URL_TEXT</a> · <strong>Guided demo:</strong> <a href="LIVE_URL/demo">LIVE_URL_TEXT/demo</a><br/>
+  Tatweer Hackathon 2026 — Education Track · ADNOC Schools Madinat Zayed · Al Dhafra, Abu Dhabi, UAE
+</p>
 
-Prepared for the **Tatweer Hackathon 2026 — Education Track** by students of **ADNOC Schools, Madinat Zayed**:
-May Ahmed Mourad · Shamsa Faris Al Mazrouei · Fatima Mohamed Al Mazrouei.
+---
 
-> **Prototype status.** WASL runs on synthetic demonstration data. It is not production software, has no real authentication, holds no real student data, and is not adopted or endorsed by any institution. Recommendations are "feasible within the model", never approved programmes.
+![WASL landing page](docs/screenshots/01-landing-desktop.png)
 
-## v0.2 — visual and UX transformation
+## The challenge
 
-This version redesigns the whole interface: an editorial Emirati identity, an interactive Region Confluence on the landing page, a distinct layout for each module, a decision-support strip in the Delivery Planner, licensed Al Dhafra photography and reduced-motion-safe motion. The engine and data are unchanged. Run `npm run test:e2e` for the functional and axe-core accessibility suites (39 tests). Screenshots are in `docs/screenshots/` (regenerate with `node scripts/screenshots.mjs` against `npm run preview -- --port 4173`). Details are in [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md).
+Talent is spread across Al Dhafra. Specialised learning tends to be concentrated in a few places.
 
-## Quick start
+- **Scale of the region.** About 21,078 school students attended 38 schools in 2023–24. This is a reported statistic, citing SCAD/ADEK.
+- **Distance.** Communities such as Liwa, Ghayathi, Al Sila and Dalma Island are widely dispersed across the region, far from its main campuses.
+- **Other barriers.** Travel, timing, cost and fragmented information all limit who can take part in advanced, hands-on learning.
 
-Requires Node.js ≥ 22.12 (see `.nvmrc`).
+Universities and providers have expertise to share, but no clear picture of **where** demand is unmet, **who** could realistically attend, or **how** to deliver affordably.
+
+## The innovation
+
+WASL is **not another opportunity directory**. It turns anonymous learning requests into **costed, explainable delivery plans**. It answers the question institutions actually face:
+
+> *What should be delivered, to whom, where, with which resources, at what cost — and how many learners can realistically take part?*
+
+Its demand-to-delivery engine works through nine steps:
+
+1. Collect anonymous learning requests.
+2. Deduplicate them.
+3. Classify each learner as **matched / unmet / unknown**.
+4. Rank communities with an **equity-aware Regional Priority Index**.
+5. Match experts, venues and equipment.
+6. Generate centralised, local and hybrid delivery scenarios.
+7. Check mandatory constraints.
+8. Score access, educational suitability and cost.
+9. Explain the recommendation.
+
+Final approval always stays with institutions.
+
+## Five modules, one engine
+
+| Module | Audience | What it does |
+| --- | --- | --- |
+| **01 Discover** | Students | Find opportunities; submit an anonymous learning request with barriers and availability |
+| **02 Connect** | Institutions | Demonstration expert dossiers, with trust records and fit by delivery model; contact is mediated by the school, with no direct messaging |
+| **03 Labs** | Students and institutions | Lab and kit catalogue; in-browser robot-arm simulation; kit requirement maths |
+| **04 Hubs** | Institutions | Regional map with demand, facilities and rail layers; facility suitability checks |
+| **05 Insights** | Regional decision-makers | Demand and equity, accessibility, **Delivery Planner**, evidence register, projected impact |
+
+![Delivery Planner](docs/screenshots/08-delivery-planner.png)
+
+## Methodology (deterministic, explainable)
+
+| Measure | Formula |
+| --- | --- |
+| Demand | D = M + U + X (matched, unmet, unknown) · UDI = 100·U / (D − X) |
+| Regional Priority Index | RPI = 100 [0.45·min(U/30, 1) + 0.35·U/(D − X) + 0.20·min(T/90, 1)] |
+| Accessibility | ACI = 100 · reachable / target |
+| Educational suitability | ESS = 100 · rubric points / 20 (threshold 70) |
+| Cost efficiency | CES = 100 · min(65 / cost per reachable learner, 1) |
+| Delivery Suitability Score | DSS = 0.45·ACI + 0.30·ESS + 0.25·CES, after all mandatory checks pass |
+
+- **No machine learning.** WASL uses no machine-learning model and no generative AI at runtime.
+- **Policy weights.** The weights are policy choices, editable in the planner. They are not empirically calibrated.
+- **Unknowns stay visible.** Unknown evidence remains unknown, and conditional plans are never shown as approved.
+
+### Reference scenario (verification fixture)
+
+The reference case is a three-hour Applied AI & Robotics workshop for 30 unserved learners in Madinat Zayed. The inputs are synthetic and the costs are scenario estimates.
+
+| | Centralised | Local | Hybrid |
+| --- | ---: | ---: | ---: |
+| Estimated gross cost (AED) | 3,000 | 2,150 | 1,950 |
+| Reachable learners | 18 / 30 | 26 / 30 | 28 / 30 |
+| Accessibility (ACI) | 60.00 | 86.67 | 93.33 |
+| Delivery Suitability Score | 66.75 | 85.65 | **90.83** |
+| Projected gross saving vs centralised | — | 28.33% | 35% |
+
+Equity fixtures: a larger community scores RPI **44**; a smaller, more remote one scores **73** and ranks first. In the seed data, Al Sila (10 requests) outranks Liwa (24).
+
+These values are calculated by the engine from its inputs and asserted by tests. They are **modelled projections, not measured outcomes**.
+
+The engine is template-driven. A second programme template (Coding & Data, which needs no shared kits) is included and tested to show it is not limited to the reference case.
+
+## Live demo
+
+Open **`/demo`** for an eight-step guided walkthrough on the real engine:
+
+1. Submit a sample request.
+2. Watch demand update.
+3. Compare community priorities.
+4. Inspect resource matching.
+5. Compare the three models.
+6. Change a constraint and watch the recommendation recalculate. Choices:
+   - remove kits;
+   - lengthen travel;
+   - make the lead expert unavailable;
+   - sponsor transport.
+7. Reset.
+
+![Guided demo](docs/screenshots/14-live-demo.png)
+
+## Run it locally
+
+Requires Node.js ≥ 22.12.
 
 ```powershell
 npm ci
@@ -27,46 +121,60 @@ npm run dev
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Vite dev server |
-| `npm run typecheck` | `tsc --noEmit` (strict) |
-| `npm test` | Vitest engine tests (68) |
-| `npm run build` | Typecheck + production build to `dist/` |
-| `npm run preview` | Serve `dist/` on a local port |
-| `npm run test:e2e` | Playwright browser tests (18) against the built app — run `npm run build` first; first run may need `npx playwright install chromium` |
-| `npm run generate:data` | Regenerate the seeded synthetic request dataset |
+| `npm run typecheck` | Strict TypeScript check |
+| `npm test` | Vitest engine tests (78) |
+| `npm run build` | Typecheck and production build to `dist/` |
+| `npm run preview` | Serve `dist/` on port 4173 |
+| `npm run test:e2e` | Playwright browser tests in Chromium (44): functional, demo, axe WCAG 2.2 AA, keyboard, reduced motion, 360 px overflow (EN/AR) |
+| `npm run test:e2e:cross` | Functional and demo suites in Firefox and WebKit |
 
-## What is in the app
+The first time, install browsers with `npx playwright install chromium firefox webkit`.
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Home: problem, the B → C → A architecture, five modules |
-| `/about` | Team, school, method, P0/P1/P2 scope, limitations |
-| `/discover`, `/discover/request` | Opportunity search; anonymous learning-request form |
-| `/connect` | Demo experts with compatibility checks (mediated contact only — no direct messaging) |
-| `/labs` | Lab resources; in-browser robot-arm **simulation** |
-| `/hubs` | Coordinate-projected regional map + facility suitability |
-| `/insights` … `/impact` | Demand & equity, accessibility, delivery planner, evidence register, projected impact |
-| `/profile` | The demo learner's own requests (withdraw supported) |
-| `/admin` | Demo reset, data quality checks, provenance counts |
+## Technology
 
-The demo role switch in the header is a **presentation aid, not access control**.
+- **App:** React 19, TypeScript (strict), Vite.
+- **Routing and UI:** React Router 7, Recharts, Lucide icons.
+- **Fonts:** IBM Plex Sans / Sans Arabic / Mono and Cormorant Garamond, all self-hosted under the OFL.
+- **Testing:** Vitest, Playwright, axe-core.
+- **Data:** static JSON datasets with field-level evidence classes. State is stored only in the browser (`localStorage`); there is no backend.
 
-## Documentation
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — structure, engine pipeline, formulas
-- [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — datasets and fields
-- [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) — modelling assumptions and deviations from the report
-- [docs/ACCEPTANCE_TEST_REPORT.md](docs/ACCEPTANCE_TEST_REPORT.md) — QA-01…25 and ENG-01…25 results
-- [docs/STATUS.md](docs/STATUS.md) — P0 / P1 / P2 status
-- [docs/LIMITATIONS.md](docs/LIMITATIONS.md) — limitations register
-- [docs/BRAND.md](docs/BRAND.md) — identity, tokens, assets
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Vercel deployment
-- [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md) — what is implemented, tested, partial, planned
-- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+## Research, data and honesty
 
-## Data integrity
+- **Published or reported:** 21,078 students and 38 schools (2023–24, reported); Al Dhafra population 325,735 (SCAD 2024).
+- **Derived estimate:** about 4,800 secondary-stage learners, from an emirate-wide stage share.
+- **Hypothetical:** 480 participants, a 10% planning scenario.
+- **Historical target:** Emirati Coder's ~500 students, a 2018 programme target.
+- **Synthetic:** all 120 learner records, and the demo experts, venues and kits.
 
-- All learner records are synthetic (`DEMO-` identifiers). The request form stores no names or contact details.
-- Every dataset field carries an evidence class: verified/published, reported, estimated, simulated or unverified.
-- "Reported" mode is intentionally empty: no survey or institutional data has been collected, and none is fabricated.
-- Demo experts, organisations and facilities are fictional demonstration records, never presented as confirmed partners.
+Additional points:
+- No survey, interview, provider quotation or partnership has been conducted or confirmed. "Reported" mode is intentionally empty.
+- Map positions are approximate town-centre points: five come from Wikipedia reference coordinates and two are team estimates. No facility address is implied.
+- Every figure links to the evidence register (`/insights/evidence`). See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
+**WASL is a prototype.** It is not production software, has no real authentication, and is not adopted or endorsed by any institution. The role switch is a presentation aid, not access control.
+
+## Roadmap
+
+1. **Pilot.** One school cohort, one workshop, an approved facility and a qualified provider.
+2. **Validate.** Measure attendance, learning outcomes, travel burden and actual costs.
+3. **Scale.** Add communities, programme templates and institutional partners as evidence grows. Add a backend with real authentication, audit and coordinator approvals.
+
+## Team
+
+Developed by **May Ahmed Mourad**, **Shamsa Faris Al Mazrouei** and **Fatima Mohamed Al Mazrouei**, ADNOC Schools Madinat Zayed, for the Tatweer Hackathon 2026 Education Track.
+
+**AI-assisted development.**
+- **The team's role.** The team defined the problem, research, product concept, formulas, reference values and brand identity in the *WASL Master Product, Research & Technical Development Report v1.0* and its development briefs.
+- **Claude's role.** The application code, tests, documentation and visual implementation were produced with Claude (Anthropic) working from those specifications. Implementation and design decisions are recorded in [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md).
+
+## Attribution and licence
+
+- **Photography:** Wikimedia Commons, credited on every image and on the About page.
+  - Almzo7e and Riaksharma, both CC BY-SA 4.0. The adapted image files are shared under the same licence.
+  - NASA, public domain.
+- **Fonts and packages:** see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Code licence:** no open-source licence is granted. © 2026 the WASL team, all rights reserved. You may view the code; please ask before reuse.
+
+Further reading: [CHANGELOG.md](CHANGELOG.md) · [docs/IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md) · [docs/ACCEPTANCE_TEST_REPORT.md](docs/ACCEPTANCE_TEST_REPORT.md) · [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) · [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)

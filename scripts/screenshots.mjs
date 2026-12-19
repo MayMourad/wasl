@@ -22,6 +22,9 @@ const SHOTS = [
   { name: '11-arabic-rtl-planner', path: '/insights/planner', w: 1440, h: 900, full: false, lang: 'ar', role: 'decision-maker' },
   { name: '12-arabic-rtl-mobile-hubs', path: '/hubs', w: 390, h: 844, full: false, lang: 'ar' },
   { name: '13-request-journey', path: '/discover/request', w: 1440, h: 900, full: true },
+  { name: '14-live-demo', path: '/demo', w: 1440, h: 900, full: true },
+  { name: '15-live-demo-mobile', path: '/demo', w: 390, h: 844, full: false },
+  { name: '16-arabic-rtl-demo', path: '/demo', w: 1440, h: 900, full: false, lang: 'ar' },
 ];
 
 const browser = await chromium.launch();

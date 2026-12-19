@@ -12,6 +12,7 @@ const CATS: EvidenceSource['category'][] = [
   'published-programme',
   'market-benchmark',
   'derived-estimate',
+  'reference-geography',
   'synthetic-dataset',
   'unverified-assumption',
   'competition-document',

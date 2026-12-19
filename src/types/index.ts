@@ -199,7 +199,10 @@ export interface ProgrammeTemplate {
   minimumCohort: number;
   durationHours: number;
   billableInstructorHours: number;
-  learnersPerKit: number;
+  /** Learners sharing one equipment kit; null = the programme needs no shared kits. */
+  learnersPerKit: number | null;
+  /** Equipment type the kit requirement refers to (default 'robotics-kit'). */
+  equipmentType?: 'robotics-kit' | 'sensor-kit' | null;
   computersRequired: boolean;
   accompanyingStaff: number;
   hybridMinMbps: number;
@@ -274,6 +277,7 @@ export interface EvidenceSource {
     | 'published-programme'
     | 'market-benchmark'
     | 'derived-estimate'
+    | 'reference-geography'
     | 'synthetic-dataset'
     | 'unverified-assumption'
     | 'competition-document'

@@ -20,6 +20,25 @@
       "hybridMinMbps": 20,
       "materialsPerLearnerAed": 20,
       "essThreshold": 70
+    },
+    {
+      "id": "PRG-CODE-001",
+      "titleEn": "Coding & Data Workshop (generality fixture)",
+      "titleAr": "ورشة البرمجة والبيانات (نموذج اختبار للتعميم)",
+      "topicId": "TOP-CODE",
+      "minGrade": 10,
+      "maxGrade": 12,
+      "plannedCohort": 24,
+      "minimumCohort": 10,
+      "durationHours": 3,
+      "billableInstructorHours": 4,
+      "learnersPerKit": null,
+      "equipmentType": null,
+      "computersRequired": true,
+      "accompanyingStaff": 2,
+      "hybridMinMbps": 20,
+      "materialsPerLearnerAed": 5,
+      "essThreshold": 70
     }
   ],
   "organisations": [
