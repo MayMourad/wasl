@@ -1,6 +1,6 @@
 # WASL v0.4 — Experience & Motion Edition: deliverables
 
-Preview: https://wasl-git-v04-experience-motion-mam-e31b.vercel.app (always the latest v0.4 build) (open it while signed in to Vercel). Production stays v0.3.0 at https://wasl-dhafra.vercel.app until you approve an update.
+Live: https://wasl-dhafra.vercel.app (v0.4.0, promoted 22 Dec 2026; same address as the slides and QR code). Commits: https://github.com/MayMourad/wasl/commits/main
 
 | # | Deliverable | Where |
 |---|---|---|

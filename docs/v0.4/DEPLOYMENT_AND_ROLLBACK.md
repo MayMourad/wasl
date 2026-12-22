@@ -4,12 +4,14 @@
 
 | What | Value |
 |---|---|
-| Production (unchanged, v0.3.0) | https://wasl-dhafra.vercel.app — deployment `dpl_CDprWeHdp7E5RJ3M3toHYDGwBFnx` (`wasl-dhl6zjbkp-mam-e31b.vercel.app`), created 19 Dec 2026 |
-| v0.4 preview | https://wasl-git-v04-experience-motion-mam-e31b.vercel.app (always the latest v0.4 build) (Vercel Authentication: open it while signed in to the Vercel team `mam-e31b`) |
-| v0.4 source | branch `v0.4-experience-motion` on github.com/MayMourad/wasl |
+| Production — **v0.4.0, live since 22 Dec 2026** | https://wasl-dhafra.vercel.app — deployment `wasl-6cw4ygmnc-mam-e31b.vercel.app`, built from `main` at the v0.4 commits (fast-forward, history intact) |
+| Previous production (v0.3.0, for rollback) | `wasl-dhl6zjbkp-mam-e31b.vercel.app` (`dpl_CDprWeHdp7E5RJ3M3toHYDGwBFnx`), created 19 Dec 2026 |
+| Source | github.com/MayMourad/wasl — `main` (tag `v0.4.0`); the working branch `v0.4-experience-motion` is kept |
 | v0.3.0 safety copies | git tag `v0.3.0`; `baseline-v0.3/wasl-v0.3.0.bundle`; `baseline-v0.3/wasl-v0.3.0-source.zip` |
 
-The submitted presentation, its QR code and the production URL all point at production. Production will not change until v0.4 is merged into `main`, and that is held until you confirm the organisers allow an update after judging.
+v0.4 was promoted on the team's instruction on 22 Dec 2026. The domain, every route (including `/demo`, which the QR code opens) and the GitHub link printed in the slides are unchanged. The submitted PDF is unchanged, so its screenshots now show the earlier v0.3 look.
+
+Verified after promotion: all 10 checked routes return 200, and the deployed Playwright suite passes 85, skips 3 (Chromium, Firefox, WebKit), matching the v0.3.0 baseline.
 
 ## Each new v0.4 preview
 
@@ -19,7 +21,7 @@ Push to the branch. Vercel builds a fresh preview for every push and never touch
 git push origin v0.4-experience-motion
 ```
 
-## Promote v0.4 to production (only after you say so)
+## How v0.4 was promoted (for the next release)
 
 1. Run the checks locally: `npm run build`, `npx vitest run`, `npm run test:e2e`, `npm run test:e2e:cross`.
 2. Merge the branch into `main` and push. Vercel then deploys production to the same domain, so the QR code and links keep working.

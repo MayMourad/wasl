@@ -12,7 +12,7 @@ Run on 22 Dec 2026 against the `v0.4-experience-motion` branch, on Windows 11 wi
 | End-to-end, Chromium (incl. axe WCAG 2.2 AA on every route, RTL, keyboard, reduced motion, 360 px overflow) | `npm run test:e2e` | **44 / 44 passed** (2nd run; see below) | 44 |
 | End-to-end, Firefox and WebKit (functional suites) | `npm run test:e2e:cross` | **44 / 44 passed** (2nd run; see below) | 44 |
 | Anti-pattern detector | `impeccable detect --json` on the new world code | No findings | n/a |
-| Deployed tests on the v0.4 preview | n/a | **Not run.** The preview is behind Vercel Authentication, and no bypass token was used | 85 passed / 3 skipped on production v0.3 |
+| Deployed tests on production after promotion | `WASL_BASE_URL=https://wasl-dhafra.vercel.app npx playwright test` (Chromium, Firefox, WebKit) | **85 passed, 3 skipped** | 85 passed / 3 skipped on production v0.3 |
 
 The engine reference values are unchanged, and the new landing shows them live: DSS 66.75 / 85.65 / 90.83; AED 3,000 / 2,150 / 1,950; 18 / 26 / 28 of 30 can attend. Pulling "No robotics kits" makes hybrid infeasible and puts local first at 85.65, as the unit fixture requires.
 

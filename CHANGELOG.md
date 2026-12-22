@@ -2,9 +2,9 @@
 
 All notable changes to WASL | وصل. Dates are 2026, Gulf Standard Time.
 
-## v0.4.0 — Experience & Motion Edition (preview, 22 December; not in production)
+## v0.4.0 — Experience & Motion Edition (22 December)
 
-Production stays v0.3.0 until the organisers allow an update after judging. This release lives on the `v0.4-experience-motion` branch and its Vercel preview.
+Live at https://wasl-dhafra.vercel.app since 22 December, on the team's instruction. The address, routes and QR target are unchanged. The previous production deployment (v0.3.0) is kept for instant rollback.
 
 ### Changed
 - **A new visual world: the Majlis.** The landing is a majlis drawn in plan.
