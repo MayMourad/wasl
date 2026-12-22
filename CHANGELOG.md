@@ -2,6 +2,40 @@
 
 All notable changes to WASL | وصل. Dates are 2026, Gulf Standard Time.
 
+## v0.4.0 — Experience & Motion Edition (preview, 22 December; not in production)
+
+Production stays v0.3.0 until the organisers allow an update after judging. This release lives on the `v0.4-experience-motion` branch and its Vercel preview.
+
+### Changed
+- **A new visual world: the Majlis.** The landing is a majlis drawn in plan.
+  - Each of the seven Al Dhafra communities has a seat on the walls, banded in authored Al Sadu motifs, with its live unmet-request count and priority rank. The denser the weave, the more unmet demand.
+  - Warp threads converge from every seat onto the reference delivery plan. Each thread's weight shows that community's unmet demand, and communities with none get a slack, dashed thread.
+  - The plan's three options are woven to the length of their engine score.
+  - The primary action, "Run the live demo", sits in the doorway.
+- **Pull one thread.** Four real demo constraints can be pulled from the landing. The engine reruns, an infeasible option unravels, and the verdict names the shift (for example, "Was Hybrid. Now Local leads at 85.65.").
+- **Checks as threads.** The leading option's mandatory checks are drawn as taut (pass), slack (unknown) or cut (fail) threads, with a readable list.
+- **The nine engine steps** form one unbroken woven band with a shuttle marking the step being read.
+- **Site-wide shell.**
+  - The header nav loses its section numbers and marks the current page with a knot.
+  - A woven selvedge runs under the header.
+  - Every module header gets a room plate showing where it sits off the majlis.
+  - The italic-serif accents, eyebrow kickers and mono uppercase labels of v0.3 are retired.
+- **Planner and demo.** The decision strip weaves each score part (access, suitability, cost) in its own motif and re-weaves on every recalculation.
+- **Hubs.** Demand is drawn as woven diamonds and community centres as knots. Uncertainty halos and estimated-coordinate labels are unchanged; no coastline is invented.
+
+### Fixed
+- WCAG 2.5.3 *Label in Name* on the new seat buttons (found by axe during this release).
+
+### Unchanged
+- The engine and every reference value (DSS 66.75 / 85.65 / 90.83; AED 3,000 / 2,150 / 1,950; 18 / 26 / 28 of 30; 31-learner values), EN/AR + RTL, synthetic-data labels, the eight-step demo and its reset, and all routes and links.
+- No dependency added.
+
+### Tests
+- 78 / 78 unit tests pass.
+- 44 / 44 Chromium e2e pass, including axe WCAG 2.2 AA on every route.
+- 44 / 44 Firefox + WebKit e2e pass. The first cross-browser run had 3 load timeouts; isolated and full reruns passed with the tests unchanged.
+- Details: `docs/v0.4/TEST_RESULTS.md`.
+
 ## v0.3.0 — Tatweer Submission Edition (19 December)
 
 ### Added
