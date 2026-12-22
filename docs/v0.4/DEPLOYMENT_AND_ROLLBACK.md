@@ -5,7 +5,7 @@
 | What | Value |
 |---|---|
 | Production (unchanged, v0.3.0) | https://wasl-dhafra.vercel.app — deployment `dpl_CDprWeHdp7E5RJ3M3toHYDGwBFnx` (`wasl-dhl6zjbkp-mam-e31b.vercel.app`), created 19 Dec 2026 |
-| v0.4 preview | https://wasl-5vzaddy4j-mam-e31b.vercel.app (Vercel Authentication: open it while signed in to the Vercel team `mam-e31b`) |
+| v0.4 preview | https://wasl-git-v04-experience-motion-mam-e31b.vercel.app (always the latest v0.4 build) (Vercel Authentication: open it while signed in to the Vercel team `mam-e31b`) |
 | v0.4 source | branch `v0.4-experience-motion` on github.com/MayMourad/wasl |
 | v0.3.0 safety copies | git tag `v0.3.0`; `baseline-v0.3/wasl-v0.3.0.bundle`; `baseline-v0.3/wasl-v0.3.0-source.zip` |
 

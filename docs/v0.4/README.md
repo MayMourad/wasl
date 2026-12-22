@@ -1,6 +1,6 @@
 # WASL v0.4 — Experience & Motion Edition: deliverables
 
-Preview: https://wasl-5vzaddy4j-mam-e31b.vercel.app (open it while signed in to Vercel). Production stays v0.3.0 at https://wasl-dhafra.vercel.app until you approve an update.
+Preview: https://wasl-git-v04-experience-motion-mam-e31b.vercel.app (always the latest v0.4 build) (open it while signed in to Vercel). Production stays v0.3.0 at https://wasl-dhafra.vercel.app until you approve an update.
 
 | # | Deliverable | Where |
 |---|---|---|
