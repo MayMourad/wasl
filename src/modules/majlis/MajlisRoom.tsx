@@ -220,7 +220,7 @@ export function MajlisRoom() {
           </div>
         ))}
 
-        <div className="mj-floor">
+        <div className={`mj-floor${sel ? ' has-sel' : ''}`} style={sel ? ({ '--sel': sel.tone } as CSSProperties) : undefined}>
           <span className="mj-carpet" aria-hidden="true">
             <i /> <i /> <i /> <i />
           </span>

@@ -1205,7 +1205,7 @@
   margin: 0;
   grid-row: span 2;
   align-self: center;
-  font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.4rem);
+  font-size: var(--fs-2xl);
   font-weight: 500;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -1288,7 +1288,7 @@
 .credits .names {
   display: grid;
   gap: 6px;
-  font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem);
+  font-size: var(--fs-xl);
   letter-spacing: -0.015em;
 }
 
@@ -1461,7 +1461,7 @@
   .mj-carpet {
     display: none;
   }
-  .mj-title { order: -10; grid-column: 1 / -1; font-size: 2rem; }
+  .mj-title { order: -10; grid-column: 1 / -1; font-size: var(--fs-2xl); }
   .mj-lede { order: -9; grid-column: 1 / -1; font-size: var(--fs-md); }
   .mj-door { order: -8; }
   .mj-plan { order: -7; grid-column: 1 / -1; }
@@ -1476,3 +1476,9 @@
   .mj-door > svg { display: none; }
   .mj-door :is(p, nav, ul, div) { max-width: none; }
 }
+
+/* Choosing a seat washes the floor in that seat's tone. */
+.mj-floor { transition: background-color 600ms var(--ease-out, ease); }
+.mj-floor.has-sel { background-color: color-mix(in srgb, var(--sel) 12%, transparent); }
+.mj-floor.has-sel .mj-readout { border-color: var(--sel); }
+@media (prefers-reduced-motion: reduce) { .mj-floor { transition: none; } }

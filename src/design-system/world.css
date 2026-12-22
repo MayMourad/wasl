@@ -339,7 +339,7 @@ select.input {
   padding: 0 3px;
   background: var(--c-parchment);
   color: var(--c-aubergine);
-  font-size: 9.5px;
+  font-size: var(--fs-micro);
   line-height: 14px;
 }
 .ds-row:not(.top) .seg {
@@ -415,4 +415,287 @@ select.input {
   font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--c-aubergine);
+}
+
+/* ══ /demo in the majlis world ═════════════════════════════════════════ */
+/* The doorway: twill ground and a woven selvedge, like every room header. */
+.demo-hero {
+  position: relative;
+  background: url('../modules/majlis/sadu/twill-sand.svg') repeat;
+  border-block-end: 0;
+}
+.demo-hero::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 8px;
+  background: var(--c-terracotta);
+  -webkit-mask: var(--weave-teeth) 0 0 / 12px 8px repeat-x;
+  mask: var(--weave-teeth) 0 0 / 12px 8px repeat-x;
+}
+.demo-hero-aside {
+  border-inline-start: 0;
+  padding: var(--s-4) var(--s-5);
+  background: color-mix(in srgb, var(--c-parchment) 88%, transparent);
+  outline: 1.5px dashed color-mix(in srgb, var(--c-terracotta) 45%, transparent);
+  outline-offset: -5px;
+}
+
+/* The rail is a warp thread; each step is a knot on it. */
+.demo-rail ol {
+  border-inline-start: 0;
+  gap: 0;
+  position: sticky;
+}
+.demo-rail ol::before {
+  content: '';
+  position: absolute;
+  inset-block: 14px;
+  inset-inline-start: 5px;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, var(--c-sandstone) 0 6px, transparent 6px 9px);
+}
+.demo-rail li { position: relative; }
+.demo-rail a,
+html[dir='rtl'] .demo-rail a {
+  border-inline-start: 0;
+  margin-inline-start: 0;
+  padding-block: 8px;
+  padding-inline: 24px 0;
+}
+.demo-rail a::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateY(-50%) rotate(45deg);
+  background: var(--c-parchment);
+  border: 1.5px solid var(--c-sandstone-deep);
+  transition: background 240ms var(--ease-out), transform 240ms var(--ease-out), border-color 240ms var(--ease-out);
+}
+.demo-rail a[aria-current='step'] {
+  font-weight: 600;
+  color: var(--c-aubergine);
+}
+.demo-rail a[aria-current='step']::before {
+  background: var(--c-terracotta);
+  border-color: var(--c-terracotta-deep);
+  transform: translateY(-50%) rotate(45deg) scale(1.25);
+}
+.demo-rail a:hover::before { border-color: var(--c-terracotta); }
+.demo-rail .idx {
+  display: inline;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-terracotta-deep);
+}
+
+/* Step heads: the numeral carries the sequence; the kicker repeats the rail. */
+.demo-step-head .label { display: none; }
+.demo-step-head { align-items: center; }
+
+/* Ledgers, not hero metrics: values at reading scale on a woven rule. */
+.demo-facts,
+.demo-kpis {
+  border-block: 0;
+  position: relative;
+  padding-block-start: 10px;
+}
+.demo-facts::before,
+.demo-kpis::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 6px;
+  background: var(--c-aubergine);
+  opacity: 0.85;
+  -webkit-mask: var(--weave-teeth) 0 0 / 9px 6px repeat-x;
+  mask: var(--weave-teeth) 0 0 / 9px 6px repeat-x;
+}
+.demo-facts dd,
+.demo-kpi .big {
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  color: var(--c-aubergine);
+}
+.demo-facts > div + div,
+.demo-kpi + .demo-kpi { border-inline-start-color: var(--c-warm-border, var(--rule)); }
+
+/* Demand composition, woven: matched in eyes, unmet in teeth, unknown in twill. */
+.comp-bar { block-size: 20px; gap: 3px; }
+.comp-bar span {
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: 0 50%;
+  mask-position: 0 50%;
+}
+.comp-bar .c-M { -webkit-mask-image: var(--weave-eyes); mask-image: var(--weave-eyes); -webkit-mask-size: 20px 20px; mask-size: 20px 20px; }
+.comp-bar .c-U { -webkit-mask-image: var(--weave-teeth); mask-image: var(--weave-teeth); -webkit-mask-size: 15px 20px; mask-size: 15px 20px; }
+.comp-bar .c-X { -webkit-mask-image: var(--weave-twill); mask-image: var(--weave-twill); -webkit-mask-size: 8px 8px; mask-size: 8px 8px; -webkit-mask-repeat: repeat; mask-repeat: repeat; }
+
+/* Equity: two cushions, each woven to its priority. */
+.duel {
+  background:
+    url('../modules/majlis/sadu/twill.svg') 0 0 / 6px 6px,
+    color-mix(in srgb, var(--c-aubergine) 5%, var(--c-parchment));
+  background-blend-mode: soft-light, normal;
+  border-block-start: 0;
+  outline: 1px solid color-mix(in srgb, var(--c-aubergine) 30%, transparent);
+  outline-offset: -1px;
+}
+.duel-terra {
+  background:
+    url('../modules/majlis/sadu/twill.svg') 0 0 / 6px 6px,
+    color-mix(in srgb, var(--c-terracotta) 9%, var(--c-parchment));
+  outline-color: color-mix(in srgb, var(--c-terracotta) 45%, transparent);
+}
+.duel-v { font-size: var(--fs-3xl); }
+.duel-track { block-size: 18px; background: transparent; position: relative; }
+.duel-track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--c-sandstone) 40%, transparent);
+  -webkit-mask: var(--weave-twill) 0 0 / 6px 6px repeat;
+  mask: var(--weave-twill) 0 0 / 6px 6px repeat;
+}
+.duel-track span {
+  position: relative;
+  -webkit-mask: var(--weave-eyes) 0 50% / 18px 18px repeat-x;
+  mask: var(--weave-eyes) 0 50% / 18px 18px repeat-x;
+}
+
+/* The outcome is a plan laid on the floor: no side stripe. */
+.demo-outcome,
+.demo-outcome.provisional-only,
+.demo-outcome.no-feasible {
+  position: relative;
+  border-inline-start: 0;
+  background: url('../modules/majlis/sadu/twill-sand.svg') repeat;
+  padding-block-start: calc(var(--s-5) + 8px);
+  outline: 1.5px dashed color-mix(in srgb, var(--c-terracotta) 45%, transparent);
+  outline-offset: -6px;
+}
+.demo-outcome::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 8px;
+  background: var(--c-olive);
+  -webkit-mask: var(--weave-teeth) 0 0 / 12px 8px repeat-x;
+  mask: var(--weave-teeth) 0 0 / 12px 8px repeat-x;
+}
+.demo-outcome.provisional-only::before { background: var(--c-sandstone-deep); }
+.demo-outcome.no-feasible::before { background: var(--c-danger); }
+.demo-outcome-model { font-size: var(--fs-3xl); color: var(--c-terracotta-deep); }
+.demo-outcome .label { display: block; }
+
+/* Request card sits on the cloth too. */
+.demo-request-card {
+  background: color-mix(in srgb, var(--c-porcelain) 70%, var(--c-parchment));
+  border-block-start: 0;
+  outline: 1px solid var(--c-warm-border, var(--rule));
+  position: relative;
+  padding-block-start: calc(var(--s-5) + 6px);
+}
+.demo-request-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 6px;
+  background: var(--c-terracotta);
+  -webkit-mask: var(--weave-teeth) 0 0 / 9px 6px repeat-x;
+  mask: var(--weave-teeth) 0 0 / 9px 6px repeat-x;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-rail a::before { transition: none; }
+}
+.demo-rail li,
+.demo-rail a { border-block: 0 !important; box-shadow: none; text-decoration: none; }
+/* Constraint pulls: the same knotted toggles as the landing. */
+.cchip { position: relative; padding-inline-start: 26px; }
+.cchip::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 11px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-50%) rotate(45deg);
+  border: 1.5px solid currentColor;
+}
+.cchip[aria-pressed='true']::before { background: var(--c-terracotta); border-color: var(--c-parchment); }
+
+/* ══ Discover and Hubs: ledgers at reading scale ═══════════════════════ */
+.opps-head { position: relative; padding-block-start: 10px; border-block-start: 0 !important; }
+.opps-head::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 6px;
+  background: var(--c-aubergine);
+  opacity: 0.85;
+  -webkit-mask: var(--weave-teeth) 0 0 / 9px 6px repeat-x;
+  mask: var(--weave-teeth) 0 0 / 9px 6px repeat-x;
+}
+.opps-head .count { font-size: var(--fs-md); font-weight: 600; color: var(--c-aubergine); }
+.opps-head .count .num { font-size: inherit !important; font-weight: 600; font-family: var(--font-mono); color: var(--c-terracotta-deep); }
+.opp-kicker {
+  font-family: var(--font-sans) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-terracotta-deep);
+}
+.seats .v { font-size: var(--fs-2xl) !important; font-weight: 500; color: var(--c-aubergine); }
+.fc-figs .num { font-size: var(--fs-2xl) !important; font-weight: 500; color: var(--c-aubergine); }
+.fc-figs { position: relative; padding-block-start: 10px; border-block-start: 0 !important; }
+.fc-figs::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 6px;
+  background: var(--c-olive);
+  -webkit-mask: var(--weave-teeth) 0 0 / 9px 6px repeat-x;
+  mask: var(--weave-teeth) 0 0 / 9px 6px repeat-x;
+}
+
+/* ══ Planner: the recommendation laid on cloth, steps as knotted links ═ */
+.outcome,
+.outcome.provisional,
+.outcome.none {
+  position: relative;
+  border: 0;
+  background: url('../modules/majlis/sadu/twill-sand.svg') repeat;
+  padding-block-start: calc(var(--s-5) + 8px);
+  outline: 1.5px dashed color-mix(in srgb, var(--c-terracotta) 45%, transparent);
+  outline-offset: -6px;
+}
+.outcome::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 8px;
+  background: var(--c-olive);
+  -webkit-mask: var(--weave-teeth) 0 0 / 12px 8px repeat-x;
+  mask: var(--weave-teeth) 0 0 / 12px 8px repeat-x;
+}
+.outcome.provisional::before { background: var(--c-sandstone-deep); }
+.outcome.none::before { background: var(--c-danger); }
+.steps-nav a,
+.steps-nav .tag,
+.steps-nav * {
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0 !important;
 }

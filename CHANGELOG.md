@@ -21,6 +21,9 @@ Production stays v0.3.0 until the organisers allow an update after judging. This
   - Every module header gets a room plate showing where it sits off the majlis.
   - The italic-serif accents, eyebrow kickers and mono uppercase labels of v0.3 are retired.
 - **Planner and demo.** The decision strip weaves each score part (access, suitability, cost) in its own motif and re-weaves on every recalculation.
+- **The demo** has a warp-thread step rail with knots, woven ledgers and demand composition, cushion-style equity cards, and an outcome laid on cloth. **Discover, Hubs and the planner** got the same treatment: no hero metrics and no side stripes.
+- **Choosing a seat** on the landing washes the floor in that community's tone.
+- The footer and demo credit now name the track as the deck does: **Al Dhafra Students Track**.
 - **Hubs.** Demand is drawn as woven diamonds and community centres as knots. Uncertainty halos and estimated-coordinate labels are unchanged; no coastline is invented.
 
 ### Fixed

@@ -63,6 +63,13 @@ An independent finish reviewer compared the build against the direction contract
 - **The loom** is one cloth: shared ground and tone, with the active step in terracotta.
 - **Eyebrows** removed on Demo and Labs. Cormorant removed outside the brand taglines (monogram, demo outcome, request question, Discover empty state).
 
-Not done (left for a later pass): one continuous priority-order thread through all seats; warps ending on each option row; replacing remaining hero-metric stat stacks on Demo/Discover/Hubs with inline register lines; drawing the /demo step rail as the loom band.
+Second pass (22 Dec, same day), for the remaining reviewer items:
+- **/demo is in the world.** The step rail is now a warp thread with a knot per step. Hero-metric stacks became ledgers on a woven rule. Demand composition is woven by motif. The equity duel uses woven cushions, and the outcome is laid on cloth with no side stripe. Constraint chips are knotted toggles.
+- **Discover and Hubs.** The result count, seat counts and facility figures are now at reading scale on woven rules. Mono uppercase kickers became Plex sentence case.
+- **Planner.** The recommendation card lost its side stripe and is laid on cloth.
+- **Landing.** Choosing a seat washes the floor in that seat's tone.
+- **Type.** Off-scale font sizes were snapped to the type ramp, including a 9.5 px label, now 11 px.
 
-After these changes all suites were rerun: 78/78 unit, 44/44 Chromium, 44/44 Firefox + WebKit (first try, no retries). Screenshots and recordings were regenerated.
+Still not done: one continuous priority-order thread through all seats, and warps that end on each option row. Both were judged likely to clutter the floor.
+
+After the second pass all suites were rerun: 78/78 unit; 44/44 Chromium, twice; 44/44 Firefox + WebKit on the first try. `impeccable detect` raised only mask-channel `#000` values, which are never visible, and three off-ramp font sizes, which are now fixed. Screenshots and recordings were regenerated.
