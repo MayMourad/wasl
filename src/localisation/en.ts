@@ -41,7 +41,7 @@ export const en = {
   'notice.switchRole': 'Switch to regional decision-maker',
   'footer.team': 'A student-led innovation by',
   'footer.school': 'ADNOC Schools Madinat Zayed',
-  'footer.event': 'Tatweer Hackathon 2026 — Education Track · Al Dhafra, UAE',
+  'footer.event': 'Tatweer Hackathon Competition | Al Dhafra Students Track · Al Dhafra, UAE',
   'footer.data': 'All learner, expert, provider and facility records marked DEMO are synthetic. Documented sources are listed in the evidence register; no partnership is implied.',
   'footer.version': 'P0 prototype · schema v1 · algorithm v1.0',
   'footer.methodology': 'Methodology & evidence',
@@ -102,7 +102,7 @@ export const en = {
   'common.modelLong.hybrid': 'Hybrid delivery',
 
   // Home
-  'home.eyebrow': 'Tatweer Hackathon 2026 · Education Track',
+  'home.eyebrow': 'Tatweer Hackathon Competition · Al Dhafra Students Track',
   'home.title': 'Turning unmet learning needs into delivery plans that reach Al Dhafra.',
   'home.lede': 'WASL finds where specialised learning demand in Al Dhafra is going unmet, checks who can actually attend, matches existing experts, facilities and equipment, and explains which delivery plan reaches the most learners.',
   'home.ctaStudent': 'Express a learning need',
@@ -798,7 +798,7 @@ export const en = {
   'demo.close.kicker': 'Close',
   'demo.close.title': 'What should be created — and how',
   'demo.close.statement': 'WASL does not only list opportunities that already exist. It shows institutions which opportunities should be created, where, and how they can be delivered — equitably, explainably and within budget.',
-  'demo.close.credit': 'May Ahmed Mourad · Shamsa Faris Al Mazrouei · Fatima Mohamed Al Mazrouei — ADNOC Schools Madinat Zayed · Tatweer Hackathon 2026, Education Track',
+  'demo.close.credit': 'May Ahmed Mourad · Shamsa Faris Al Mazrouei · Fatima Mohamed Al Mazrouei — ADNOC Schools Madinat Zayed · Tatweer Hackathon Competition, Al Dhafra Students Track',
   'demo.close.home': 'Back to the landing page',
   'majlis.title': 'Seven communities. One room. A delivery plan you can check.',
   'majlis.lede': 'WASL turns anonymous learning requests from across Al Dhafra into an explained delivery plan: who is underserved, what to deliver, where, and at what cost.',
