@@ -336,12 +336,10 @@ export function InsightsLayout() {
             <span className="label">{t('nav.insights')}</span>
           </div>
           <ul>
-            {INSIGHTS_NAV.map((n, i) => (
+            {INSIGHTS_NAV.map((n) => (
               <li key={n.to}>
                 <NavLink to={n.to} end={n.end}>
-                  <span className="idx" aria-hidden="true">
-                    {pad(i + 1)}
-                  </span>
+                  
                   {t(n.key)}
                 </NavLink>
               </li>

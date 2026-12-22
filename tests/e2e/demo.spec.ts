@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 test('DEMO-E2E-01 landing CTA opens the demo; request → demand → constraint → reset', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Explore the live demo' }).click();
+  await page.getByRole('link', { name: 'Run the live demo' }).click();
   await expect(page).toHaveURL(/\/demo$/);
   await expect(page.locator('main h1')).toHaveText('From one request to a delivery plan');
 

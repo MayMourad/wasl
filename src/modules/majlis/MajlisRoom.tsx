@@ -181,7 +181,6 @@ export function MajlisRoom() {
               .map((s) => {
                 const name = communityName(s.id, lang);
                 const other = communityName(s.id, lang === 'ar' ? 'en' : 'ar');
-                const label = s.rank !== null ? t('majlis.seat', { name, u: s.U, d: s.D, rank: s.rank }) : t('majlis.seatNoRank', { name, u: s.U, d: s.D });
                 // Density is the state: the more unmet demand, the tighter the weave.
                 const eye = 22 - Math.min(s.U / 30, 1) * 11;
                 return (
@@ -195,7 +194,6 @@ export function MajlisRoom() {
                     className={`seat seat--${wall} ${s.U > 0 ? 'is-waiting' : ''}`}
                     style={{ '--tone': s.tone, '--eye': `${eye.toFixed(1)}px` } as CSSProperties}
                     aria-pressed={selected === s.id}
-                    aria-label={label}
                     onClick={() => setSelected((cur) => (cur === s.id ? null : s.id))}
                   >
                     <span className="seat-weave" aria-hidden="true">
@@ -203,7 +201,7 @@ export function MajlisRoom() {
                       <span className="b-eyes" />
                       <span className="b-chev" />
                     </span>
-                    <span className="seat-text" aria-hidden="true">
+                    <span className="seat-text">
                       <span className="seat-name">{name}</span>
                       <span className="seat-other" lang={lang === 'ar' ? 'en' : 'ar'}>
                         {other}
@@ -211,6 +209,7 @@ export function MajlisRoom() {
                       <span className="seat-u">
                         <b>{s.U}</b>
                         {t('majlis.unmet')}
+                        <span className="visually-hidden"> {t('majlis.ofRequests', { d: s.D })}</span>
                       </span>
                       <span className="seat-rank">{s.rank !== null ? t('majlis.priority', { rank: s.rank }) : t('majlis.unranked')}</span>
                     </span>

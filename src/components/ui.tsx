@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { RoomPlate } from '../modules/majlis/RoomPlate';
 import { Link } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import type { CheckState, EvidenceOrigin, Role } from '../types';
@@ -62,22 +63,20 @@ export function PageHeader({
   /** Optional trailing phrase rendered in the editorial serif. */
   accent?: string;
 }) {
+  // The eyebrow stays a prop for call-site compatibility but is no longer rendered:
+  // the room plate does the wayfinding, and the header nav already names the module.
+  void eyebrow;
   return (
-    <header className="page-head">
+    <header className={`page-head ${index ? 'has-plate' : ''}`}>
       <div className="container head-grid">
-        <div>
-          {eyebrow && (
-            <p className="eyebrow">
-              {index ? `${index} — ` : ''}
-              {eyebrow}
-            </p>
-          )}
+        <div className="head-title">
+          {index && <RoomPlate index={index} />}
           <h1>
             {title}
             {accent ? (
               <>
                 {' '}
-                <span className="serif">{accent}</span>
+                <span className="accent-phrase">{accent}</span>
               </>
             ) : null}
           </h1>

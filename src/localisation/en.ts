@@ -867,6 +867,7 @@ export const en = {
   'majlis.p.longer-hybrid-travel': 'Hybrid venue 60 min away',
   'majlis.p.expert-unavailable': 'Lead expert unavailable',
   'majlis.p.free-transport': 'Free campus transport',
+  'majlis.ofRequests': 'of {d} requests',
 } as const;
 
 export type TKey = keyof typeof en;

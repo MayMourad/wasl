@@ -61,8 +61,12 @@ export function RegionMap({ communities, facilities, demandBy, selected, onSelec
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t('hubs.mapTitle')} style={{ direction: 'ltr' }}>
       <defs>
-        <pattern id="terrain" width="9" height="9" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="0.8" fill="var(--c-sandstone)" opacity="0.55" />
+        <pattern id="terrain" width="6" height="6" patternUnits="userSpaceOnUse">
+          <path d="M0 6 6 0M-1.5 1.5l3-3M4.5 7.5l3-3" stroke="var(--c-sandstone)" strokeOpacity=".28" strokeWidth="1" />
+        </pattern>
+        <pattern id="demand-eyes" width="8" height="8" patternUnits="userSpaceOnUse">
+          <path d="M4 .8 7.2 4 4 7.2 .8 4Z" fill="none" stroke="var(--c-terracotta)" strokeWidth="1" />
+          <rect x="3.3" y="3.3" width="1.4" height="1.4" fill="var(--c-terracotta)" />
         </pattern>
       </defs>
       <rect width={W} height={H} fill="url(#terrain)" />
@@ -107,8 +111,11 @@ export function RegionMap({ communities, facilities, demandBy, selected, onSelec
             <circle className="ring" cx={p.x} cy={p.y} r={r + 4} fill="none" stroke={isSel ? 'var(--accent)' : 'transparent'} strokeWidth="2" />
             {/* Dashed halo = approximate position (estimated centre, not a verified location) */}
             <circle cx={p.x} cy={p.y} r={r + 9} fill="none" stroke="var(--c-aubergine)" strokeOpacity=".35" strokeDasharray="2 3" strokeWidth=".8" />
-            {layers.demand && <circle className="demand-disc" cx={p.x} cy={p.y} r={r} fill="var(--c-terracotta)" fillOpacity=".16" stroke="var(--c-terracotta)" strokeWidth="1.2" />}
-            <circle cx={p.x} cy={p.y} r="3" fill="var(--c-aubergine)" />
+            {layers.demand && (
+              // Demand, woven: a Sadu diamond whose area grows with the requests recorded here.
+              <rect className="demand-disc" x={p.x - r * 0.886} y={p.y - r * 0.886} width={r * 1.772} height={r * 1.772} transform={`rotate(45 ${p.x} ${p.y})`} fill="url(#demand-eyes)" fillOpacity=".9" stroke="var(--c-terracotta)" strokeWidth="1.4" />
+            )}
+            <rect x={p.x - 3.2} y={p.y - 3.2} width="6.4" height="6.4" transform={`rotate(45 ${p.x} ${p.y})`} fill="var(--c-aubergine)" stroke="var(--c-parchment)" strokeWidth="1.2" />
             {layers.rail && railCommunities.includes(c.id) && (
               <g aria-hidden="true">
                 <rect x={p.x - r - 16} y={p.y - 6} width="12" height="12" rx="2" fill="none" stroke="var(--c-aubergine)" strokeWidth="1" />

@@ -63,7 +63,7 @@ test('A11Y-04 keyboard: loom steps and majlis seats are operable', async ({ page
   await step.focus();
   await page.keyboard.press('Enter');
   await expect(step).toHaveAttribute('aria-pressed', 'true');
-  const seat = page.getByRole('button', { name: /^Liwa:/ });
+  const seat = page.getByRole('button', { name: /^Liwa/ });
   await seat.focus();
   await page.keyboard.press('Enter');
   await expect(seat).toHaveAttribute('aria-pressed', 'true');

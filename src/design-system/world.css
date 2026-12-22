@@ -128,3 +128,274 @@ a.btn {
     transition: none !important;
   }
 }
+
+/* ── Page header: a room plate, a plain title, a woven selvedge ────────── */
+.page-head {
+  position: relative;
+  padding-block: clamp(36px, 5vw, 80px) clamp(28px, 3.6vw, 56px);
+  background: url('../modules/majlis/sadu/twill-sand.svg') repeat;
+}
+.page-head::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 8px;
+  background: var(--c-terracotta);
+  -webkit-mask: var(--weave-teeth) 0 0 / 12px 8px repeat-x;
+  mask: var(--weave-teeth) 0 0 / 12px 8px repeat-x;
+}
+.page-head .head-title {
+  display: grid;
+  gap: 18px;
+  align-content: end;
+}
+.page-head h1 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 1.2rem + 2.6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.page-head h1 .accent-phrase {
+  color: var(--c-terracotta-deep);
+}
+.page-head .lede {
+  font-size: var(--fs-lg);
+  max-width: 56ch;
+}
+.room-plate {
+  width: 96px;
+  height: 64px;
+  overflow: visible;
+}
+.room-plate rect {
+  fill: none;
+  stroke: var(--c-aubergine);
+  stroke-width: 1.4;
+}
+.room-plate .rp-majlis {
+  fill: var(--c-parchment);
+}
+.room-plate .rp-room rect {
+  fill: var(--c-parchment);
+  stroke: color-mix(in srgb, var(--c-aubergine) 45%, transparent);
+}
+.room-plate .rp-room.is-here rect {
+  fill: url(#rp-twill);
+  stroke: var(--c-terracotta-deep);
+  stroke-width: 1.8;
+}
+.room-plate .rp-door {
+  stroke: var(--c-parchment);
+  stroke-width: 3;
+}
+.room-plate .rp-knot {
+  fill: var(--c-terracotta);
+  stroke: none;
+}
+
+/* Headings everywhere speak in Plex; the italic serif is kept for one bilingual line. */
+h1 .serif,
+h2 .serif,
+h3 .serif {
+  font-family: inherit;
+  font-style: normal;
+  color: var(--c-terracotta-deep);
+}
+.section-title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ── Shared atoms ──────────────────────────────────────────────────────── */
+.callout {
+  border-radius: 2px;
+  border: 1px solid var(--c-warm-border);
+  border-inline-start-width: 1px;
+  background: var(--c-porcelain);
+  box-shadow: 0 1px 0 rgba(57, 44, 64, 0.04);
+}
+.callout.accent {
+  background: var(--c-clay-wash);
+  border-color: color-mix(in srgb, var(--c-terracotta) 30%, transparent);
+}
+.table-wrap {
+  border: 1px solid var(--c-warm-border);
+  background: var(--c-porcelain);
+}
+.table th {
+  font-weight: 600;
+  background: var(--c-soft-sand);
+}
+.table td,
+.table th {
+  border-color: var(--c-warm-border);
+}
+.table .num,
+td.num,
+.num {
+  font-variant-numeric: tabular-nums;
+}
+[role='tablist'] {
+  gap: 0;
+  border-bottom: 1.5px solid var(--c-aubergine);
+}
+[role='tab'] {
+  border-radius: 0 !important;
+  position: relative;
+}
+[role='tab'][aria-selected='true'] {
+  background: var(--c-aubergine) !important;
+  color: var(--c-parchment) !important;
+}
+.tag,
+.badge {
+  border-radius: 2px;
+}
+.input,
+.field input,
+.field select,
+.field textarea,
+select.input {
+  border-radius: 3px;
+  border-color: var(--c-border-strong);
+  background: var(--c-porcelain);
+}
+.input:focus-visible,
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 1px;
+  border-color: var(--c-aubergine);
+}
+.btn {
+  border-radius: 3px;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.35s var(--ease-out);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* ── Decision strip (planner + demo): each score part woven in its own motif ── */
+.ds-track {
+  block-size: 30px;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c-aubergine) 14%, transparent) 0 1px, transparent 1px 6px);
+}
+.seg {
+  background: none !important;
+  border-inline-end: 2px solid var(--c-parchment);
+  transition: inline-size 0.95s var(--ease-out);
+}
+.seg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+.seg-ACI::before {
+  background: var(--c-aubergine);
+  -webkit-mask:
+    var(--weave-eyes) 0 50% / 14px 14px repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% 6px no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 100% 6px no-repeat;
+  mask:
+    var(--weave-eyes) 0 50% / 14px 14px repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% 6px no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 100% 6px no-repeat;
+}
+.seg-ESS::before {
+  background: var(--c-olive);
+  -webkit-mask:
+    url('../modules/majlis/sadu/chevron.svg') 0 50% / 12px 10px repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% 6px no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 100% 6px no-repeat;
+  mask:
+    url('../modules/majlis/sadu/chevron.svg') 0 50% / 12px 10px repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% 6px no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 100% 6px no-repeat;
+}
+.seg-CES::before {
+  background: var(--c-sandstone-deep);
+  -webkit-mask:
+    var(--weave-teeth) 0 50% / 12px 8px repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% 7px no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 100% 7px no-repeat;
+  mask:
+    var(--weave-teeth) 0 50% / 12px 8px repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% 7px no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 100% 7px no-repeat;
+}
+.seg-l {
+  z-index: 1;
+  inset-block-start: 8px;
+  padding: 0 3px;
+  background: var(--c-parchment);
+  color: var(--c-aubergine);
+  font-size: 9.5px;
+  line-height: 14px;
+}
+.ds-row:not(.top) .seg {
+  opacity: 0.5;
+}
+
+/* Status labels above a result read as a knotted flag, not a tracked kicker. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--c-terracotta-deep);
+}
+.eyebrow::before {
+  inline-size: 7px;
+  block-size: 7px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seg {
+    transition: none;
+  }
+}
+
+/* Result lines speak in Plex, not the v0.3 italic serif. */
+.serif-accent {
+  font-family: var(--font-sans) !important;
+  font-style: normal !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--c-aubergine);
+}
+/* Captions and field labels: sentence case, no monospace costume. */
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--c-aubergine);
+}
+.rail a .idx {
+  display: none;
+}
+.rail a.active {
+  font-weight: 600;
+}
+
+/* Demo: the eight-step sequence is information, so it stays numbered, in Plex. */
+.demo-n {
+  font-family: var(--font-sans) !important;
+  font-style: normal !important;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--c-terracotta-deep);
+}

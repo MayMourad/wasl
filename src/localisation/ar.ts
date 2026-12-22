@@ -849,4 +849,5 @@ export const ar: Record<TKey, string> = {
   'majlis.p.longer-hybrid-travel': 'الموقع الهجين على بعد 60 دقيقة',
   'majlis.p.expert-unavailable': 'الخبير الرئيسي غير متاح',
   'majlis.p.free-transport': 'نقل مجاني إلى المقر المركزي',
+  'majlis.ofRequests': 'من أصل {d} طلبات',
 };
