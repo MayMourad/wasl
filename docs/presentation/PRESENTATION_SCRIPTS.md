@@ -1,47 +1,96 @@
-# WASL | وصل — Presentation scripts
+# WASL | وصل — Presentation scripts (with live demonstration)
 
-These scripts accompany the 10-slide deck `WASL_Tatweer_Submission_v2.pptx`. Each slide's speaker notes hold the detailed version.
+These scripts follow the 10-slide deck `WASL_Tatweer_Students_Track_FINAL.pptx` (Tatweer Hackathon Competition | Al Dhafra Students Track). Each slide's speaker notes hold the detail.
 
-- **Timing:** the official presentation length has not been confirmed. Both versions can be adapted.
-- **Speakers:** no speaking parts are assigned. The team can divide the sections as it prefers.
+- **Demo inside the total.** Both versions include the live demonstration, which runs on **slide 4 (How does it work?)**, within their stated total time.
+- **Speaking pace.** Lines are written for about 140 words per minute or slower. Pauses for clicks and scrolling are already budgeted.
+- **Speakers.** No speaking parts are assigned. The team divides them as rehearsed.
 
-## Five-minute version
+**Before you start:**
+1. Open https://wasl-dhafra.vercel.app/demo in the presenting browser.
+2. Press **Reset demo**. Step 03 should show **120** and step 06 **hybrid 90.83**.
+3. Leave the tab open behind the slideshow.
 
-Timings are approximate. Add the live demo inside slide 7 if the format allows (Demo Script Version A, 60 s), and shorten slides 3 and 5 to make room.
+**Two states, two sets of numbers:**
+- The **slides** show the **30-learner reference** values: hybrid 90.83, local 85.65, centralised 66.75. With no kits at the hybrid venue, local is recommended at **85.65**.
+- The **live demo** adds one learner. From then on the screen shows **31-learner** values: hybrid 89.48, local 84.39, centralised 65.88. With no kits, local is recommended at **84.39**.
+- Always quote the number on screen.
+
+## Five-minute version (live demo 1:15–2:30)
 
 | Slide | Time | Script |
 | --- | --- | --- |
-| 1 · Cover | 0:00–0:20 | "Talent is distributed across Al Dhafra. Access to specialised learning should be distributed too. We are May Ahmed Mourad, Shamsa Faris Al Mazrouei and Fatima Mohamed Al Mazrouei from ADNOC Schools Madinat Zayed, and this is WASL — وصل, connection." |
-| 2 · Challenge | 0:20–0:55 | "Imagine a student in Madinat Zayed who wants hands-on AI and robotics. Distance is only part of the barrier. Session timing assumes a lift home; charter transport and expert travel make each workshop expensive; and nobody has a shared picture of where demand is unmet. The real question for institutions is not *what exists*, but *what should be delivered, where, and how*." |
-| 3 · Evidence | 0:55–1:30 | "The region reported 21,078 students in 38 schools in 2023–24. Applying a published stage share gives about 4,800 secondary-stage learners — an estimate, and we label it as one. Emirati Coder set a target of around 500 Al Dhafra students in 2018. We have not run a survey: every learner in our prototype is synthetic, and the deck labels every figure as reported, estimated, a target or hypothetical." |
-| 4 · Innovation | 1:30–2:05 | "WASL is not another opportunity directory. A directory lists what already exists and waits. WASL starts from requests: it removes duplicates, classifies each learner as matched, unmet or unknown, and turns unmet demand into a costed, explainable delivery plan." |
-| 5 · Ecosystem | 2:05–2:30 | "Five modules — Discover, Connect, Labs, Hubs and Insights — share one deterministic engine. No machine learning, no generative AI at runtime: the same inputs always give the same, explainable answer." |
-| 6 · Equity | 2:30–3:10 | "We prioritise need, not population. The Regional Priority Index weighs unmet volume, the share left unserved, and travel time. A larger, closer community scores 44; a smaller, more remote one scores 73 and comes first. For delivery, a plan must pass every mandatory check before it is scored on access, educational suitability and cost — 45, 30 and 25 per cent, policy weights we can change." |
-| 7 · In action | 3:10–3:55 | "Here it is live. A learner submits one anonymous request; demand updates; the engine compares centralised, local and hybrid delivery. Remove the robotics kits at the hybrid venue and the recommendation changes to local delivery, with reasons. Every screenshot is from our deployed prototype." |
-| 8 · Impact | 3:55–4:25 | "For the same 30-learner workshop, hybrid delivery reaches 28 learners instead of 18 at a modelled gross cost of AED 1,950 instead of 3,000 — 35 per cent less. These are projections from synthetic inputs, not measured outcomes; a pilot replaces them with real numbers." |
-| 9 · Implementation | 4:25–4:45 | "Our path is pilot, validate, scale: one cohort and one workshop, then measured attendance, outcomes and costs, then more communities and topics. Safeguards are built in: anonymous requests, no direct messaging with external adults, and institutions approve every plan." |
-| 10 · Close | 4:45–5:00 | "WASL transforms educational demand into actionable, equitable and cost-efficient educational delivery. Talent knows no distance. Opportunity should too. Scan the code to try it yourself — thank you." |
+| 1 · Project introduction | 0:00–0:15 | "Talent is distributed across Al Dhafra; access should be too. We are May Ahmed Mourad, Shamsa Faris Al Mazrouei and Fatima Mohamed Al Mazrouei from ADNOC Schools Madinat Zayed. This is WASL — وصل, connection." |
+| 2 · The problem | 0:15–0:40 | "Specialised, hands-on learning is hard to deliver fairly across Al Dhafra. Communities are far apart, many learners depend on a lift, and every workshop carries travel and expert costs. Fragmented information may make unmet demand hard for institutions to see. The region reports 21,078 students in 38 schools — about 4,800 at secondary stage, an estimate." |
+| 3 · Our solution | 0:40–1:05 | "WASL is not another opportunity directory. It turns unmet demand into delivery plans: what to deliver, where, to whom, with which resources, at what cost. Five modules — Discover, Connect, Labs, Hubs and Insights — share one deterministic engine. No predictive AI: every answer is explained." |
+| **4 · How does it work?** | **1:05–2:35** | "Three steps: learners ask, WASL prioritises by need, then compares delivery options and explains its choice. Let us show you." Then the live demo segment below. |
+| 5 · Who benefits? | 2:35–2:55 | "Students in Grades 9 to 12 first; then schools, coordinators, providers and decision-makers. Our pilot targets 30 learners. Four hundred and eighty is a hypothetical scenario, not a forecast." |
+| 6 · Expected impact | 2:55–3:25 | "Back to the 30-learner reference case. Hybrid delivery reaches 28 learners instead of 18, at a modelled AED 1,950 instead of 3,000 — a 35 per cent lower modelled delivery cost in the reference scenario, or AED 1,050 per workshop. These are projections from synthetic inputs, not measured results." |
+| 7 · Estimated cost | 3:25–3:50 | "The first version costs about AED 2,424 for a year of proposed pilot hosting, a database with sign-in, and an optional AI coding assistant. One pilot workshop is AED 1,950 — that is delivery, not building WASL. With 15 per cent contingency: about AED 5,030, still to be validated." |
+| 8 · What do we need? | 3:50–4:10 | "We need that funding, technical support to implement secure sign-in and data handling, and accessibility testing, and connections to schools and providers — none confirmed yet — plus a pilot location and genuine demand data." |
+| 9 · Our team | 4:10–4:25 | "We are three students, Grades 11 and 12, sharing credit for the whole project. We still need programme, data and safeguarding expertise." |
+| 10 · Next steps | 4:25–5:00 | "Now: submit and refine the prototype. Within three months: an approved pilot, subject to permissions and funding. Within a year: more communities and disciplines. WASL transforms educational demand into actionable, equitable and cost-efficient educational delivery. Talent knows no distance. Opportunity should too. Scan the code to try it — thank you." |
 
-## Three-minute version
+### Live demo segment — 75 seconds (slide 4)
+
+| Time | Action (on screen) | Narration |
+| --- | --- | --- |
+| 1:15 | On slide 4, switch to the browser (Alt+Tab). `/demo` is already open and reset. | "Here it is, live." |
+| 1:20 | Scroll to **02**. Press **Submit this demo request**. | "A Grade 10 learner in Madinat Zayed, with no transport, submits one anonymous request." |
+| 1:32 | Scroll to **03**. Screen shows **121 (+1)**. | "Demand rises from 120 to 121 — counted once, as unmet." |
+| 1:42 | Scroll to **06**. Screen shows **89.48 · 84.39 · 65.88**. | "The engine now plans for 31 learners: hybrid 89.48, local 84.39, centralised 65.88." |
+| 1:58 | Scroll to **07**. Press **No robotics kits at the hybrid venue**. Screen shows **local recommended, 84.39**. | "Now a real problem: no kits at the hybrid venue. Hybrid becomes infeasible, and WASL recommends local delivery at 84.39 — and explains why." |
+| 2:20 | Pause on the reasons list. | "One request, one constraint, a new plan — in seconds." |
+| 2:30 | Switch back to the slideshow and advance to slide 5. | — |
+
+**After the talk:** press **Reset demo** before judges try the site.
+
+## Three-minute version (live demo 0:53–1:38)
 
 | Slides | Time | Script |
 | --- | --- | --- |
-| 1 | 0:00–0:12 | "We are May Ahmed Mourad, Shamsa Faris Al Mazrouei and Fatima Mohamed Al Mazrouei from ADNOC Schools Madinat Zayed. This is WASL — connection." |
-| 2–3 | 0:12–0:45 | "Al Dhafra reported 21,078 students in 38 schools. A student in a remote community who wants advanced, hands-on learning faces distance, transport, timing and cost — and institutions cannot see where that demand is unmet. Our figures are labelled honestly: reported, estimated or synthetic." |
-| 4–5 | 0:45–1:15 | "WASL is not a directory. It turns anonymous learning requests into costed, explainable delivery plans, through five modules sharing one deterministic engine." |
-| 6 | 1:15–1:45 | "It prioritises need over headcount: a smaller, more remote community scoring 73 outranks a larger one scoring 44. Plans must pass every mandatory check before being scored on access, quality and cost." |
-| 7 | 1:45–2:20 | "Live: one request joins regional demand; three delivery models are compared; remove the kits at the hybrid venue and the engine recommends local delivery instead — and explains why." |
-| 8–9 | 2:20–2:45 | "For 30 learners, hybrid delivery reaches 28 instead of 18 at a modelled AED 1,950 instead of 3,000. These are projections, not results — which is why our next step is a measured pilot with built-in safeguards." |
-| 10 | 2:45–3:00 | "WASL transforms educational demand into actionable, equitable and cost-efficient educational delivery. Talent knows no distance. Opportunity should too." |
+| 1 | 0:00–0:10 | "We are May Ahmed Mourad, Shamsa Faris Al Mazrouei and Fatima Mohamed Al Mazrouei from ADNOC Schools Madinat Zayed. This is WASL." |
+| 2 | 0:10–0:28 | "Al Dhafra reported 21,078 students in 38 schools. Distance, transport and cost keep specialised learning out of reach, and fragmented information may hide unmet demand from institutions." |
+| 3 | 0:28–0:45 | "WASL is not a directory. It turns anonymous learning requests into costed, explainable delivery plans, through five modules sharing one deterministic engine." |
+| **4** | **0:45–1:40** | "Learners ask, WASL prioritises by need, then compares delivery options. Live:" Then the live demo segment below. |
+| 5–6 | 1:40–2:05 | "Students come first, with a 30-learner pilot. In the 30-learner reference case, hybrid delivery reaches 28 learners instead of 18 at a modelled AED 1,950 instead of 3,000 — 35 per cent lower modelled cost in the reference scenario. Projections, not results." |
+| 7–8 | 2:05–2:25 | "The first version and one pilot workshop come to about AED 5,030, an estimate. We also need technical support, a pilot location, and connections to schools and providers." |
+| 9 | 2:25–2:35 | "Three students, sharing credit, ready to work with programme, data and safeguarding experts." |
+| 10 | 2:35–3:00 | "Next: an approved pilot within three months, then more communities within a year. WASL transforms educational demand into actionable, equitable and cost-efficient educational delivery. Talent knows no distance. Opportunity should too." |
+
+### Live demo segment — 45 seconds (slide 4)
+
+| Time | Action (on screen) | Narration |
+| --- | --- | --- |
+| 0:53 | Switch to the browser. `/demo` is already open and reset. Scroll to **02** and press **Submit this demo request**. | "One learner in Madinat Zayed, with no transport, submits an anonymous request." |
+| 1:03 | Scroll to **03**. Screen shows **121**. | "Demand rises to 121." |
+| 1:09 | Scroll to **06**. Screen shows **89.48**. | "For 31 learners, hybrid leads at 89.48." |
+| 1:17 | Scroll to **07**. Press **No robotics kits at the hybrid venue**. Screen shows **local, 84.39**. | "Remove the kits: hybrid becomes infeasible, and local delivery is recommended at 84.39 — with reasons." |
+| 1:35 | Switch back to the slideshow and advance to slide 5. | — |
+
+Press **Reset demo** after the talk.
+
+## If the live demo cannot run
+
+Stay on slide 4 and point to its screenshots. The Delivery Planner screenshot shows the **30-learner reference** state, so quote those numbers:
+- "Scored for 30 learners: 66.75, 85.65 and 90.83."
+- "Remove the kits at the hybrid venue, and local delivery is recommended at 85.65."
+
+This takes about 40 seconds less than the live segment. Use the spare time on slides 6 and 7, or end early. Do not quote 84.39 in this case; that value appears only after a live request is added.
 
 ## Accuracy guardrails for every speaker
 
 - **Approved claims:**
   - 21,078 students and 38 schools are *reported* figures;
   - ~4,800 is a *derived estimate*;
-  - ~500 was a *target*;
+  - 30 is the *pilot target*;
   - 480 is *hypothetical*;
   - all learners and resources are *synthetic*;
-  - costs and savings are *modelled*.
+  - costs and savings are *modelled*;
+  - AED 5,030 is an *estimate requiring validation*.
+- **Two states:** 85.65 belongs to the 30-learner reference case, and 84.39 to the 31-learner state after the demo request.
+- **Two kinds of cost:** AED 1,950 is the modelled cost of delivering one workshop, not the cost of building WASL. AED 5,030 is proposed funding, not money already spent.
+- **Savings wording:** say "35% lower modelled delivery cost in the reference scenario", not "up to 35%".
+- **Problem wording:** say fragmented information *may* make unmet demand hard to see; do not say nobody can see it.
 - **Claims to avoid:** do not say WASL "uses AI to predict". It is deterministic. Do not say any school, university or provider has joined or endorsed WASL.
 - **Prototype status:** say "prototype" or "working prototype", not "platform in use". Say "projected" or "modelled", not "saves".

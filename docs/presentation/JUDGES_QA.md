@@ -1,6 +1,6 @@
 # WASL | وصل — Anticipated judging questions
 
-These are short, defensible answers for the Tatweer Hackathon 2026 Education Track. Every figure matches the deployed prototype (https://wasl-dhafra.vercel.app) and its evidence register (`/insights/evidence`).
+These are short, defensible answers for the Tatweer Hackathon Competition | Al Dhafra Students Track (project domain: education). Every figure matches the deployed prototype (https://wasl-dhafra.vercel.app) and its evidence register (`/insights/evidence`).
 
 **1. What makes WASL different from existing educational platforms?**
 Most platforms are directories or learning-management systems: they list or host what already exists. WASL starts from the other end.
@@ -70,7 +70,7 @@ These are transparent scenario estimates. Every component is editable in the pla
 - **Totals.** Gross cost is AED 3,000 for centralised, 2,150 for local and 1,950 for hybrid.
 - **Market anchor.** A public coach-hire listing shows a 35-seater from AED 1,150 per day. A tutoring-rate anchor could not be re-verified on 19 Dec 2026 and is marked unverified.
 - **No quotations.** No provider quotations have been obtained.
-- **Gross versus net.** Gross cost is kept separate from net cost to the organiser, because sponsorship is a separate input.
+- **Gross versus net.** Gross cost is kept separate from net cost to the organiser. Sponsorship is a separate input: it reduces the organiser's net expenditure, but it does not remove the underlying gross economic cost.
 
 **9. Are the projected savings based on actual implementation?**
 No. The 28.33% (local) and 35% (hybrid) gross savings are modelled projections. They come from synthetic reach inputs and estimated costs. No workshop has been delivered through WASL. A pilot would measure actual costs and attendance.
@@ -79,7 +79,7 @@ No. The 28.33% (local) and 35% (hybrid) gross savings are modelled projections. 
 It cannot win.
 - **Threshold.** Educational suitability is a mandatory threshold: an ESS rubric score below 70 makes a plan infeasible, however cheap it is.
 - **Weighting.** Above the threshold, cost is only 25% of the score.
-- **Example.** In the demo, sponsoring campus transport (AED 0) lowers the centralised cost to AED 1,500. Its DSS rises to 76.50, but it still ranks third because it reaches fewer learners.
+- **Example.** In the 30-learner reference case, setting the campus transport cost to AED 0 (a modelling assumption, not sponsorship) lowers the centralised gross cost to AED 1,500. Its DSS rises to 76.50, but it still ranks third because it reaches fewer learners.
 
 **11. How will schools and universities be encouraged to participate?**
 - **Providers** get targeted outreach to learners who have actually asked, efficient coordination, and evidence for their community-engagement goals.
@@ -102,10 +102,10 @@ We have no confirmed participation from any institution. Securing a first school
 **13. How will WASL remain sustainable?**
 WASL is asset-light: it coordinates existing schools, venues and providers rather than owning facilities. Plausible funding routes, none of them confirmed, include:
 - operation by an education authority or school network as shared planning infrastructure;
-- institutional sponsorship of delivery costs;
+- institutional sponsorship of delivery costs, which lowers an organiser's net cost while the gross cost remains;
 - provider participation fees.
 
-Running costs for the current static deployment are minimal. A production system would add hosting, support and safeguarding administration.
+The current prototype runs on free plans, so actual hosting spend to date is AED 0. The proposed pilot infrastructure (Vercel Pro and Supabase Pro) and an optional AI coding assistant are estimated at AED 2,424 for 12 months; with one pilot workshop and contingency, the proposed funding is about AED 5,030, an estimate requiring validation. A production system would add support and safeguarding administration.
 
 **14. What would be required to launch a genuine pilot?**
 - One school cohort, one approved venue and a qualified provider.
