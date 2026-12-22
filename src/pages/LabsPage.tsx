@@ -19,7 +19,6 @@ export default function LabsPage() {
       <section className="bench-section" aria-labelledby="sim-h">
         <div className="container">
           <div className="bench-head">
-            <p className="eyebrow">{t('labs.benchLabel')}</p>
             <h2 id="sim-h">{t('labs.simTitle')}</h2>
           </div>
           <RobotArmSim />

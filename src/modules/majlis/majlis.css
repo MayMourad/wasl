@@ -1339,3 +1339,140 @@
     transition: none !important;
   }
 }
+
+/* ── Finish-review fixes ───────────────────────────────────────────────── */
+/* Seats are cushions: woven body in the seat's tone, fringed ends, no card shadow. */
+.seat {
+  background:
+    url('./sadu/twill.svg') 0 0 / 6px 6px,
+    color-mix(in srgb, var(--tone) 9%, var(--c-parchment));
+  background-blend-mode: soft-light, normal;
+  border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--c-parchment) 70%, transparent);
+}
+.seat:hover {
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--c-parchment) 70%, transparent), 0 10px 20px -16px rgba(57, 44, 64, 0.5);
+}
+.seat--top::before,
+.seat--bottom::before {
+  content: '';
+  position: absolute;
+  inset-block: 6px;
+  left: -7px;
+  right: -7px;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(180deg, var(--tone) 0 1.5px, transparent 1.5px 4px) left / 6px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--tone) 0 1.5px, transparent 1.5px 4px) right / 6px 100% no-repeat;
+  opacity: 0.7;
+}
+.seat--left::before,
+.seat--right::before {
+  content: '';
+  position: absolute;
+  inset-inline: 6px;
+  top: -7px;
+  bottom: -7px;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, var(--tone) 0 1.5px, transparent 1.5px 4px) top / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--tone) 0 1.5px, transparent 1.5px 4px) bottom / 100% 6px no-repeat;
+  opacity: 0.7;
+}
+/* Density is the state: the eyes band thickens and tightens with unmet demand. */
+.seat--top .b-eyes,
+.seat--bottom .b-eyes {
+  height: var(--band, 18px);
+}
+.seat--left .b-eyes,
+.seat--right .b-eyes {
+  width: var(--band, 22px);
+}
+/* The waiting knot sits on the woven band, clear of the text. */
+.seat.is-waiting::after {
+  inset: auto;
+  background: var(--c-parchment);
+  border: 1.5px solid var(--c-aubergine);
+  width: 8px;
+  height: 8px;
+}
+.seat--top.is-waiting::after { top: calc(8px + var(--band, 18px) / 2 - 4px); left: 10px; }
+.seat--bottom.is-waiting::after { bottom: calc(8px + var(--band, 18px) / 2 - 4px); left: 10px; }
+.seat--left.is-waiting::after { left: calc(8px + var(--band, 22px) / 2 - 4px); top: 10px; }
+.seat--right.is-waiting::after { right: calc(8px + var(--band, 22px) / 2 - 4px); top: 10px; }
+/* The plan is woven onto the floor, not floated on a card. */
+.mj-plan {
+  background: color-mix(in srgb, var(--c-parchment) 82%, transparent);
+  border: 0;
+  box-shadow: none;
+  outline: 1.5px dashed color-mix(in srgb, var(--c-terracotta) 45%, transparent);
+  outline-offset: -6px;
+}
+.opt {
+  grid-template-columns: 5.6rem minmax(0, 1fr) 3.4rem;
+}
+.opt-bar {
+  height: 26px;
+}
+/* Mono only for engine values. */
+.seat-rank,
+.mj-plan-for,
+.mj-selvedge {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+.mj-plan-for {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-terracotta-deep);
+}
+/* The loom is one cloth: shared ground and tone, motif changes mark the steps. */
+.loom-steps {
+  background: url('./sadu/twill-sand.svg') repeat;
+  padding: 10px 0 4px;
+}
+.loom-step {
+  --tone: var(--c-aubergine) !important;
+}
+.loom-swatch,
+.loom-step[aria-pressed='true'] .loom-swatch {
+  height: 72px;
+}
+.loom-swatch {
+  opacity: 0.38;
+}
+.loom-step[aria-pressed='true'] {
+  --tone: var(--c-terracotta) !important;
+}
+.loom-step[aria-pressed='true'] .loom-name {
+  color: var(--c-terracotta-deep);
+}
+.loom-read {
+  max-width: none;
+}
+
+/* Mobile: the claim, then the doorway, then the woven plan; seats follow as a compact strip. */
+@media (max-width: 880px) {
+  .mj-floor,
+  .mj-floor-in,
+  .mj-copy {
+    display: contents;
+  }
+  .mj-carpet {
+    display: none;
+  }
+  .mj-title { order: -10; grid-column: 1 / -1; font-size: 2rem; }
+  .mj-lede { order: -9; grid-column: 1 / -1; font-size: var(--fs-md); }
+  .mj-door { order: -8; }
+  .mj-plan { order: -7; grid-column: 1 / -1; }
+  .mj-pulls { order: -6; grid-column: 1 / -1; }
+  .mj-readout { order: -5; grid-column: 1 / -1; }
+  .seat-text { padding: 6px 10px; }
+  .seat-rank { display: none; }
+  .seat--top::before, .seat--bottom::before, .seat--left::before, .seat--right::before { display: none; }
+}
+@media (max-width: 880px) {
+  .mj-door { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .mj-door > svg { display: none; }
+  .mj-door :is(p, nav, ul, div) { max-width: none; }
+}

@@ -51,3 +51,18 @@ Measured with `node scripts/measure-landing.mjs` (PerformanceObserver in Chromiu
 These are local best-case figures, not field data. The script's transfer-size column was unreliable, so it is not reported. Listing the resources directly showed both viewports load the same files.
 
 **Finding to act on:** the landing loads the `charts` bundle (recharts): 454 KB uncompressed, 130 KB gzipped. The landing draws no chart, so loading that bundle only on Insights would cut the landing's JavaScript by about a third. The other large files are React (238 KB, 78 KB gzipped), the shared UI chunk (247 KB, 64 KB gzipped), the stylesheet (138 KB) and four Arabic font weights (about 44 KB each). v0.4 adds no JavaScript dependency. The landing's new code is SVG and CSS.
+
+## Finish review (impeccable) and what changed after it
+
+An independent finish reviewer compared the build against the direction contract and returned "fix" with 8 material items. Applied:
+- **Mobile first viewport.** The headline, lede, "Run the live demo" and the woven plan now come first. The CTA moved from about 1,220 px to 419 px on a 375 × 812 screen.
+- **Seats are cushions.** Each has a woven body in the seat's tone with fringed ends; the porcelain card and its shadow are gone. Unmet demand now visibly changes the band's thickness and density (range widened from 11–22 px to 10–32 px).
+- **The waiting knot** sits on the woven band; it no longer collides with text in either language.
+- **The floor plan** lost its floating white card, shadow and border, and its bars are longer.
+- **Mono only for engine values:** seat rank lines, the plan-for line, the selvedge and the demo strip moved to Plex Sans.
+- **The loom** is one cloth: shared ground and tone, with the active step in terracotta.
+- **Eyebrows** removed on Demo and Labs. Cormorant removed outside the brand taglines (monogram, demo outcome, request question, Discover empty state).
+
+Not done (left for a later pass): one continuous priority-order thread through all seats; warps ending on each option row; replacing remaining hero-metric stat stacks on Demo/Discover/Hubs with inline register lines; drawing the /demo step rail as the loom band.
+
+After these changes all suites were rerun: 78/78 unit, 44/44 Chromium, 44/44 Firefox + WebKit (first try, no retries). Screenshots and recordings were regenerated.

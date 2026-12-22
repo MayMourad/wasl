@@ -129,7 +129,6 @@ export default function DemoPage() {
       <section className="demo-hero">
         <div className="container demo-hero-grid">
           <div>
-            <p className="eyebrow">{t('demo.eyebrow')}</p>
             <h1 className="demo-title">{t('demo.title')}</h1>
             <p className="lede">{t('demo.lede')}</p>
           </div>

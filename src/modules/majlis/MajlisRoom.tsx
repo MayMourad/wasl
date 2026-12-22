@@ -182,7 +182,8 @@ export function MajlisRoom() {
                 const name = communityName(s.id, lang);
                 const other = communityName(s.id, lang === 'ar' ? 'en' : 'ar');
                 // Density is the state: the more unmet demand, the tighter the weave.
-                const eye = 22 - Math.min(s.U / 30, 1) * 11;
+                const eye = 26 - Math.min(s.U / 20, 1) * 16;
+                const band = 10 + Math.min(s.U / 20, 1) * 22;
                 return (
                   <button
                     key={s.id}
@@ -192,7 +193,7 @@ export function MajlisRoom() {
                     }}
                     type="button"
                     className={`seat seat--${wall} ${s.U > 0 ? 'is-waiting' : ''}`}
-                    style={{ '--tone': s.tone, '--eye': `${eye.toFixed(1)}px` } as CSSProperties}
+                    style={{ '--tone': s.tone, '--eye': `${eye.toFixed(1)}px`, '--band': `${band.toFixed(1)}px` } as CSSProperties}
                     aria-pressed={selected === s.id}
                     onClick={() => setSelected((cur) => (cur === s.id ? null : s.id))}
                   >

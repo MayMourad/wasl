@@ -399,3 +399,20 @@ select.input {
   letter-spacing: -0.04em;
   color: var(--c-terracotta-deep);
 }
+
+.demo-strip { font-family: var(--font-sans); letter-spacing: 0; }
+
+/* One serif line: Cormorant is kept for the brand taglines only. */
+.monogram,
+.demo-outcome-model,
+.question {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.empty-cta {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--c-aubergine);
+}

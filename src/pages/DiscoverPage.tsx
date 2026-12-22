@@ -209,7 +209,7 @@ export function DiscoverPage() {
               </ul>
             )}
             <div className="need-band">
-              <p className="serif">{t('discover.emptyCta')}</p>
+              <p className="empty-cta">{t('discover.emptyCta')}</p>
               <Link to="/discover/request" className="btn btn-primary">
                 {t('discover.cta')}
                 <ArrowRight size={16} className="arrow" aria-hidden="true" />
