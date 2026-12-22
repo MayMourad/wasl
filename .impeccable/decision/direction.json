@@ -1,0 +1,49 @@
+{
+  "title": "Pick a look for WASL",
+  "question": "The roll assigned The Majlis. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "The Majlis",
+      "kicker": "THE ROLL",
+      "lineage": "the Emirati majlis seen from above, its seating woven in Al Sadu",
+      "thesis": "Every Al Dhafra community gets a seat, and the plan is woven in the middle of the room.",
+      "palette": ["#FAF5EC", "#392C40", "#965341", "#626B46", "#C9A778"],
+      "materials": ["Al Sadu woven bands", "plan-view architecture", "carpet field", "live engine numbers"],
+      "viewport": "The whole first screen is a majlis in plan. Woven seats around the edge are Liwa, Ghayathi, Al Sila, Dalma, Madinat Zayed and others, each showing its live request count. The central floor holds the question, the engine's live recommendation (hybrid 90.83 for 30 learners) and the guided demo button.",
+      "risk": "Done timidly it reads as a decorative floor plan or heritage kitsch. It only works with real Sadu craft and live numbers on every seat. Geography moves to Hubs.",
+      "raised": [
+        {"from": "kinetic-sculpture-automata-tensegrity-breathing-column", "raise": "Every mandatory check is a visible thread: taut when it passes, slack when it is unknown, cut when it fails. Any recommendation can be traced back to the checks holding it up."},
+        {"from": "signals-instruments-drum-machine-step-row", "raise": "The nine engine steps run as one unbroken woven band that never wraps, with a marker showing where the engine is now."},
+        {"from": "variable-font-specimen", "raise": "One control remaps everything: changing an assumption in the Delivery Planner re-weaves every option live, from the engine."},
+        {"from": "design-canon-riley-moire-gallery", "raise": "Density is the state: unmet demand shows as tighter weave where need is greater. No glowing blobs."},
+        {"from": "digital-design-canon-antialiased-racing-league", "raise": "Choosing a community floods every readout with its seat's colour until you let go."},
+        {"from": "dream-surreal-impossible-worlds-luminescent-alien-understory", "raise": "Seats with waiting requests pulse slowly before you reach them."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "The Dune Survey",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "a surveyor's sheet of Al Dhafra drawn from real elevation data",
+      "thesis": "Al Dhafra's real dunes, drawn as a living survey where requests rise from the sand and routes thread between them.",
+      "palette": ["#FAF5EC", "#C9A778", "#392C40", "#965341", "#E5E8DB"],
+      "materials": ["real terrain contours", "survey marks and grid", "3D relief", "inked routes"],
+      "viewport": "A wide relief of the Liwa dunes from real elevation data fills the screen. Each community is a survey mark with its demand rising above it, the live recommendation is set like a survey legend, and the demo button sits in the legend.",
+      "risk": "Topography and contour lines are a familiar device for data sites, and many runs land here. It only stands out with real terrain data and precise engraving."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "A polished education-platform landing page: big headline, product screenshot, feature grid, stats.",
+    "palette": ["#FFFFFF", "#392C40", "#965341"],
+    "materials": ["clean grid", "product screenshots", "feature cards"],
+    "viewport": "Headline and buttons on the left, a Delivery Planner screenshot on the right, five module cards below.",
+    "risk": "Safe and clear, but judges will have seen it a hundred times."
+  }
+}

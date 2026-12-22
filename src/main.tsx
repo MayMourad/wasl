@@ -17,6 +17,7 @@ import './design-system/base.css';
 import './design-system/components.css';
 import './design-system/pages.css';
 import './design-system/modules.css';
+import './design-system/world.css';
 import { AppStateProvider } from './services/AppState';
 import { InsightsLayout, SiteLayout } from './layouts/SiteLayout';
 import { HomePage } from './pages/HomePage';

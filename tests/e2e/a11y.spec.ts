@@ -57,15 +57,21 @@ test('A11Y-03 keyboard: skip link, index menu with focus trap and Escape', async
   await expect(page.getByRole('button', { name: 'Index' })).toBeFocused();
 });
 
-test('A11Y-04 keyboard: landing story steps and Confluence nodes are operable', async ({ page }) => {
+test('A11Y-04 keyboard: loom steps and majlis seats are operable', async ({ page }) => {
   await fresh(page, '/');
   const step = page.getByRole('button', { name: /Equity/ }).first();
   await step.focus();
   await page.keyboard.press('Enter');
   await expect(step).toHaveAttribute('aria-pressed', 'true');
-  const node = page.getByRole('button', { name: /^Liwa:/ });
-  await node.focus();
-  await expect(page.locator('.rc-readout')).toContainText('Liwa');
+  const seat = page.getByRole('button', { name: /^Liwa:/ });
+  await seat.focus();
+  await page.keyboard.press('Enter');
+  await expect(seat).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.mj-readout')).toContainText('Liwa');
+  const pull = page.getByRole('button', { name: 'No robotics kits' });
+  await pull.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.mj-verdict')).toContainText('Local leads at 85.65');
 });
 
 test('A11Y-05 reduced motion: content is visible without animation', async ({ page }) => {
@@ -74,7 +80,7 @@ test('A11Y-05 reduced motion: content is visible without animation', async ({ pa
   await expect(page.locator('html')).not.toHaveClass(/js-reveal/);
   const opacities = await page.locator('[data-reveal]').evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
   expect(opacities.every((o) => o === '1')).toBe(true);
-  const anim = await page.locator('.rc-flow').first().evaluate((e) => getComputedStyle(e).animationName);
+  const anim = await page.locator('.mj-warp-path').first().evaluate((e) => getComputedStyle(e).animationName);
   expect(anim).toBe('none');
 });
 

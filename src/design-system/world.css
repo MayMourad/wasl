@@ -1,0 +1,130 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   WASL v0.4 · the majlis world, applied site-wide.
+   Loaded last: it re-dresses the shell and shared atoms in the woven,
+   plan-drawn material the landing establishes. Tokens stay in tokens.css.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --header-h: 60px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --weave-teeth: url('../modules/majlis/sadu/teeth.svg');
+  --weave-eyes: url('../modules/majlis/sadu/eyes.svg');
+  --weave-twill: url('../modules/majlis/sadu/twill.svg');
+  accent-color: var(--c-terracotta);
+  scrollbar-color: color-mix(in srgb, var(--c-aubergine) 45%, transparent) transparent;
+}
+::selection {
+  background: color-mix(in srgb, var(--c-sandstone) 55%, transparent);
+  color: var(--c-aubergine);
+}
+input,
+textarea {
+  caret-color: var(--c-terracotta);
+}
+:focus-visible {
+  outline-color: var(--c-focus);
+}
+
+/* ── Demo notice: a narrow selvedge above the room ─────────────────────── */
+.demo-strip {
+  background: var(--c-aubergine);
+  color: color-mix(in srgb, var(--c-parchment) 92%, transparent);
+  font-size: var(--fs-micro);
+}
+.demo-strip .container {
+  min-height: 26px;
+  padding-block: 3px;
+}
+.demo-strip .pulse {
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: var(--c-sandstone);
+}
+
+/* ── Header: plain links, a knot for the room you are in ───────────────── */
+.site-header {
+  background: color-mix(in srgb, var(--c-parchment) 96%, transparent);
+  backdrop-filter: none;
+  border-block-end: 0;
+}
+.site-header.scrolled {
+  box-shadow: 0 10px 24px -22px rgba(57, 44, 64, 0.6);
+}
+.site-header .selvedge {
+  display: block;
+  height: 6px;
+  background: var(--c-aubergine);
+  opacity: 0.85;
+  -webkit-mask: var(--weave-teeth) 0 0 / 9px 6px repeat-x;
+  mask: var(--weave-teeth) 0 0 / 9px 6px repeat-x;
+}
+.primary-nav a {
+  position: relative;
+  font-weight: 500;
+}
+.primary-nav a::after {
+  /* the knot replaces the underline */
+  inset-inline-start: 50% !important;
+  inset-inline-end: auto !important;
+  inset-block-end: -7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  background: var(--c-terracotta) !important;
+  transform: translateX(-50%) rotate(45deg) scale(0) !important;
+  transform-origin: center !important;
+  transition: transform 0.35s var(--ease-out) !important;
+}
+.primary-nav a:hover::after,
+.primary-nav a.active::after {
+  transform: translateX(-50%) rotate(45deg) scale(1) !important;
+}
+html[dir='rtl'] .primary-nav a::after {
+  transform: translateX(50%) rotate(45deg) scale(0) !important;
+}
+html[dir='rtl'] .primary-nav a:hover::after,
+html[dir='rtl'] .primary-nav a.active::after {
+  transform: translateX(50%) rotate(45deg) scale(1) !important;
+}
+.demo-pill {
+  border-radius: 3px !important;
+  background: var(--c-aubergine) !important;
+  color: var(--c-parchment) !important;
+  box-shadow: 0 8px 18px -12px rgba(57, 44, 64, 0.8);
+}
+.demo-pill:hover {
+  background: var(--c-terracotta-deep) !important;
+}
+.demo-pill .pulse {
+  border-radius: 0 !important;
+  transform: rotate(45deg);
+  background: var(--c-sandstone) !important;
+}
+
+/* ── Shared atoms in the woven vocabulary ──────────────────────────────── */
+.btn,
+.button,
+button.primary,
+a.btn {
+  border-radius: 3px;
+}
+.btn-primary,
+.btn.primary {
+  background: var(--c-aubergine);
+  border-color: var(--c-aubergine);
+  color: var(--c-parchment);
+}
+.btn-primary:hover,
+.btn.primary:hover {
+  background: var(--c-terracotta-deep);
+  border-color: var(--c-terracotta-deep);
+}
+.link-arrow {
+  text-underline-offset: 5px;
+  text-decoration-color: var(--c-sandstone);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-nav a::after {
+    transition: none !important;
+  }
+}

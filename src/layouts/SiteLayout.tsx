@@ -202,12 +202,9 @@ export function SiteLayout() {
           </Link>
           <nav className="primary-nav" aria-label={t('nav.primary')}>
             <ul>
-              {NAV.map((n, i) => (
+              {NAV.map((n) => (
                 <li key={n.to}>
                   <NavLink to={n.to}>
-                    <span className="idx" aria-hidden="true">
-                      {pad(i + 1)}
-                    </span>
                     <span className="roll">
                       <span>{t(n.key)}</span>
                       <span aria-hidden="true">{t(n.key)}</span>
