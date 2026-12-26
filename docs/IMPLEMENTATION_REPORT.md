@@ -21,7 +21,7 @@ Prepared 19 December 2026. Team: May Ahmed Mourad, Shamsa Faris Al Mazrouei, Fat
 | No robotics kits at the hybrid venue | Hybrid infeasible; local recommended (85.65) |
 | Hybrid venue 60 minutes away | Hybrid drops to 67.50; local recommended |
 | Lead expert unavailable | Only a conditional (provisional) plan remains, DSS 89.70 |
-| Campus transport sponsored (AED 0) | Centralised gross AED 1,500, DSS 76.50; still third |
+| Campus transport costs nothing (AED 0) | Centralised gross AED 1,500, DSS 76.50; still third |
 
 2. **Generality.**
    - **Equipment requirement.** The kit requirement is now a property of the programme template (`learnersPerKit`, `equipmentType`). Templates without shared kits skip the kit check and the kit limit on cohort size.

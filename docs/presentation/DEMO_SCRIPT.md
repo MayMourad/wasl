@@ -27,7 +27,7 @@ The engine shows one of two states. **Quote the state that is on screen.**
 | **No robotics kits at the hybrid venue** | Hybrid infeasible → **local recommended, 85.65** | Hybrid infeasible → **local recommended, 84.39** |
 | **Hybrid venue is 60 min away** | Hybrid **67.50** → local recommended (85.65) | Hybrid **66.63** → local recommended (84.39) |
 | **Lead expert unavailable** | **Provisional** only, 89.70 | **Provisional** only, 88.34 |
-| **Campus transport set to AED 0** (button labelled "Campus transport sponsored (AED 0)") | Centralised gross cost AED 1,500, **76.50**; hybrid still first | Centralised **75.63**; hybrid still first (89.48) |
+| **Campus transport set to AED 0** (button labelled "Campus transport costs nothing (AED 0)") | Centralised gross cost AED 1,500, **76.50**; hybrid still first | Centralised **75.63**; hybrid still first (89.48) |
 | Equity (step 04) | Liwa **60.67** vs Al Sila **68.89**; fixtures **44** vs **73** | Unchanged (the request is in Madinat Zayed) |
 | Planner: Learner transport — Centralised, 1500 → 0 | Centralised **76.50**; local 85.65 and hybrid 90.83 unchanged | Use only after a reset |
 
@@ -80,7 +80,7 @@ Versions B and C are **stand-alone demonstrations** for a demo-only slot. Inside
    - Action: press **Lead expert unavailable**. Expected (31 learners): provisional only, **88.34**.
    - Narration: "Lose the lead expert, and only a provisional plan remains, clearly marked as conditional."
 9. **2:35 — step 08.**
-   - Narration: "WASL does not just list opportunities that exist. It helps institutions decide which opportunities should be created, where, and how — equitably, explainably and within budget."
+   - Narration: "WASL does not just list opportunities that exist. It helps institutions decide which opportunities should be created, where, and how — equitably, explainably and with estimated costs shown."
    - Closing line: "WASL transforms educational demand into actionable, equitable and cost-efficient educational delivery. Talent knows no distance. Opportunity should too."
 10. **Afterwards:** press **Reset demo**.
 

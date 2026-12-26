@@ -2,6 +2,13 @@
 
 All notable changes to WASL | وصل. Dates are 2026, Gulf Standard Time.
 
+## Wording corrections (27 December)
+
+Text only, in English and Arabic. No engine, figure, route or layout change.
+
+- **Demo constraint button:** "Campus transport sponsored (AED 0)" is now "Campus transport costs nothing (AED 0)". The test sets gross transport cost to zero; sponsorship lowers only net cost.
+- **Demo closing statement:** "within budget" is now "with estimated costs shown". The engine has no budget limit.
+
 ## v0.4.0 — Experience & Motion Edition (22 December)
 
 Live at https://wasl-dhafra.vercel.app since 22 December, on the team's instruction. The address, routes and QR target are unchanged. The previous production deployment (v0.3.0) is kept for instant rollback.
