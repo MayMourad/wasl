@@ -6,6 +6,7 @@ All notable changes to WASL | وصل. Dates are 2026, Gulf Standard Time.
 
 - **Teacher:** Ms. May Taha (أ/ مي طه) is named with the team on the landing page, About page, demo close and footer.
 - **School:** the ADNOC Schools logo appears in the footer, and its emblem beside the school name on the landing page, About page and demo close.
+- **About page:** the showcase milestone now reads 27 December.
 
 ## Wording corrections (27 December)
 

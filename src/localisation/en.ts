@@ -153,7 +153,7 @@ export const en = {
   'about.milestonesTitle': 'Milestones',
   'about.m1': '19 December 2026 — initial Tatweer submission and prototype presentation.',
   'about.m2': '20–24 December 2026 — further development, testing and refinement.',
-  'about.m3': '25 December 2026 — developed prototype and innovation showcase, subject to competition and exhibition selection.',
+  'about.m3': '27 December 2026 — developed prototype and innovation showcase, subject to competition and exhibition selection.',
   'about.methodTitle': 'Methodology in brief',
   'about.method1': 'Demand: unique requests (learner + topic + mode) are classified D = M + U + X. Missing catalogue coverage produces unknown, not unmet, demand.',
   'about.method2': 'Unmet Demand Index: UDI = 100 × U / (D − X).',
