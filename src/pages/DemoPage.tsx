@@ -398,7 +398,10 @@ export default function DemoPage() {
             <p className="serif demo-tag" lang="en" dir="ltr">
               Talent knows no distance. Opportunity should too.
             </p>
-            <p className="small muted">{t('demo.close.credit')}</p>
+            <div className="school-credit">
+              <img className="school-emblem" src="/brand/adnoc-schools-emblem.svg" width={72} height={72} alt={t('footer.schoolLogo')} loading="lazy" />
+              <p className="small muted">{t('demo.close.credit')}</p>
+            </div>
             <div className="row">
               <button type="button" className="btn btn-primary" onClick={resetAll}>
                 {t('demo.reset')}

@@ -165,7 +165,7 @@ Additional points:
 
 ## Team
 
-Developed by **May Ahmed Mourad**, **Shamsa Faris Al Mazrouei** and **Fatima Mohamed Al Mazrouei**, ADNOC Schools Madinat Zayed, for the Tatweer Hackathon Competition, Al Dhafra Students Track.
+Developed by **May Ahmed Mourad**, **Shamsa Faris Al Mazrouei** and **Fatima Mohamed Al Mazrouei**, ADNOC Schools Madinat Zayed (teacher: **Ms. May Taha**), for the Tatweer Hackathon Competition, Al Dhafra Students Track.
 
 **AI-assisted development.**
 - **The team's role.** The team defined the problem, research, product concept, formulas, reference values and brand identity in the *WASL Master Product, Research & Technical Development Report v1.0* and its development briefs.

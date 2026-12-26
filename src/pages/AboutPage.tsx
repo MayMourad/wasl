@@ -51,9 +51,12 @@ export function AboutPage() {
                   </li>
                 ))}
               </ul>
+              <h2 style={{ fontSize: 'var(--fs-lg)', marginBlockStart: 'var(--s-5)' }}>{t('footer.teacherLabel')}</h2>
+              <p>{t('footer.teacher')}</p>
             </div>
             <div>
               <h2 style={{ fontSize: 'var(--fs-lg)' }}>{t('about.schoolTitle')}</h2>
+              <img className="school-emblem school-emblem-spaced" src="/brand/adnoc-schools-emblem.svg" width={72} height={72} alt={t('footer.schoolLogo')} loading="lazy" />
               <p>
                 <strong>{t('footer.school')}</strong>
                 <br />

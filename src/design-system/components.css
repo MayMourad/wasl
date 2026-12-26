@@ -1156,6 +1156,35 @@ html[dir='rtl'] .rail a.active {
   pointer-events: none;
 }
 
+/* ══ School identity — official artwork, never recoloured ═════════ */
+.school-logo {
+  display: block;
+  position: relative;
+  inline-size: 174px;
+  block-size: auto;
+  margin-block-start: var(--s-3);
+}
+.school-emblem {
+  display: block;
+  flex: none;
+  inline-size: 72px;
+  block-size: 72px;
+}
+.school-emblem-spaced {
+  margin-block: var(--s-3);
+}
+.site-footer ul + .label {
+  margin-block-start: var(--s-5);
+}
+.school-credit {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+.school-credit p {
+  margin: 0;
+}
+
 /* ══ Toast ═══════════════════════════════════════════════════════ */
 .toast {
   position: fixed;

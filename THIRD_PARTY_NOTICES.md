@@ -29,6 +29,7 @@ The two CC BY-SA 4.0 derivatives are themselves licensed CC BY-SA 4.0 (share-ali
 
 ## Other material
 
+- The ADNOC Schools logo and emblem (`public/brand/adnoc-schools*.svg`) belong to ADNOC Schools. They identify the team's school, are shown unaltered in colour, and are not covered by any WASL licence. They do not indicate an institutional endorsement or partnership.
 - The WASL name, Confluence symbol and lockups were created for this project (`public/brand/`).
 - No proprietary templates, icons, imagery or code were copied. Design references D01–D18 in the evidence register, and the v0.2 references (Recent, Skiper UI, Framer, Spline), were used for principles only. No Skiper UI, Framer or Spline code or assets are included.
 - Public statistics are cited with links in the evidence register; no source document is redistributed. Source S05 is marked restricted and only its published aggregate is used.

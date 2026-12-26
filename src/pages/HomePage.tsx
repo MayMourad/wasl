@@ -80,6 +80,12 @@ export function HomePage() {
             <li>Fatima Mohamed Al Mazrouei</li>
           </ul>
           <div className="credits-meta">
+            <img className="school-emblem" src="/brand/adnoc-schools-emblem.svg" width={72} height={72} alt={t('footer.schoolLogo')} loading="lazy" />
+            <p>
+              <span className="muted">{t('footer.teacherLabel')}</span>
+              <br />
+              <strong>{t('footer.teacher')}</strong>
+            </p>
             <p>
               <strong>{t('footer.school')}</strong>
               <br />

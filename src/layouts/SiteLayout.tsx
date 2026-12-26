@@ -282,9 +282,12 @@ function SiteFooter() {
               <li>Shamsa Faris Al Mazrouei</li>
               <li>Fatima Mohamed Al Mazrouei</li>
             </ul>
+            <p className="label">{t('footer.teacherLabel')}</p>
+            <p>{t('footer.teacher')}</p>
           </div>
           <div>
             <p className="label">{t('footer.schoolLabel')}</p>
+            <img className="school-logo" src="/brand/adnoc-schools.svg" width={174} height={70} alt={t('footer.schoolLogo')} loading="lazy" />
             <p>
               <strong>{t('footer.school')}</strong>
               <br />
